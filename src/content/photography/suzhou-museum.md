@@ -22,7 +22,6 @@ tags: [苏州, 建筑, 贝聿铭, 博物馆]
 
 </div>
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/suzhou-museum-03-bamboo-path.webp" alt="竹巷尽头一株鸡爪槭">
@@ -33,7 +32,6 @@ tags: [苏州, 建筑, 贝聿铭, 博物馆]
 <figcaption>同一个庭院，隔着竹叶再看一遍。</figcaption>
 </figure>
 
-</div>
 
 主庭院一片白墙，墙前水池，池后片石。贝聿铭以壁为纸、以石为绘，画的是米芾的云山——山是真的石头，水是真的水，山意却是笔墨。这是他对苏州园林的致意，也是对现代人的让步：城里没有真山了，画一幅还不行吗。
 
@@ -44,7 +42,6 @@ tags: [苏州, 建筑, 贝聿铭, 博物馆]
 
 展厅是暗的，光是设计出来的。
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/suzhou-museum-06-buddha-light.webp" alt="格栅光影下的石刻坐佛">
@@ -55,7 +52,6 @@ tags: [苏州, 建筑, 贝聿铭, 博物馆]
 <figcaption>窗是六边形的，树是黄的，果子是留给鸟的。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/suzhou-museum-08-hex-window.webp" alt="六角窗内望黄透的石榴树，戴帽女士侧影">

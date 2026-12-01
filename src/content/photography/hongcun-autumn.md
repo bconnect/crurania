@@ -26,7 +26,6 @@ tags: [皖南, 宏村, 秋天, 徽州]
 
 明永乐年间，汪思齐从西溪引水进村，水圳贴着每户门前流过，家家门前有清水。这是徽州人给村子装的一套循环系统——水先进厨下，再入菜畦，最后汇入南湖。水利史的课本在宏村是不要钱的。
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/hongcun-03-bridge-willow.webp" alt="柳岸远望石拱桥，即画桥">
@@ -37,9 +36,7 @@ tags: [皖南, 宏村, 秋天, 徽州]
 <figcaption>竹筏停在桥边。水把桥复制了一遍。</figcaption>
 </figure>
 
-</div>
 
-<div class="gal h">
 
 <figure>
 <img src="/images/photography/hongcun-05-tree-shadow.webp" alt="湖面树影与桥影">
@@ -50,7 +47,6 @@ tags: [皖南, 宏村, 秋天, 徽州]
 <figcaption>老树把村子框进画里，自己站在画外。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/hongcun-07-flower-boat.webp" alt="南湖上的花船与灯笼">
@@ -68,7 +64,6 @@ tags: [皖南, 宏村, 秋天, 徽州]
 
 </div>
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/hongcun-09-bookstore.webp" alt="月沼书局门前，两人与倒影">
@@ -79,11 +74,9 @@ tags: [皖南, 宏村, 秋天, 徽州]
 <figcaption>整面山墙压着一家小书局。墙比书老。</figcaption>
 </figure>
 
-</div>
 
 村外山里的秋天是另一种性子——不等游客，红完就谢。
 
-<div class="gal h">
 
 <figure>
 <img src="/images/photography/hongcun-11-lotus.webp" alt="南湖残荷与徽派白墙">
@@ -94,7 +87,6 @@ tags: [皖南, 宏村, 秋天, 徽州]
 <figcaption>三只鹅不知道自己是风景。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/hongcun-13-autumn-mountain.webp" alt="村外秋山与石拱桥">

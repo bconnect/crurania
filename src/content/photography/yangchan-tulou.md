@@ -22,7 +22,6 @@ tags: [皖南, 土楼, 徽州, 晒秋]
 
 </div>
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/yangchan-03-earth-buildings.webp" alt="俯拍土楼群与晒匾">
@@ -33,11 +32,9 @@ tags: [皖南, 土楼, 徽州, 晒秋]
 <figcaption>四百年的夯土，一年晒一次秋。</figcaption>
 </figure>
 
-</div>
 
 夯土墙最怕雨，所以屋檐出挑深远；土楼怕风，墙体下厚上薄，最高处收出一圈腰线。这些房子没有图纸，手艺在工匠手里，一层一层往上夯，一代一代往下传。
 
-<div class="gal h">
 
 <figure>
 <img src="/images/photography/yangchan-05-rammed-wall.webp" alt="夯土墙与木窗近景">
@@ -48,14 +45,12 @@ tags: [皖南, 土楼, 徽州, 晒秋]
 <figcaption>银杏黄到楼顶，村子黄成一片。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/yangchan-07-stone-stairs.webp" alt="长石阶穿村而上，红旗在最高处">
 <figcaption>一条石阶从村脚爬到村头。红旗在最高处。</figcaption>
 </figure>
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/yangchan-08-eave-drying.webp" alt="屋檐下挂满玉米与辣椒">
@@ -66,11 +61,9 @@ tags: [皖南, 土楼, 徽州, 晒秋]
 <figcaption>农家菜的招牌下，石阶被脚步磨亮。</figcaption>
 </figure>
 
-</div>
 
 村里的年轻人大多下了山，留下老人和狗，还有秋天。游客上山，老人把爆米花串成项链，狗在「丰」字底下值班。谁也没闲着。
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/yangchan-10-vendor.webp" alt="颈挂米花串的红帽老人">
@@ -81,7 +74,6 @@ tags: [皖南, 土楼, 徽州, 晒秋]
 <figcaption>「丰」字底下，狗在值班。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/yangchan-12-bamboo-frame.webp" alt="竹林间隙望见土楼与白被单">

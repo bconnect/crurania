@@ -24,7 +24,6 @@ tags: [皖南, 塔川, 秋天, 稻田]
 
 太阳升高之前，田里先热闹起来。市集沿着田埂摆开，画家比游客到得还早。
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/tachuan-03-market-pond.webp" alt="金色稻田与田边市集，远山">
@@ -35,11 +34,9 @@ tags: [皖南, 塔川, 秋天, 稻田]
 <figcaption>乌桕、棕榈、茅草亭，一地被晒透的金色。</figcaption>
 </figure>
 
-</div>
 
 塔川的秋色主角是乌桕。霜降之后，它按自己的节奏变：先黄，再橙，最后红——一棵树就是一场完整的秋天。所以塔川不等漫山红遍，单棵树就够用。
 
-<div class="gal h">
 
 <figure>
 <img src="/images/photography/tachuan-05-terrace-field.webp" alt="乌桕立在金黄稻田中央">
@@ -50,9 +47,7 @@ tags: [皖南, 塔川, 秋天, 稻田]
 <figcaption>换个高度看，金色是一层一层铺的。</figcaption>
 </figure>
 
-</div>
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/tachuan-07-maple-flag.webp" alt="红枫盖过瓦顶，远处塔字墙与红旗">
@@ -63,7 +58,6 @@ tags: [皖南, 塔川, 秋天, 稻田]
 <figcaption>村口一棵红枫，替秋天守着大门。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/tachuan-09-signboard.webp" alt="稻田边立着「中国最美的秋色」字牌">
@@ -75,7 +69,6 @@ tags: [皖南, 塔川, 秋天, 稻田]
 <figcaption>树后面还是树。秋天排起了队。</figcaption>
 </figure>
 
-<div class="gal h">
 
 <figure>
 <img src="/images/photography/tachuan-10-burning-tree.webp" alt="仰拍：大树树冠烧得正旺">
@@ -86,7 +79,6 @@ tags: [皖南, 塔川, 秋天, 稻田]
 <figcaption>马头墙外，山在换季。</figcaption>
 </figure>
 
-</div>
 
 太阳再高一些，雾散尽，旅行团进村。田边支起市集，画家支起画架，六个人站成一排合影——秋天一年只营业这几天，谁也不肯白来。
 

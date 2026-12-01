@@ -19,7 +19,6 @@ tags: [苏州, 秋天, 园林, 光影]
 
 </div>
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/canglang-02-rock-maple.webp" alt="湖石为框，框住一树红枫">
@@ -30,7 +29,6 @@ tags: [苏州, 秋天, 园林, 光影]
 <figcaption>鸡爪槭翻过墙头，在窗上落款。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/canglang-04-ginkgo-wall.webp" alt="银杏、粉墙、松，从墙根向上看">
@@ -48,7 +46,6 @@ tags: [苏州, 秋天, 园林, 光影]
 
 </div>
 
-<div class="gal h">
 
 <figure>
 <img src="/images/photography/canglang-05-pond-corridor.webp" alt="黄叶临水，廊道与倒影">
@@ -59,7 +56,6 @@ tags: [苏州, 秋天, 园林, 光影]
 <figcaption>金竹的影子，比金竹好看。</figcaption>
 </figure>
 
-</div>
 
 园子里最多的不是花，是竹。金竹、翠竹、紫竹，三十多种。苏州人爱竹，爱它四季不变——其实竹也在变，只是变得慢，慢到要用年来计量。
 
@@ -68,7 +64,6 @@ tags: [苏州, 秋天, 园林, 光影]
 <figcaption>往上长的全是直的，往下落的才是路。</figcaption>
 </figure>
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/canglang-08-bamboo-window.webp" alt="夕照穿竹，落在粉墙花窗上">
@@ -79,7 +74,6 @@ tags: [苏州, 秋天, 园林, 光影]
 <figcaption>漏窗、盆栽、一笔橘光。园子的陈设不限于物件。</figcaption>
 </figure>
 
-</div>
 
 沧浪亭的亭在山丘上，四柱石亭，不施彩绘，是苏州诸园里最古拙的一座。石柱上刻着一副联——
 
@@ -87,7 +81,6 @@ tags: [苏州, 秋天, 园林, 光影]
 
 上句出自欧阳修，下句是苏舜钦自己的诗。清人梁章钜把两位隔了近百年的句子集在一起，刻在柱上。他们没见过这些照片，但他们见过同一片光。
 
-<div class="gal v">
 
 <figure>
 <img src="/images/photography/canglang-11-square-pavilion.webp" alt="方亭立于湖石之上">
@@ -98,7 +91,6 @@ tags: [苏州, 秋天, 园林, 光影]
 <figcaption>亭里坐着人。九百年前苏舜钦也这么坐过。</figcaption>
 </figure>
 
-</div>
 
 <figure>
 <img src="/images/photography/canglang-13-couplet.webp" alt="亭柱近景，石上刻联">

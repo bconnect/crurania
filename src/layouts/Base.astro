@@ -57,6 +57,12 @@ const pageTitle = title === 'CRURANIA — 朱曦的数字花园' ? title : `${ti
     .prose .bleed { width: min(1080px, 94vw); margin-left: calc((100% - min(1080px, 94vw)) / 2); }
     .prose .bleed > p { margin: 0; }
     .prose .bleed img { width: 100%; }
+    /* 配图词（单图与画廊通吃，画廊内为档案编号式小注） */
+    .prose figure { margin: 2em 0; }
+    .prose figure > img { margin: 0 auto; }
+    .prose figcaption { font-family: var(--mono); font-size: 11px; color: var(--gray); letter-spacing: .04em; padding: 10px 2px 0; }
+    .prose .gal figure { margin: 0; background: var(--paper); }
+    .prose .gal figcaption { padding: 8px 10px; border-top: 1px solid var(--line); }
     @media (max-width: 640px) {
       .prose .gal { grid-template-columns: 1fr; }
       .prose .gal img { aspect-ratio: auto; }

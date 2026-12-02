@@ -49,6 +49,11 @@ tags: [婺源, 篁岭, 秋天, 徽州, 晒秋]
 <figcaption>屋子越暗，手越亮。<br>她翻的是辣椒，也是今天的第二遍。</figcaption>
 </figure>
 
+<figure>
+<img src="/images/photography/wuyuan-shaiqiu-16-chili-girl.webp" alt="木晒台上，头簪花的小女孩双手端着一匾红辣椒，逆光">
+<figcaption>匾比人大，红比她多。<br>灯笼上那个「豐」字，她端在手里。</figcaption>
+</figure>
+
 徽州人春晒茶叶、夏晒蕨菜、秋晒果蔬、冬晒乡俗——晒秋如今是四季的营生。圆匾是竹的，晒架是杉木的，撑出去就是眺窗外的半空：地无三尺平，那就向天借三尺。
 
 <figure>

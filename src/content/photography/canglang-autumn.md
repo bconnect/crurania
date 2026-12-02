@@ -55,6 +55,13 @@ tags: [苏州, 秋天, 园林, 光影]
 园中最多的是竹。历代园主都好这一口，五百名贤祠、翠玲珑、瑶华境界，竹径通幽是江南的老修辞。但沧浪亭的竹多了一点侠气——大概是苏舜钦那种「敢于论列是非」的脾气，还留在土里。
 
 <figure>
+<img src="/images/photography/canglang-06-golden-bamboo.webp" alt="金竹与粉墙，墙上的光斑">
+<figcaption>金竹的影子，比金竹好看。<br>竹子四季不变，变的是每天路过的光。</figcaption>
+</figure>
+
+园子里最多的不是花，是竹。金竹、翠竹、紫竹，三十多种。苏州人爱竹爱它不变；隔着山，徽州人爱竹爱它有节——同一片竹，两种读法。
+
+<figure>
 <img src="/images/photography/canglang-07-bamboo-path.webp" alt="竹林小径，光从顶上漏下来">
 <figcaption>往上长的全是直的，往下落的才是路。<br>竹径尽头是五百名贤祠，供着五百位与吴地有缘的先贤。</figcaption>
 </figure>

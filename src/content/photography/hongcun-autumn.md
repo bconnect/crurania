@@ -39,20 +39,18 @@ tags: [皖南, 宏村, 秋天, 徽州, 水乡]
 南湖凿于明万历三十五年，是族中一位叫胡重的女子主持捐资开挖的。徽州祠堂里女人没有名字，但南湖记住了她——五百年，一村人的洗刷饮马，都在她的主持里。
 
 <figure>
-<img src="/images/photography/hongcun-05-pond-corridor.webp" alt="黄叶临水，廊道与倒影">
-<figcaption>黄叶临水。水是园里唯一不修剪的东西。<br>其实水也修剪——它按照月亮的工期走。</figcaption>
+<img src="/images/photography/hongcun-05-lake-bridge.webp" alt="黄叶临水，石桥与上下倒影">
+<figcaption>石桥驮着行人，水驮着石桥。<br>黄叶落到哪边，哪边就先入冬。</figcaption>
 </figure>
 
 <figure>
-<img src="/images/photography/hongcun-06-golden-bamboo.webp" alt="金竹与粉墙，墙上的光斑">
-<figcaption>金竹的影子，比金竹好看。<br>竹子四季不变，变的是每天路过的光。</figcaption>
+<img src="/images/photography/hongcun-06-pond-village.webp" alt="枯黄荷叶前景，粉墙黛瓦的村落与远山">
+<figcaption>枯荷把村子衬得更白。<br>粉墙的白，是荷叶黄出来的。</figcaption>
 </figure>
 
-园子里最多的不是花，是竹。金竹、翠竹、紫竹，三十多种。苏州人爱竹爱它不变，徽州人爱竹爱它有节——同一片竹，两种读法。
-
 <figure>
-<img src="/images/photography/hongcun-07-bamboo-path.webp" alt="竹林小径，光从顶上漏下来">
-<figcaption>往上长的全是直的，往下落的才是路。<br>这是全村最安静的一段路，游客的队伍走不到这里。</figcaption>
+<img src="/images/photography/hongcun-07-flower-boat.webp" alt="载满彩伞的竹筏静泊湖面，倒影里黄叶漂浮">
+<figcaption>花伞上了竹筏，就是村里的花船。<br>水面那份颜色，是它寄存在南湖的。</figcaption>
 </figure>
 
 月沼在村心，也是永乐年间凿的，刻意修成半月。族人的说法是：花开则落，月盈则亏，凡事留一线。一池水照了六百年——照过徽商起屋，照过游客如织，水面还是那半轮月。

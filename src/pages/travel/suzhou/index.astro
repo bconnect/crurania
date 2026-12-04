@@ -5,6 +5,7 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import TocRow from '../../../components/TocRow.astro';
 import { getCollection } from 'astro:content';
+import { HUB_VIDEOS, HUB_THEMES } from '../../../data/suzhou-videos';
 
 const all = (await getCollection('suzhou')).filter((e) => !e.data.draft);
 const byType = (t: string) => all.filter((e) => e.data.type === t);
@@ -15,6 +16,10 @@ const places = byType('place');
 const anecdotes = byType('anecdote');
 const done = (arr: unknown[]) => arr.filter((e: any) => !e.data.draft).length;
 const fmt = (d?: Date) => d ? `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}` : '';
+const videoCount = HUB_VIDEOS.length + 11; // 主页归档 + 各网点
+const themeGroups = Object.entries(HUB_THEMES)
+  .map(([key, zh]) => ({ key, zh, items: HUB_VIDEOS.filter((v) => v.theme === key) }))
+  .filter((g) => g.items.length > 0);
 ---
 <Base title="苏州三日" description="2026年11月 · 苏州：三天计划、笔记、照片、时间表、地点与野史。">
   <Header current="travel" />
@@ -33,7 +38,25 @@ const fmt = (d?: Date) => d ? `${d.getFullYear()}.${String(d.getMonth() + 1).pad
     <TocRow num="05" zh="地点" en="Places" desc="每处名胜的介绍与索引" count={done(places) || undefined} href="/travel/suzhou/places/" />
     <TocRow num="06" zh="野史" en="Anecdotes" desc="正史之外的苏州，出处放文末" count={done(anecdotes) || undefined} href="/travel/suzhou/anecdotes/" />
     <TocRow num="07" zh="人文攻略" en="Guide" desc="手绘古城水系名园图、十大名园讲解、八大美食、十位名人、游园锦囊" href="/travel/suzhou/guide/" />
+    <TocRow num="08" zh="影像长物" en="Films" desc="此行六十一段视频：访谈、造园、茶事、赏石、水乡，分卷归档" count={videoCount} href="#films" />
   </nav>
+
+  <section id="films" class="films">
+    <h2 class="films-title"><span>影像长物</span><i>SIXTY-ONE CLIPS · 网点已归各园，此处为总档</i></h2>
+    {themeGroups.map((g) => (
+      <details class="film-group">
+        <summary><b>{g.zh}</b><span>{g.items.length} 段</span></summary>
+        <div class="film-grid">
+          {g.items.map((v) => (
+            <figure class="film-item">
+              <video src={v.src} poster={v.poster} controls preload="none" playsinline />
+              <figcaption>{v.title}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </details>
+    ))}
+  </section>
 
   <Footer editUrl="https://github.com/bconnect/crurania/tree/main/src/content/suzhou" editLabel="✎ 管理本专题文件 ↗" />
 </Base>
@@ -46,5 +69,19 @@ const fmt = (d?: Date) => d ? `${d.getFullYear()}.${String(d.getMonth() + 1).pad
   .hero .en { font-family: var(--mono); font-size: 12px; color: var(--dawn); letter-spacing: .35em; text-transform: uppercase; margin-top: 16px; }
   .lede { font-family: var(--serif); font-size: 17px; color: #55524c; margin-top: 24px; max-width: 34em; }
   .toc { padding: 0 48px 64px; }
-  @media (max-width: 860px) { .hero, .toc { padding-left: 22px; padding-right: 22px; } }
+  .films { padding: 0 48px 72px; }
+  .films-title { display: flex; align-items: baseline; gap: 18px; border-top: 1px solid var(--line); padding-top: 36px; margin-bottom: 24px; }
+  .films-title span { font-family: var(--serif); font-size: 26px; letter-spacing: .25em; color: var(--ink); }
+  .films-title i { font-family: var(--mono); font-style: normal; font-size: 11px; letter-spacing: .18em; color: var(--gray); }
+  .film-group { border-bottom: 1px solid var(--line); }
+  .film-group summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; padding: 18px 4px; user-select: none; }
+  .film-group summary::-webkit-details-marker { display: none; }
+  .film-group summary b { font-family: var(--serif); font-size: 19px; letter-spacing: .18em; color: var(--ink); }
+  .film-group summary span { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; color: var(--gray); }
+  .film-group summary::after { content: "+"; font-size: 18px; color: var(--dawn); margin-left: 12px; }
+  .film-group[open] summary::after { content: "−"; }
+  .film-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 8px 0 28px; }
+  .film-item video { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #e9e4d8; border: 1px solid var(--line); }
+  .film-item figcaption { margin-top: 8px; font-size: 12px; font-family: var(--mono); letter-spacing: .06em; color: var(--gray); }
+  @media (max-width: 860px) { .hero, .toc, .films { padding-left: 22px; padding-right: 22px; } .film-grid { grid-template-columns: 1fr; } .films-title { flex-direction: column; gap: 8px; } }
 </style>

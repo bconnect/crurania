@@ -31,9 +31,12 @@ const item = (e: any) => ({
 });
 
 const chapters = (await getCollection('reading')).filter((e) => !e.data.draft).map(item);
-const others = ['photography', 'travel', 'works', 'timeline'].flatMap(
-  (c) => (await getCollection(c as any)).filter((e) => !e.data.draft).map(item),
-);
+const others: any[] = [];
+for (const c of ['photography', 'travel', 'works', 'timeline'] as const) {
+  for (const e of await getCollection(c)) {
+    if (!e.data.draft) others.push(item(e));
+  }
+}
 
 const nodes = [
   ...Object.keys(ZH).map((sec) => ({ name: ZH[sec], sec, kind: 'section', value: sec === 'reading' ? chapters.length : others.filter((o) => o.sec === sec).length })),

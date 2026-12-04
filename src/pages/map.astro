@@ -7,12 +7,13 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 
+/* 梵高阿尔勒调色盘：五主星浓郁分色 */
 const COLORS: Record<string, string> = {
-  reading:     '#b8621e', // 晨曦琥珀
-  photography: '#1a1917', // 墨色
-  travel:      '#6f6a61', // 暖灰
-  works:       '#4a463f', // 深褐墨
-  timeline:    '#a39d92', // 浅暖灰
+  reading:     '#e8960f', // 向日葵金
+  photography: '#2b5da6', // 星夜钴蓝
+  travel:      '#35755a', // 柏树墨绿
+  works:       '#6a5fa3', // 鸢尾紫
+  timeline:    '#d98c8c', // 杏花粉
 };
 const ZH: Record<string, string> = {
   reading: '读书笔记', photography: '摄影', travel: '旅游纪实', works: '作品', timeline: '大事记',
@@ -102,17 +103,26 @@ const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g,
       data: DATA.nodes.map((n) => {
         if (n.kind === 'section') return {
           ...n,
-          symbolSize: 34 + Math.sqrt(n.value) * 3.2,
-          itemStyle: { color: catColor(n.sec), borderColor: '#faf8f4', borderWidth: 2 },
+          symbolSize: 36 + Math.sqrt(n.value) * 3.4,
+          itemStyle: {
+            color: catColor(n.sec), borderColor: '#faf8f4', borderWidth: 2,
+            shadowBlur: 18, shadowColor: catColor(n.sec), shadowOffsetY: 0,
+          },
           label: { show: true, color: '#1a1917', fontWeight: 'bold', fontSize: 15 },
         };
-        if (n.kind === 'book') return {
+        if (n.kind === 'book') return n.name === '下一本' ? {
+          ...n,
+          symbolSize: 18,
+          itemStyle: { color: '#faf8f4', borderColor: '#a39d92', borderWidth: 1.5, borderType: 'dashed' },
+          label: { show: true, color: '#a39d92', fontSize: 13 },
+        } : {
           ...n,
           symbolSize: n.value ? 20 + Math.sqrt(n.value) * 2.4 : 18,
-          itemStyle: n.name === '下一本'
-            ? { color: '#faf8f4', borderColor: '#a39d92', borderWidth: 1.5, borderType: 'dashed' }
-            : { color: tint(catColor(n.sec), 0.55), borderColor: catColor(n.sec), borderWidth: 2 },
-          label: { show: true, color: n.name === '下一本' ? '#a39d92' : catColor(n.sec), fontSize: 13 },
+          itemStyle: {
+            color: tint(catColor(n.sec), 0.62), borderColor: catColor(n.sec), borderWidth: 2,
+            shadowBlur: 8, shadowColor: tint(catColor(n.sec), 0.3),
+          },
+          label: { show: true, color: catColor(n.sec), fontSize: 13, fontWeight: 'bold' },
         };
         return {
           ...n,

@@ -54,13 +54,14 @@ const links = [
   { source: '读书笔记', target: '鬼谷子' },
   { source: '读书笔记', target: '下一本' },
 ];
-const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g, '<\\/');
+const payload = JSON.stringify({ nodes, links, colors: COLORS, tall }).replace(/<\//g, '<\\/');
 ---
 <div class={tall ? 'gmap tall' : 'gmap'} id="gmap" role="application" aria-label="全站内容星图"></div>
 
 <script is:inline src="/vendor/echarts.min.js"></script>
 <script is:inline define:vars={{ payload }}>
   const DATA = JSON.parse(payload);
+  const K = DATA.tall ? 2 : 1; // 页面模式放大一档：节点尺寸/斥力×2、边长加倍
   const chart = echarts.init(document.getElementById('gmap'), null, { renderer: 'canvas' });
   const catColor = (sec) => DATA.colors[sec];
   const tint = (hex, f) => {
@@ -82,7 +83,7 @@ const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g,
     },
     series: [{
       type: 'graph', layout: 'force', roam: true, zoom: 1,
-      force: { repulsion: 70, edgeLength: [25, 65], gravity: 0.14, friction: 0.3 },
+      force: { repulsion: 70 * K, edgeLength: [25 * K, 65 * K], gravity: 0.14, friction: 0.3 },
       label: {
         show: true, position: 'bottom', distance: 4,
         fontFamily: 'Georgia, "Noto Serif SC", serif',
@@ -92,30 +93,30 @@ const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g,
       data: DATA.nodes.map((n) => {
         if (n.kind === 'section') return {
           ...n,
-          symbolSize: 18 + Math.sqrt(n.value) * 1.7,
+          symbolSize: (18 + Math.sqrt(n.value) * 1.7) * K,
           itemStyle: {
             color: catColor(n.sec), borderColor: '#faf8f4', borderWidth: 2,
-            shadowBlur: 10, shadowColor: catColor(n.sec), shadowOffsetY: 0,
+            shadowBlur: 10 * K, shadowColor: catColor(n.sec), shadowOffsetY: 0,
           },
           label: { show: true, color: '#1a1917', fontWeight: 'bold', fontSize: 15 },
         };
         if (n.kind === 'book') return n.name === '下一本' ? {
           ...n,
-          symbolSize: 9,
+          symbolSize: 9 * K,
           itemStyle: { color: '#faf8f4', borderColor: '#a39d92', borderWidth: 1.5, borderType: 'dashed' },
           label: { show: true, color: '#a39d92', fontSize: 13 },
         } : {
           ...n,
-          symbolSize: n.value ? 10 + Math.sqrt(n.value) * 1.2 : 9,
+          symbolSize: n.value ? (10 + Math.sqrt(n.value) * 1.2) * K : 9 * K,
           itemStyle: {
             color: tint(catColor(n.sec), 0.62), borderColor: catColor(n.sec), borderWidth: 2,
-            shadowBlur: 5, shadowColor: tint(catColor(n.sec), 0.3),
+            shadowBlur: 5 * K, shadowColor: tint(catColor(n.sec), 0.3),
           },
           label: { show: true, color: catColor(n.sec), fontSize: 13, fontWeight: 'bold' },
         };
         return {
           ...n,
-          symbolSize: 4,
+          symbolSize: 4 * K,
           itemStyle: { color: tint(catColor(n.sec), 1 - n.op * 0.45), opacity: 0.5 + n.op * 0.5 },
           label: { show: false },
         };

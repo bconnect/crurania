@@ -1,0 +1,136 @@
+---
+/* 道德经专题主体 —— /reading/ 与 /reading/daodejing/ 共用
+   variant: "index"（/reading/，收纳态，不显示自链）| "topic"（专题页，显示"全部读书笔记"回链） */
+interface Props { variant?: 'index' | 'topic' }
+const { variant = 'topic' } = Astro.props;
+
+const chapters = Array.from({ length: 81 }, (_, i) => i + 1);
+const his = [
+  { q: '柔是变化的状态。', ref: 10 },
+  { q: '虚是包容万物的能力。', ref: 11 },
+  { q: '平凡普通是大道的特征，非凡是大脑的特征。', ref: 53 },
+  { q: '道家修的是功夫，不是知识。', ref: 54 },
+  { q: '扰我清静者，助我行者也。', ref: 78 },
+];
+const zhNum = (n: number) => String(n).replace(/\d/g, (d) => '〇一二三四五六七八九'[+d]);
+---
+<main class="ddj">
+  <header class="head">
+    <div class="crumb"><a href="/">CRURANIA</a> / 读书笔记</div>
+    <h1>道德经 <span class="en">DAO DE JING · EIGHTY-ONE CHAPTERS</span></h1>
+    <p class="lede">
+      王弼本为底本，逐章精读，八十一篇。每章以<b>一好、一改、一惑</b>并读：好者入摘记，改者入随笔，惑者入疑问；
+      无疑，便拟一问——章章收在"先记着，往下读"。笔记起于五月十三日，成于六月二十六日，
+      从"柔是变化的状态"读至"为而不争"。
+    </p>
+    <div class="stats">
+      <span><b>81</b> 章</span>
+      <span><b>37 + 44</b> 道经 · 德经</span>
+      <span>底本 <b>王弼注</b></span>
+      <span>并法 <b>好 · 改 · 惑</b></span>
+    </div>
+  </header>
+
+  <section class="grid-wrap" aria-label="八十一章目录">
+    <div class="grid">
+      {chapters.map((n) => (
+        <a
+          class={n >= 38 ? 'cell de' : 'cell'}
+          href={`/reading/daodejing-ch${n}/`}
+          aria-label={`第${zhNum(n)}章`}
+        >
+          <span class="n">{n}</span>
+          <span class="t">章</span>
+        </a>
+      ))}
+    </div>
+    <div class="legend">
+      <span><i class="dot dao"></i>上篇 · 道经（一—三七）</span>
+      <span><i class="dot dejing"></i>下篇 · 德经（三八—八一）</span>
+      <span class="hint">九九方阵 · 一章一格</span>
+    </div>
+  </section>
+
+  <section class="his">
+    <h2>他的句子 <span class="en">FROM THE NOTES</span></h2>
+    <div class="quotes">
+      {his.map((h) => (
+        <a class="q" href={`/reading/daodejing-ch${h.ref}/`}>
+          <blockquote>{h.q}</blockquote>
+          <span class="ref">第 {h.ref} 章 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="rel">
+    <h2>相关专题</h2>
+    <a class="rel-row" href="/guiguzi/">
+      <span class="t">鬼谷子 · 纵横学知识图谱</span>
+      <span class="d">捭阖、反应、飞箝、揣摩——十五篇力导向图谱 →</span>
+    </a>
+    {variant === 'topic' && (
+      <a class="rel-row" href="/reading/">
+        <span class="t">全部读书笔记</span>
+        <span class="d">八十一章目录 →</span>
+      </a>
+    )}
+  </section>
+</main>
+
+<style>
+  .ddj { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  .crumb { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--gray); margin-bottom: 1.25rem; }
+  .crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .crumb a:hover { color: var(--dawn); border-color: var(--dawn); }
+  .head h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: .04em; }
+  .head .en { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; letter-spacing: .3em; color: var(--dawn); margin-top: .6rem; }
+  .lede { max-width: 46rem; margin-top: 1.5rem; font-size: .95rem; line-height: 1.9; color: var(--ink); }
+  .lede b { color: var(--dawn); font-weight: 600; }
+  .stats { display: flex; flex-wrap: wrap; gap: .6rem 2.2rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .78rem; color: var(--gray); letter-spacing: .08em; }
+  .stats b { color: var(--ink); font-weight: 600; }
+
+  .grid-wrap { margin-top: 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+  .cell {
+    display: flex; align-items: baseline; justify-content: center; gap: .15em;
+    aspect-ratio: 1; border: 1px solid var(--line); background: var(--paper);
+    text-decoration: none; color: var(--ink); transition: background .15s, color .15s, border-color .15s;
+  }
+  .cell .n { font-family: var(--serif); font-size: clamp(.9rem, 2.2vw, 1.5rem); font-weight: 600; }
+  .cell .t { font-size: .6rem; color: var(--gray); }
+  .cell:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .cell:hover .t { color: var(--paper); }
+  .cell.de { border-color: color-mix(in srgb, var(--dawn) 45%, var(--line)); }
+  .cell.de .n { color: var(--dawn); }
+  .cell.de:hover { background: var(--dawn); border-color: var(--dawn); color: var(--paper); }
+  .cell.de:hover .n, .cell.de:hover .t { color: var(--paper); }
+  .legend { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 1rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--gray); }
+  .legend .hint { margin-left: auto; }
+  .dot { display: inline-block; width: .55em; height: .55em; margin-right: .5em; }
+  .dot.dao { background: var(--ink); }
+  .dot.dejing { background: var(--dawn); }
+
+  .his { margin-top: 4rem; }
+  .his h2, .rel h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.2rem; }
+  .his .en { font-family: var(--mono); font-size: .68rem; font-weight: 400; letter-spacing: .25em; color: var(--gray); margin-left: .8rem; }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .q { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; background: var(--paper); padding: 1.4rem 1.3rem; text-decoration: none; transition: background .15s; }
+  .q:hover { background: color-mix(in srgb, var(--dawn) 7%, var(--paper)); }
+  .q blockquote { font-family: var(--serif); font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
+  .q .ref { font-family: var(--mono); font-size: .7rem; letter-spacing: .15em; color: var(--dawn); }
+
+  .rel { margin-top: 4rem; }
+  .rel-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem .2rem; border-top: 1px solid var(--line); text-decoration: none; transition: padding .15s; }
+  .rel-row:last-child { border-bottom: 1px solid var(--line); }
+  .rel-row:hover { padding-left: .7rem; }
+  .rel-row .t { font-family: var(--serif); font-weight: 600; color: var(--ink); }
+  .rel-row .d { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--gray); }
+  .rel-row:hover .t { color: var(--dawn); }
+
+  @media (max-width: 34rem) {
+    .grid { gap: 3px; }
+    .cell .t { display: none; }
+    .legend .hint { display: none; }
+  }
+</style>

@@ -1,29 +1,13 @@
 ---
+/* 读书笔记 = 道德经专题（合集现仅道德经八十一章；
+   若日后录入其他书籍，请在本页追加"其他书目"区块，勿恢复 81 行平铺） */
 import Base from '../../layouts/Base.astro';
-import SectionList from '../../components/SectionList.astro';
-import { getCollection } from 'astro:content';
-const items = (await getCollection('reading')).filter((e) => !e.data.draft)
-  .sort((a, b) => (b.data.date ?? 0) - (a.data.date ?? 0));
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import DaodejingTopic from '../../components/reading/DaodejingTopic.astro';
 ---
-<Base title="读书笔记">
-  <a class="feature" href="/reading/daodejing/">
-    <span class="k">专题</span>
-    <span class="t">道德经 · 八十一章精读</span>
-    <span class="d">王弼本逐章笔记 · 九九方阵 →</span>
-  </a>
-  <SectionList section="reading" zh="读书笔记" en="Reading Notes" items={items} />
+<Base title="读书笔记 · 道德经八十一章" description="《道德经》王弼本逐章精读笔记八十一篇——一好入摘记，一改入随笔，一惑入疑问。">
+  <Header current="reading" />
+  <DaodejingTopic variant="index" />
+  <Footer editUrl="https://github.com/bconnect/crurania/edit/main/src/pages/reading/index.astro" />
 </Base>
-
-<style>
-  .feature {
-    display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 1.2rem;
-    max-width: 62rem; margin: 0 auto; padding: 1.1rem 1.5rem;
-    border: 1px solid color-mix(in srgb, var(--dawn) 45%, var(--line)); border-top: 3px solid var(--dawn);
-    text-decoration: none; transition: background .15s;
-  }
-  .feature:hover { background: color-mix(in srgb, var(--dawn) 7%, var(--paper)); }
-  .feature .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .25em; color: var(--dawn); }
-  .feature .t { font-family: var(--serif); font-weight: 700; color: var(--ink); }
-  .feature .d { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--gray); }
-  @media (max-width: 34rem) { .feature { grid-template-columns: 1fr; gap: .3rem; } }
-</style>

@@ -46,7 +46,6 @@ const axisNodes = [...timeline]
 <Base>
   <Header />
   <section class="hero-map">
-    <span class="ghost" aria-hidden="true">晨曦</span>
     <GardenMap />
     <div class="hero-overlay">
       <div class="kicker"><i>[</i> 朱 曦 / ZHU XI — 数字花园 <i>]</i></div>
@@ -93,18 +92,11 @@ const axisNodes = [...timeline]
 <style>
   /* 星图首屏 */
   .hero-map { position: relative; overflow: hidden; min-height: calc(100vh - 110px); border-bottom: 1px solid var(--line); }
-  /* 星图限宽居中：不随宽屏摊满全背景，保持一团星座的密度 */
+  /* 星图居右上 1/3：标题居左，星图一方天 */
   .hero-map :global(.gmap) {
-    left: 50%; right: auto; transform: translateX(-50%);
-    width: min(1020px, 94%);
-  }
-  .ghost {
-    position: absolute; top: 50%; right: 2%; transform: translateY(-50%);
-    writing-mode: vertical-rl; z-index: 1; user-select: none;
-    font-family: var(--serif); font-weight: 700;
-    font-size: clamp(150px, 26vw, 340px); line-height: 1; letter-spacing: .12em;
-    color: transparent; -webkit-text-stroke: 1px rgba(26, 25, 23, .09);
-    pointer-events: none;
+    left: auto; transform: none;
+    top: 24px; right: 48px; bottom: 48px;
+    width: 33.333%; min-width: 380px;
   }
   .hero-overlay {
     position: absolute; z-index: 3; pointer-events: none;
@@ -137,5 +129,7 @@ const axisNodes = [...timeline]
     .toc { padding: 0 22px; }
     .hero-overlay { padding: 0 22px; transform: translateY(-66%); }
     .hero-overlay .sub { font-size: 13px; }
+    /* 窄屏：星图回到全幅背景 */
+    .hero-map :global(.gmap) { top: 0; right: 0; bottom: 0; left: 0; width: 100%; min-width: 0; }
   }
 </style>

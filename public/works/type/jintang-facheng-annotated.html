@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>晋唐文脉与复归法程：第一卷与第四卷详注典藏范本</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --paper: #ffffff;
+    --xuan: #fcfaf5;
+    --ink: #1a1e24;
+    --ink-sub: #4f5b69;
+    --cinnabar: #9e2a2b;
+    --cinnabar-bg: #fdf3f2;
+    --indigo: #1f3b5c;
+    --indigo-bg: #eef3f9;
+    --ochre: #825629;
+    --ochre-bg: #faf4eb;
+    --border: #dcd5c9;
+    --shadow: 0 12px 36px rgba(20, 24, 31, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.92;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 36px;
+    padding: 36px 28px 96px;
+  }
+  @media (max-width: 980px) {
+    .shell { grid-template-columns: 1fr; }
+    .sidebar { position: static !important; max-height: none !important; }
+  }
+  .sidebar {
+    position: sticky;
+    top: 24px;
+    align-self: start;
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: var(--shadow);
+  }
+  .sidebar-title {
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--indigo);
+    border-bottom: 2px solid var(--cinnabar);
+    padding-bottom: 10px;
+    margin: 0 0 14px;
+  }
+  .toc {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .toc > li {
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .toc > li > a {
+    font-weight: 700;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+  }
+  .toc > li > a:hover { color: var(--cinnabar); }
+  .toc-sub {
+    list-style: none;
+    padding-left: 12px;
+    margin: 6px 0 0;
+    border-left: 1.5px solid var(--border);
+  }
+  .toc-sub li {
+    margin-bottom: 5px;
+    font-size: 12.5px;
+  }
+  .toc-sub a {
+    color: var(--ink-sub);
+    text-decoration: none;
+  }
+  .toc-sub a:hover { color: var(--indigo); }
+  .sidebar-actions {
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .btn-action {
+    background: var(--indigo);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .btn-action:hover { background: #142840; }
+
+  .article-paper {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 64px 72px;
+    box-shadow: var(--shadow);
+  }
+  @media (max-width: 700px) {
+    .article-paper { padding: 30px 22px; }
+  }
+  header.doc-header {
+    border-bottom: 2.5px solid var(--ink);
+    padding-bottom: 30px;
+    margin-bottom: 40px;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: var(--cinnabar);
+    color: #fff;
+    font-family: "Songti SC", "SimSun", serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.14em;
+    margin-bottom: 14px;
+  }
+  h1.doc-title {
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 31px;
+    line-height: 1.38;
+    margin: 0 0 12px;
+    color: #11151c;
+    font-weight: 700;
+  }
+  .doc-subtitle {
+    font-size: 15.5px;
+    color: var(--ink-sub);
+    margin: 0 0 22px;
+  }
+  .colophon-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    background: var(--xuan);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--ink-sub);
+  }
+  @media (max-width: 700px) {
+    .colophon-bar { grid-template-columns: 1fr; }
+  }
+  .colophon-bar strong { color: var(--ink); }
+
+  h2.vol-title {
+    font-family: "Songti SC", "Noto Serif CJK SC", "SimSun", serif;
+    font-size: 25px;
+    color: #111f33;
+    margin: 60px 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 2.5px solid var(--indigo);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  h2.vol-title .vol-tag {
+    font-family: sans-serif;
+    font-size: 14px;
+    background: var(--indigo);
+    color: #fff;
+    padding: 3px 11px;
+    border-radius: 4px;
+    letter-spacing: 0.06em;
+  }
+  h3.chap-title {
+    font-family: "Songti SC", "Noto Serif CJK SC", serif;
+    font-size: 20px;
+    color: var(--cinnabar);
+    margin: 40px 0 16px;
+    padding-left: 14px;
+    border-left: 4px solid var(--cinnabar);
+  }
+  h4.sub-title {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: var(--indigo);
+    margin: 26px 0 10px;
+  }
+  p {
+    margin: 0 0 18px;
+    text-align: justify;
+    max-width: 68ch;
+  }
+  ul, ol {
+    margin: 0 0 22px;
+    padding-left: 24px;
+    max-width: 68ch;
+  }
+  li { margin-bottom: 10px; }
+
+  .quote-block {
+    margin: 26px 0;
+    padding: 18px 24px;
+    background: var(--cinnabar-bg);
+    border-left: 4px solid var(--cinnabar);
+    border-radius: 0 8px 8px 0;
+    font-family: "Songti SC", "Noto Serif CJK SC", serif;
+    font-size: 15.5px;
+    color: #361515;
+    max-width: 68ch;
+  }
+  .quote-block cite {
+    display: block;
+    margin-top: 8px;
+    font-style: normal;
+    font-family: sans-serif;
+    font-size: 12.8px;
+    color: var(--cinnabar);
+    font-weight: 600;
+  }
+
+  .archive-card {
+    background: var(--ochre-bg);
+    border: 1px solid #e3d2bc;
+    border-left: 4.5px solid var(--ochre);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 24px;
+    margin: 28px 0;
+    max-width: 68ch;
+  }
+  .archive-card h4 {
+    margin: 0 0 10px;
+    font-size: 16px;
+    color: var(--ochre);
+  }
+
+  figure.plate {
+    margin: 34px 0;
+    background: var(--xuan);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+  }
+  figure.plate svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  figcaption {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    line-height: 1.65;
+  }
+  figcaption strong { color: var(--ink); }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 28px 0 36px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  table.data-table th {
+    background: var(--indigo);
+    color: #fff;
+    text-align: left;
+    padding: 11px 14px;
+    font-weight: 600;
+    border: 1px solid var(--indigo);
+  }
+  table.data-table td {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.data-table tr:nth-child(even) td { background: #f9fafb; }
+
+  code.code-pill {
+    background: var(--indigo-bg);
+    color: var(--indigo);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.8px;
+    font-weight: 600;
+  }
+
+  /* Specimen Grid for Volume IV */
+  .specimen-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 28px 0 36px;
+  }
+  @media (max-width: 780px) {
+    .specimen-grid { grid-template-columns: 1fr; }
+  }
+  .specimen-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fff;
+    padding: 22px;
+  }
+  .specimen-tag {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .sheet-preview {
+    border: 1px solid #d5cfc4;
+    background: var(--xuan);
+    padding: 26px 28px 30px;
+    border-radius: 4px;
+  }
+  .sheet-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid #dcd5c9;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .yan-title {
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", "Songti SC", serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.06em;
+  }
+  .sheet-meta {
+    font-size: 11.5px;
+    color: var(--ochre);
+  }
+  .sheet-text p {
+    font-size: 13px;
+    line-height: 1.75;
+    margin: 0 0 11px;
+    color: #252b33;
+  }
+  .sheet-zhu {
+    border-left: 2.5px solid var(--cinnabar);
+    padding-left: 10px;
+    font-size: 12.2px;
+    color: var(--cinnabar);
+    margin: 12px 0 14px;
+  }
+  .sheet-sign {
+    text-align: right;
+    font-family: "Kaiti SC", "STKaiti", serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-top: 14px;
+  }
+
+  @media print {
+    body { background: #fff; font-size: 10.5pt; }
+    .sidebar { display: none; }
+    .shell { display: block; padding: 0; }
+    .article-paper { box-shadow: none; border: none; padding: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-title">典藏范本总目</div>
+    <ul class="toc">
+      <li><a href="#vol1">第一卷 千年文脉：清代以前旧文人书写与版刻美学详考</a>
+        <ul class="toc-sub">
+          <li><a href="#v1-1">第一章 魏晋手札：“尚韵”美学与日常尺牍的自然律动</a></li>
+          <li><a href="#v1-2">第二章 盛唐法度：颜楷宽博骨力与中宫开阔的建筑学</a></li>
+          <li><a href="#v1-3">第三章 晋唐写经：乌丝界栏与天地留白的古典理性网格</a></li>
+          <li><a href="#v1-4">第四章 两宋精椠：天宽地窄比例与“写刻本”版式巅峰</a></li>
+          <li><a href="#v1-5">第五章 明清流变：书卷气、馆阁体之弊与碑学救偏</a></li>
+          <li><a href="#v1-6">第六章 体系总括：清代以前旧文人书写的四大核心基因</a></li>
+        </ul>
+      </li>
+      <li><a href="#vol4">第四卷 复归法程：现代人重返晋唐旧文人书风实操体系</a>
+        <ul class="toc-sub">
+          <li><a href="#v4-1">第一章 器物之选：硬笔与毛笔的“近古参数”配置</a></li>
+          <li><a href="#v4-2">第二章 笔法三昧：在硬笔中复现中锋、顿挫与回锋</a></li>
+          <li><a href="#v4-3">第三章 简净颜体：减脂立骨与《勤礼》《麻姑》精临法</a></li>
+          <li><a href="#v4-4">第四章 晋唐行楷：从《争座位》到《圣教序》的过渡</a></li>
+          <li><a href="#v4-5">第五章 简化字补白：以晋唐草法与空间重整挽救单薄字形</a></li>
+          <li><a href="#v4-6">第六章 版面转译：电子文档与 A4 纸的高留白古籍网格</a></li>
+          <li><a href="#v4-7">第七章 实战样张：读书札记与个人署名扉页对照范例</a></li>
+          <li><a href="#v4-8">第八章 书斋日课：可持续的三阶修习与自检规约</a></li>
+        </ul>
+      </li>
+    </ul>
+    <div class="sidebar-actions">
+      <button class="btn-action" onclick="window.print()">打印 / 导出 A4 典藏范本 PDF</button>
+    </div>
+  </aside>
+
+  <main class="article-paper">
+    <header class="doc-header">
+      <span class="doc-badge">书学与版式考辨典藏范本 · 第一卷及第四卷增订详注版</span>
+      <h1 class="doc-title">晋唐文脉与复归法程：清代以前旧文人书写版刻美学详考暨当代晋唐书风实操范本</h1>
+      <p class="doc-subtitle">专论晋唐笔墨气度、宋明刻本空间比例，以及当代硬笔、毛笔与 A4/屏幕高留白排版的系统复归路径</p>
+      <div class="colophon-bar">
+        <div><strong>立骨基准：</strong>盛唐颜体（外紧内松 · 宽博中宫）</div>
+        <div><strong>行气取法：</strong>东晋手札（字断意连 · 疏朗呼吸）</div>
+        <div><strong>版式规约：</strong>天宽地窄 · 留白四成 · 墨黑朱批</div>
+      </div>
+    </header>
+
+    <!-- ==================== VOLUME I ==================== -->
+    <h2 class="vol-title" id="vol1"><span class="vol-tag">第一卷</span> 千年文脉：清代以前旧文人书写与版刻美学详考</h2>
+
+    <p>在清代以前两千余年的帝制中国，文字的书写与书籍的版刻从未被降格为纯粹的“信息传输技术”。对于旧时代的读书人而言，执笔临池是儒家“游于艺”的人格修养，而书籍的版式排布则是“文以载道”的礼乐秩序的外化。从东晋王谢士族的尺牍清谈，到盛唐颜真卿的庙堂丰碑与敦煌写经的乌丝界栏，再到两宋书院精椠与明代文人书斋题跋，中国古典视觉体系始终围绕着一个核心命题运转：<strong>如何在有限的纸幅之内，安顿笔墨的筋骨与天地间的清气？</strong></p>
+
+    <h3 class="chap-title" id="v1-1">第一章 魏晋手札：“尚韵”美学与日常尺牍的自然律动</h3>
+    <p>清代书论家梁巘在《评书帖》中提出“晋尚韵，唐尚法，宋尚意，元、明尚态”的著名断代。所谓“晋尚韵”，并非虚无缥缈的玄学辞藻，而是魏晋门阀士族在日常书信（尺牍）往来中形成的一种高度松弛、自然且充满内在节律的书写美学。今天我们所见的东晋名迹——如王羲之《姨母帖》《丧乱帖》《初月帖》《频有哀祸帖》《远宦帖》，以及王献之《鸭头丸帖》《中秋帖》《廿九日帖》——几乎无一例外都是长度仅三五寸至一尺余的日常手札。</p>
+
+    <h4 class="sub-title">1.1 尺牍媒介对笔法与行气的塑造</h4>
+    <p>魏晋时期，简牍逐渐退出历史舞台，质地轻薄、吸墨敏锐的麻纸与茧纸开始普及，但彼时并无后世装裱成巨幅立轴悬挂于高堂的习惯，文人写字皆是置于几案之上俯身疾书。这种物理场景直接决定了东晋书法的三大特征：</p>
+    <ul>
+      <li><strong>用笔虚和、起收不露锋芒</strong>：魏晋人执笔多采用“二指或三指单钩法”，掌心虚空，运腕轻灵。因此落笔时不作后世唐楷那样森严的“逆锋重顿”，而是顺势入纸、中锋铺毫、提按自然转换。线条看似温润如玉，实则内含筋骨，所谓“绵里裹铁”。</li>
+      <li><strong>单字随势赋形、绝不削足适履</strong>：在《丧乱帖》或《初月帖》中，同一行里的字有大有小、有扁有长、有正有欹。笔画少的字（如“一”“之”“以”）写得舒展清逸，笔画繁的字（如“羲”“頓”“首”）写得紧凑而不拥挤。古人深谙“因字立形”之理，绝不把每一个字强行塞进同样大小的方格子里。</li>
+      <li><strong>“字断意连”的呼吸节奏</strong>：魏晋行书之所以百看不厌，关键在于它极度克制物理上的“连笔”。大多数单字之间各自独立，但上一字最后一笔的收锋方向，在空中划出一道无形的弧线，精准指向下一字第一笔的起笔方位。视线随之跳跃，既有单字的稳固锚点，又有行气的流水行云，绝无现代“江湖体”那种胡乱缠绕的油滑之气。</li>
+    </ul>
+
+    <h4 class="sub-title">1.2 魏晋行间的“疏朗白道”</h4>
+    <p>细观日本皇室收藏的唐摹本《丧乱帖》及辽宁省博物馆藏《万岁通天帖》，我们会发现一个极易被现代初学者忽略的章法秘密：<strong>同一竖行之内，字与字之间的距离相对紧凑（约为字高的 0.15 至 0.25 倍），但行与行之间的空白却异常宽阔（往往达到字宽的 0.8 至 1.2 倍）</strong>。这种“纵紧横疏”的布白方式，在视觉上形成了清晰而从容的阅读通道，使整幅作品透出清凉通透的林下风度。</p>
+
+    <h3 class="chap-title" id="v1-2">第二章 盛唐法度：颜楷宽博骨力与中宫开阔的建筑学</h3>
+    <p>如果说东晋手札代表了旧文人书写的“天然风度”，那么盛唐楷书则代表了旧文人书写的“理性格局”。隋唐一统之后，科举制度将“书判”列为选官四科之一（“身、言、书、判”，要求“楷法遒美”），书写由此从魏晋士族的私密雅玩上升为帝国治理与君子立身的公共规范。</p>
+
+    <h4 class="sub-title">2.1 从初唐“斜画紧结”到盛唐“颜体正大”的范式革命</h4>
+    <p>初唐欧阳询（《九成宫醴泉铭》）、虞世南（《孔子庙堂碑》）、褚遂良（《雁塔圣教序》）虽各臻妙境，但总体上仍未完全脱离南北朝以来“斜画紧结、中宫收紧”的审美惯性——即横画向右上倾斜角度较大（约 8°–12°），字心收得极紧，外围撇捺向四周辐射，如同一位身姿挺拔、略带警觉的武士或清瘦高士。</p>
+    <p>直到盛唐天宝、大历年间，<strong>颜真卿</strong>横空出世，完成了一场震撼书史的空间革命。从早年《多宝塔碑》的端庄谨严，到中年《麻姑仙坛记》《颜勤礼碑》，再到晚年《颜家庙碑》，颜真卿将篆籀古法融入楷书，确立了中国书法史上最具建筑感与道德感的结构范式：</p>
+    <ul>
+      <li><strong>横平微弧、竖画如柱</strong>：颜真卿大幅放平了横画的倾斜度（仅微斜 2°–4°），使横画如建筑的梁枋般平正安稳；同时将竖画写得极其浑厚沉着，且左右两竖往往带有相向的微弧（如“门”“国”“正”的外框），宛如两根略带张力的石柱，稳稳托起整座殿堂。</li>
+      <li><strong>“外紧内松”与极致的“中宫开阔”</strong>：这是颜体与欧体最根本的空间差异。颜真卿将笔画的张力推向外围轮廓，使字内部的“中宫”留出极其充沛的空白。这不仅使颜楷在视觉上呈现出雍容大度、不卑不亢的君子气度，更在字内制造出极强的“呼吸感”——即便笔画厚重，也绝不显得憋闷闭塞。</li>
+      <li><strong>横轻竖重、转折圆韧</strong>：颜体横画细劲挺拔，竖画厚重饱满，形成强烈的质感对比；在横折钩等转折处，颜真卿弃用尖锐的折角，而是提笔暗过、圆转下按，形成圆润饱满的“肩部”，宋人称之为“如折钗股”“如屋漏痕”，既有金石之骨力，又有温润之肉感。</li>
+    </ul>
+
+    <div class="quote-block">
+      “鲁公之书，如忠臣烈士，道德君子，其端严尊重，人初见而畏之，然愈久而愈可爱也。其见宝于世者有必多，然虽多而不厌也。”
+      <cite>—— 北宋·欧阳修《集古录跋尾》</cite>
+    </div>
+
+    <h4 class="sub-title">2.2 颜体行草：理性法度与真挚性情的交融</h4>
+    <p>偏保守的审美往往担心楷书过于板滞，而行草又过于放纵。颜真卿的《争座位帖》（《论座位帖》）与《祭侄文稿》恰好提供了完美的解法。在《争座位帖》中，颜真卿保留了颜楷宽博的结字与圆厚的转折，但随着行笔速度加快，点画之间自然生出呼应与省简，字距行距随情绪起伏而疏密相间，既有庙堂之庄重，又有书斋之从容，堪称旧文人日常实用行楷的不二法门。</p>
+
+    <figure class="plate">
+      <svg viewBox="0 0 840 310" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="840" height="310" rx="10" fill="#ffffff"/>
+        <text x="420" y="28" text-anchor="middle" font-family="Songti SC, SimSun, serif" font-size="15" font-weight="bold" fill="#1a1e24">图版一：晋唐楷法空间结构建筑学对比（初唐欧楷“内紧外拓” vs 盛唐颜楷“外紧内松”）</text>
+
+        <!-- Left: Ou Style (Inner Tight, Outer Radiating) -->
+        <rect x="42" y="48" width="355" height="238" rx="8" fill="#fafbfc" stroke="#d5cfc4" stroke-width="1.2"/>
+        <text x="219" y="74" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#4f5b69">一、 初唐欧楷范式（以《九成宫》为代表）</text>
+        <text x="219" y="94" text-anchor="middle" font-size="12" fill="#825629">结构特征：中宫收紧 · 斜画紧结 · 险绝瘦硬</text>
+        <!-- Visual Diagram of Ou Structure -->
+        <rect x="139" y="108" width="160" height="120" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+        <!-- Tight inner box -->
+        <rect x="195" y="146" width="48" height="44" fill="#eef3f9" stroke="#1f3b5c" stroke-width="1.5"/>
+        <!-- Radiating arrows outward -->
+        <line x1="195" y1="146" x2="152" y2="118" stroke="#9e2a2b" stroke-width="1.2"/>
+        <line x1="243" y1="146" x2="286" y2="118" stroke="#9e2a2b" stroke-width="1.2"/>
+        <line x1="195" y1="190" x2="152" y2="218" stroke="#9e2a2b" stroke-width="1.2"/>
+        <line x1="243" y1="190" x2="286" y2="218" stroke="#9e2a2b" stroke-width="1.2"/>
+        <text x="219" y="173" text-anchor="middle" font-size="11" font-weight="bold" fill="#1f3b5c">中宫紧缩</text>
+        <text x="219" y="248" text-anchor="middle" font-size="11.5" fill="#1a1e24">视觉气度：如清瘦高士或拔剑武士，峻拔凌厉</text>
+        <text x="219" y="266" text-anchor="middle" font-size="11" fill="#4f5b69">现代硬笔难点：极易写得尖刻局促、缺乏宽博感</text>
+
+        <!-- Right: Yan Style (Outer Tense, Inner Spacious) -->
+        <rect x="443" y="48" width="355" height="238" rx="8" fill="#fdf3f2" stroke="#9e2a2b" stroke-width="1.5"/>
+        <text x="620" y="74" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#9e2a2b">二、 盛唐颜楷范式（以《勤礼碑》《麻姑》为代表）</text>
+        <text x="620" y="94" text-anchor="middle" font-size="12" fill="#1f3b5c">结构特征：外紧内松 · 横轻竖重 · 宽博开阔</text>
+        <!-- Visual Diagram of Yan Structure -->
+        <rect x="540" y="108" width="160" height="120" fill="#ffffff" stroke="#e2b4b4" stroke-dasharray="3 3"/>
+        <!-- Spacious inner zone -->
+        <rect x="562" y="122" width="116" height="92" rx="10" fill="#faf4eb" stroke="#825629" stroke-width="1.8"/>
+        <!-- Inward tension arrows on outer frame -->
+        <line x1="544" y1="168" x2="560" y2="168" stroke="#9e2a2b" stroke-width="1.5"/>
+        <line x1="696" y1="168" x2="680" y2="168" stroke="#9e2a2b" stroke-width="1.5"/>
+        <text x="620" y="164" text-anchor="middle" font-size="12" font-weight="bold" fill="#825629">中宫极度开阔</text>
+        <text x="620" y="182" text-anchor="middle" font-size="10.5" fill="#1a1e24">（字内留白丰沛通透）</text>
+        <text x="620" y="248" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a1e24">视觉气度：如忠臣君子端坐庙堂，厚重可信</text>
+        <text x="620" y="266" text-anchor="middle" font-size="11" fill="#1f3b5c">现代适配性：收减20%肥厚后，最合高留白理性审美</text>
+      </svg>
+      <figcaption><strong>图版一考辨：</strong>颜真卿将汉字内部空间（中宫）极大释放，这与现代高留白版面设计在底层空间哲学上完全同构——皆是通过“内部留空”来消除压迫感、建立从容尊严。</figcaption>
+    </figure>
+
+    <h3 class="chap-title" id="v1-3">第三章 晋唐写经：乌丝界栏与天地留白的古典理性网格</h3>
+    <p>谈及晋唐书写与版面美学，除了传世名家法帖，还有一个极其珍贵且直接反映古人“日常排版规矩”的宝库——<strong>敦煌藏经洞出土的晋唐写经卷子</strong>（如西凉建初十二年写本《妙法莲华经》、盛唐宫廷经生写本《金刚般若波罗蜜经》等）。</p>
+    <p>唐代宫廷与大寺院设有所谓“写经生”，他们抄写佛经并非狂放的艺术创作，而是高度严谨的<strong>“手工排版工程”</strong>，其版面规制展现出令人惊叹的古典理性：</p>
+    <ul>
+      <li><strong>天地宽舒与乌丝界栏（U-si Jie-lan）</strong>：经生在抄写前，必先在黄麻纸上用极淡的墨线或铅笔（古称“乌丝栏”或“朱丝栏”）划出上下边栏与等宽的竖向列线。纸张上下留出宽阔的天头与地脚，行距严格均等，每行字数固定（通常为十七字）。这种网格制度既保证了长卷阅读的极致秩序，又让每一列文字在规整的框线内保持灵动的笔锋。</li>
+      <li><strong>字形扁方、横画微斜的“经生体”法度</strong>：唐人写经楷书多取法欧、虞、褚、颜，字形略呈扁方，横画起笔顿按分明，收笔稳健，字内留白均匀。正因为其严谨而不失手写温度，晚清民国学者沈曾植、弘一法师（李叔同）均曾深入研习唐人写经，从中提炼出清凉静穆的文人书风。</li>
+    </ul>
+
+    <h3 class="chap-title" id="v1-4">第四章 两宋精椠：天宽地窄比例与“写刻本”版式巅峰</h3>
+    <p>五代至两宋，雕版印刷术臻于成熟，旧文人的版面美学由此从手写卷轴正式定型为<strong>“书籍版刻法式”</strong>。明清藏书家之所以视宋版书为“天壤间至宝”，不仅因其校勘精审，更因其版式设计达到了中国书籍史的最高美学水准。</p>
+    <ul>
+      <li><strong>“天宽地窄”的视觉重心哲学</strong>：宋代浙本、蜀本的版框位置从不居于纸面正中，而是刻意下移，使版框上方的<strong>“天头”占据全页高度的 20% 至 28%</strong>，而版框下方的<strong>“地脚”仅占 10% 至 14%</strong>。在视觉心理学上，上方留出大片空白如同高远的天空，使下方版心如大地般沉稳安定；在实用上，宽阔的天头正好供读书人用朱笔或墨笔书写眉批、校勘记与读书心得，使“作者之文”与“读者之思”在同一页纸上形成跨越时空的对话。</li>
+      <li><strong>“写刻本”保留的晋唐笔意</strong>：宋代刻印书籍，往往延请善书名士（甚至直接摹刻颜真卿、欧阳询、柳公权或苏轼、黄庭坚手迹）写样上板。刻工运刀如笔，完整保留了楷书的起笔顿挫、撇捺锋芒与提按粗细变化（即“写刻本”），与清代康乾以后逐渐僵化的“匠体宋体字”（横细如丝、竖粗如棍、末端带三角装饰）有着天壤之别。</li>
+      <li><strong>字大行疏、白多黑少</strong>：宋刻精品（如南宋两浙东路茶盐司刻《周易注疏》、建安余仁仲万卷堂刻《礼记》）往往每半叶仅八行或九行，每行十六字至十八字，行间留白宽裕，全页墨色覆盖率低，读之如行山阴道上，目力毫不疲劳。</li>
+    </ul>
+
+    <h3 class="chap-title" id="v1-5">第五章 明清流变：书卷气、馆阁体之弊与碑学救偏</h3>
+    <p>进入明清两代，旧文人书写与版刻在继承晋唐两宋的同时，也经历了两次重要的内部分化：</p>
+    <ul>
+      <li><strong>明代文人的“书卷气”与仿宋精刻</strong>：明代吴门书派（祝允明、文徵明、王宠）以及晚明董其昌，极力推崇晋唐手札的清雅散淡。尤其是王宠的小楷（如《游包山集》）与文徵明的行草，字距疏朗、笔意清劲，将“书卷气”推向极致；同时，明代嘉靖、万历年间的文人刻书家（如袁褧嘉趣堂刻《世说新语》、汪士汉刻《秘书二十一种》）刻意复刻宋版白棉纸疏朗版式，纸白墨黑，雅洁无比。</li>
+      <li><strong>清代“馆阁体”对书写灵性的窒息</strong>：清代科举制度日趋严密，殿试与朝考对卷面字体的要求近乎苛刻，逐渐演变为千篇一律的<strong>“馆阁体”</strong>（世称“乌、方、光”——墨色乌黑、字形方正、笔画光洁无毛刺）。馆阁体虽有极高的整齐度，却彻底阉割了晋唐书法的笔势变化、参差错落与真挚性情，使日常书写沦为毫无灵魂的机械描摹。</li>
+      <li><strong>清代碑学运动的历史功过</strong>：乾嘉以后，阮元（《南北书派论》《北碑南帖论》）、包世臣（《艺舟双楫》）、康有为（《广艺舟双楫》）掀起声势浩大的碑学运动，以汉魏六朝摩崖碑版之金石雄强反拨馆阁体的柔媚油滑，开创了近代书法的雄浑新局。然而，碑学偏重展厅大字与金石剥蚀之态，在普通士子的日常实用小字与晚清石印、铅印出版物中，旧文人原有的晋唐手札韵致与宋版疏朗格局已渐行渐远。</li>
+    </ul>
+
+    <h3 class="chap-title" id="v1-6">第六章 体系总括：清代以前旧文人书写的四大核心基因</h3>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 18%;">美学维度</th>
+          <th style="width: 28%;">晋唐源头典范</th>
+          <th style="width: 28%;">宋明版刻与文人深化</th>
+          <th style="width: 26%;">底层视觉心理学原理</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. 笔法筋骨</strong></td>
+          <td>东晋王羲之虚和中锋；盛唐颜真卿横轻竖重、圆韧转折。</td>
+          <td>宋代“写刻本”保留提按顿挫；明代文徵明清劲小楷。</td>
+          <td>线条具有粗细与速度节奏，符合人眼对自然有机形态的亲和偏好。</td>
+        </tr>
+        <tr>
+          <td><strong>2. 结字空间</strong></td>
+          <td>颜楷“外紧内松、中宫开阔”；晋札随势赋形、不强塞方框。</td>
+          <td>明代王宠小楷“疏处走马”，单字内部留白通透。</td>
+          <td>字内“中宫留白”降低字符视觉拥挤度，大幅提升辨识清晰度。</td>
+        </tr>
+        <tr>
+          <td><strong>3. 行气章法</strong></td>
+          <td>《丧乱帖》《争座位帖》字断意连，行间白道宽于字距。</td>
+          <td>明清文人手札与题跋讲究主客呼应、印章压角平衡。</td>
+          <td>稳定的纵向阅读轨道与自然的意连节奏，实现极高的加工流畅度。</td>
+        </tr>
+        <tr>
+          <td><strong>4. 版面留白</strong></td>
+          <td>敦煌唐人写经“天地宽舒、乌丝界栏”的秩序网格。</td>
+          <td>宋刻本“天宽地窄（天头24%）”，全页留白超 40%。</td>
+          <td>高留白降低认知负荷，宽天头为批注与深度思考提供物理与心理空间。</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ==================== VOLUME IV ==================== -->
+    <h2 class="vol-title" id="vol4"><span class="vol-tag">第四卷</span> 复归法程：现代人重返晋唐旧文人书风实操体系</h2>
+
+    <p>考辨历史不是为了发思古之幽情，而是为了在今天建立一套<strong>“不随流俗、内有晋唐骨力、外合现代理性”</strong>的个人书写与排版标准。面对现代中性笔的刚性笔尖、简体字的空间构造以及横排电子屏幕的现实环境，我们不必也无法在日常办公中全盘复古（如日常公文全写繁体竖排），而应当采取<strong>“师古而不泥古、转译晋唐神髓”</strong>的策略——在硬笔、毛笔与数字排版三个层面同步建立一套可每日践行的复归法程。</p>
+
+    <h3 class="chap-title" id="v4-1">第一章 器物之选：硬笔与毛笔的“近古参数”配置</h3>
+    <p>工欲善其事，必先利其器。现代“新书写风格”之所以显得单薄、滑溜、尖刻，很大程度上是因为现代人普遍使用 <code class="code-pill">0.38mm</code> 或 <code class="code-pill">0.5mm</code> 极细圆珠中性笔在光滑铜版纸上疾书。要重返晋唐旧文人书风，首先要在工具上做“近古筛选”：</p>
+    <ul>
+      <li><strong>日常实用硬笔首选“微弧打磨或小刀锋钢笔尖（MF / F 尖或长刀研类打磨）”</strong>：相比普通球形铱粒钢笔，略带刀锋或微扁打磨的钢笔尖在书写横画时线条清劲，在书写竖画与撇捺时自然变粗，无需刻意用力即可写出颜楷“横轻竖重”与晋人行书的笔锋变化。</li>
+      <li><strong>中性笔/签字笔备选方案</strong>：若日常必须使用中性笔，请坚决弃用 <code class="code-pill">0.38mm</code> 极细笔芯，改用 <strong><code class="code-pill">0.7mm</code> 或顺滑型 <code class="code-pill">0.5mm</code> 炭黑/蓝黑墨水</strong>（如樱花、百乐或三菱经典款），稍粗的墨迹配合微慢的行笔速度，能模拟出毛笔中锋行笔的温润厚实感。</li>
+      <li><strong>毛笔书斋修习配置</strong>：日常案头常备一支<strong>七紫三羊兼毫中楷/小楷笔</strong>（出锋约 <code class="code-pill">2.2cm–2.8cm</code>，腰力挺健而不失温润）、一得阁或红星浓墨汁（略兑清水使用），以及微黄毛边纸或半生熟宣纸暗格本，随时可铺纸临池。</li>
+      <li><strong>纸张与格线规约</strong>：拒绝高反光涂布纸与窄行作业本。笔记本首选<strong>微黄道林纸（护眼如古籍竹纸）或纯白无荧光素纸</strong>；格线首选空白页，或行距在 <strong><code class="code-pill">8.5mm–10mm</code> 的宽行横线本</strong>，绝不用把字框死的小方格。</li>
+    </ul>
+
+    <h3 class="chap-title" id="v4-2">第二章 笔法三昧：在硬笔中复现中锋、顿挫与回锋</h3>
+    <p>晋唐笔法的核心只有六个字：<strong>“起有锋、行有骨、收有度”</strong>。即便使用硬笔，只要调整执笔与运笔动作，依然可以完美呈现晋唐古意：</p>
+    <ol>
+      <li><strong>执笔松活、指实掌虚</strong>：手指捏笔位置比常规略高 <code class="code-pill">0.5cm–1cm</code>（距笔尖约 <code class="code-pill">3cm–3.5cm</code>），无名指与小指自然弯曲抵住笔杆下方，掌心保持空虚，写字时带动手腕微幅摆动，而非仅靠拇指与食指死死抠动。</li>
+      <li><strong>起笔“轻顿蓄势”（替代浮滑尖头）</strong>：写横画或竖画前，笔尖触纸后原地极轻微地向右下点按一下（停顿约 0.1 秒）再向右或向下行笔。这个微小的动作能立刻消除现代硬笔字“两头尖、中间细”的轻浮感，赋予笔画如《颜勤礼碑》般的稳重起点。</li>
+      <li><strong>转折“提笔暗过、圆中寓方”（颜体灵魂动作）</strong>：书写“口、日、国、明、月”的右上折角时，切忌直接生硬折下（那样会写出火柴盒般的直角或匠气尖角）。正确做法是：横画写到尽头时，笔尖<strong>略微上提并向右上方微顶半毫米</strong>，随后顺势圆转下按写出竖画，形成饱满圆韧的“颜体肩部”。</li>
+      <li><strong>收笔“驻锋内敛、绝不甩尾”（晋唐含蓄之道）</strong>：当代网红硬笔字最爱在横画、竖画或撇画末端用力甩出长长的尖刺；晋唐旧文人书写讲究“无往不收”，笔画写到尽头时笔尖稍作停驻即垂直提起，把力道留在字内，呈现端庄、内敛、守信的君子气象。</li>
+    </ol>
+
+    <h3 class="chap-title" id="v4-3">第三章 简净颜体：减脂立骨与《勤礼》《麻姑》精临法</h3>
+    <p>结合您“偏爱颜体、手写风、多留白、现代理性”的审美定调，我们对传统颜体做一次精准的<strong>“现代减脂调优”</strong>——即<strong>保留颜体 100% 的宽博骨架与中宫开阔，减掉传统碑刻中约 20% 的肥厚墨量</strong>，使其在现代日常笔记与 A4 纸上显得清健通透、毫不沉闷。</p>
+
+    <figure class="plate">
+      <svg viewBox="0 0 840 280" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="840" height="280" rx="10" fill="#ffffff"/>
+        <text x="420" y="28" text-anchor="middle" font-family="Songti SC, SimSun, serif" font-size="15" font-weight="bold" fill="#1a1e24">图版二：简净颜体日常书写笔法解剖（起笔微顿 · 横轻竖重 · 转折圆肩 · 中宫留白）</text>
+
+        <!-- Left Box: Anatomy of Stroke Rhythm -->
+        <rect x="38" y="48" width="370" height="210" rx="8" fill="#fcfaf5" stroke="#825629" stroke-width="1.3"/>
+        <text x="223" y="72" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#825629">一、 笔画力学与转折细节拆解</text>
+        <!-- Large Character "中" or "正" or "国" stylized stroke diagram -->
+        <rect x="68" y="90" width="120" height="120" fill="#ffffff" stroke="#dcd5c9" stroke-dasharray="3 3"/>
+        <!-- Draw clean structural strokes of "正" -->
+        <!-- Top horizontal (light, slight arc) -->
+        <line x1="88" y1="112" x2="168" y2="109" stroke="#1a1e24" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Center vertical (heavy, pillar-like) -->
+        <line x1="128" y1="111" x2="128" y2="188" stroke="#1a1e24" stroke-width="5.2" stroke-linecap="round"/>
+        <!-- Middle right horizontal -->
+        <line x1="128" y1="148" x2="162" y2="146" stroke="#1a1e24" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- Left short vertical (heavy) -->
+        <line x1="96" y1="142" x2="96" y2="188" stroke="#1a1e24" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- Bottom horizontal (steady foundation) -->
+        <line x1="78" y1="189" x2="178" y2="187" stroke="#1a1e24" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- Callout annotations -->
+        <circle cx="88" cy="112" r="3.5" fill="#9e2a2b"/>
+        <text x="200" y="114" font-size="11.5" font-weight="bold" fill="#9e2a2b">① 起笔微顿：消去尖头浮滑</text>
+        <text x="200" y="138" font-size="11.5" fill="#1a1e24">② 横轻竖重：横画微升 3°</text>
+        <text x="200" y="162" font-size="11.5" font-weight="bold" fill="#1f3b5c">③ 中宫通透：笔画间留足内白</text>
+        <text x="200" y="186" font-size="11.5" fill="#1a1e24">④ 底横稳健：重心下沉如基石</text>
+        <text x="223" y="236" text-anchor="middle" font-size="11.5" fill="#4f5b69">核心要诀：竖画粗度约为横画的 1.6–1.8 倍即可，切忌过度臃肿</text>
+
+        <!-- Right Box: Line Flow & Spacing -->
+        <rect x="432" y="48" width="370" height="210" rx="8" fill="#eef3f9" stroke="#1f3b5c" stroke-width="1.3"/>
+        <text x="617" y="72" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#1f3b5c">二、 晋唐行气与日常硬笔布白法则</text>
+        <rect x="456" y="90" width="322" height="120" fill="#ffffff" stroke="#cbd5e1"/>
+        <!-- Simulated clean vertical/horizontal line flow -->
+        <text x="476" y="125" font-family="Kaiti SC, STKaiti, serif" font-size="24" letter-spacing="10" fill="#1a1e24">守正笃实 久久为功</text>
+        <line x1="476" y1="138" x2="755" y2="138" stroke="#9e2a2b" stroke-dasharray="2 3"/>
+        <text x="476" y="172" font-family="Kaiti SC, STKaiti, serif" font-size="24" letter-spacing="10" fill="#1a1e24">疏处走马 密处不风</text>
+        <text x="617" y="198" text-anchor="middle" font-size="11" fill="#9e2a2b">↑ 行间留白宽于字距，形成清晰呼吸轨道 ↑</text>
+        <text x="617" y="236" text-anchor="middle" font-size="11.5" fill="#1a1e24">日常横写字距留 0.3 字宽，行距留 1.3 倍字高，绝不粘连</text>
+      </svg>
+      <figcaption><strong>图版二考辨：</strong>通过“起笔微顿 + 横轻竖重 + 宽行留白”三项可控参数，即可把盛唐颜体转化为日常硬笔与毛笔皆宜的“简净颜风”。</figcaption>
+    </figure>
+
+    <div class="archive-card">
+      <h4>颜体双碑精临路径（专为追求高留白与现代理性的书写者定制）</h4>
+      <ul>
+        <li><strong>第一阶段（立宽博大架）：唐·颜真卿《颜勤礼碑》</strong>。重点临习其左右结构（如“明、林、清、德”）的等高相让，以及“宝盖头、走之底、广字旁”的宽博覆盖感。每日不必贪多，精临 10 字，重在体察字内中宫如何撑开。</li>
+        <li><strong>第二阶段（化小字清韵）：唐·颜真卿《麻姑仙坛记》（小字本）</strong>。《麻姑仙坛记》小字本全篇字径仅约一厘米，却有千里江山之气象。它是颜体向日常小字号书写过渡的终极范本——教会你如何在极小的字幅中做到笔画简净、筋骨挺拔、毫不臃肿。</li>
+      </ul>
+    </div>
+
+    <h3 class="chap-title" id="v4-4">第四章 晋唐行楷：从《争座位》到《圣教序》的过渡</h3>
+    <p>纯粹的楷书适合写主标题、封面题签与正式落款，而日常读书笔记、工作备忘与批注则需要兼具速度与秩序的<strong>“颜体行楷”</strong>。建议采取双帖合参法完成过渡：</p>
+    <ul>
+      <li><strong>以颜真卿《争座位帖》定行楷骨力</strong>：将《勤礼碑》中的方整转折略微圆转提速，允许点画之间出现自然的牵带（如“三点水”写为连贯的弧线点挑，“言字旁”写为一点一竖提），但始终保持单字重心的端正稳健。</li>
+      <li><strong>以怀仁集王羲之《圣教序》定“字断意连”分寸</strong>：《圣教序》汇聚了王羲之行书最典雅的偏旁写法。临习时重点学习其<strong>“呼应而不缠绕”</strong>的节制精神——两字之间偶有轻细游丝相连即可，绝不连续三字以上大草连绵，确保每一个字在现代办公与学习笔记中依然清晰可辨、一目了然。</li>
+    </ul>
+
+    <h3 class="chap-title" id="v4-5">第五章 简化字补白：以晋唐草法与空间重整挽救单薄字形</h3>
+    <p>现代日常书写不可避免要写大量简体字。许多简体字因笔画减少而显得单薄空疏，若直接套用楷书横平竖直的写法极易失之呆板。运用晋唐书学智慧，可通过三招实现“简体字的古雅化改造”：</p>
+    <ol>
+      <li><strong>以晋唐草法行意替代干瘪符号</strong>：如“汉、难、观、欢”中的“又”字旁，以及“风、凤、区、冈”中的外框，不写死板的折线，而借用《圣教序》的行楷笔意，横撇带微弧，末笔反捺沉稳顿收，瞬间增加笔画的质感分量。</li>
+      <li><strong>“减笔不减势”的内部留白均衡</strong>：书写“厂、广、厅、产”等半包围简化字时，将上方横画写得平正舒展，左撇如长虹贯日般拉长，使下部空阔处形成自然稳定的三角空间，做到“空而不虚”。</li>
+      <li><strong>繁体与异体在雅集场景的适度保留</strong>：在个人读书札记、书签题字、私人书信及个人印章落款中，完全可以遵循旧文人传统，使用繁体正字（如“書、學、齋、靜、觀”），让经典字形本身蕴含的建筑美感得以完整呈现。</li>
+    </ol>
+
+    <h3 class="chap-title" id="v4-6">第六章 版面转译：电子文档与 A4 纸的高留白古籍网格</h3>
+    <p>在日常工作、学术研究与学习资料整理中，我们将宋刻本的“天宽地窄留白哲学”与唐人写经的“理性网格”转译为现代数字排版与 A4 打印规范，形成一套“现代理性为主体（90%）、手写颜风作点睛（10%）”的视觉体系：</p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width: 18%;">排版参数</th>
+          <th style="width: 34%;">电子文档 / 屏幕阅读规范</th>
+          <th style="width: 34%;">A4 纸打印 / 学习讲义规范</th>
+          <th style="width: 14%;">古典美学渊源</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>天地页边距</strong></td>
+          <td>顶部留白 <code class="code-pill">56px–72px</code>；内容区居中</td>
+          <td>上边距（天头）<code class="code-pill">2.8cm</code> · 下边距 <code class="code-pill">2.2cm</code> · 左右 <code class="code-pill">2.5cm</code></td>
+          <td>宋刻本“天宽地窄”重心哲学</td>
+        </tr>
+        <tr>
+          <td><strong>双轨字体配置</strong></td>
+          <td>正文：PingFang SC / 思源黑体<br>标题/引文：思源宋体 / 楷体</td>
+          <td>正文：思源黑体（Regular）或现代明体<br>主标题/题签：简净颜楷手写风</td>
+          <td>唐代写经正文与注疏层级分离</td>
+        </tr>
+        <tr>
+          <td><strong>单行字数与对齐</strong></td>
+          <td>正文栏宽 <code class="code-pill">640px–680px</code>（约 32 字）；<strong>左对齐</strong></td>
+          <td>单栏每行 <code class="code-pill">30–35</code> 个汉字；<strong>左对齐（齐头不齐尾）</strong></td>
+          <td>避免两端对齐拉伸产生的“白窟窿”</td>
+        </tr>
+        <tr>
+          <td><strong>行高与段落呼吸</strong></td>
+          <td>行高 <code class="code-pill">1.7–1.8</code> 倍；段间距 <code class="code-pill">16px</code></td>
+          <td>字号 <code class="code-pill">10.5pt–11pt</code>；行高 <code class="code-pill">1.65</code> 倍；段距 <code class="code-pill">9pt</code></td>
+          <td>晋人手札“行间白道宽阔”法则</td>
+        </tr>
+        <tr>
+          <td><strong>纸墨色彩编码</strong></td>
+          <td>底色 <code class="code-pill">#FCFAF5</code>（微暖宣纸白）<br>墨色 <code class="code-pill">#1A1E24</code> · 朱批 <code class="code-pill">#9E2A2B</code></td>
+          <td>无荧光纯白/米白道林纸 + 炭黑墨色 + 印泥朱砂微标</td>
+          <td>古典“白纸黑字朱批”克制双色系</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 class="chap-title" id="v4-7">第七章 实战样张：读书札记与个人署名扉页对照范例</h3>
+    <p>以下两套排版与书写结合的实战样张，可直接作为你日后制作读书笔记、科研摘要、学习卡片及个人文档扉页的基准模板：</p>
+
+    <div class="specimen-grid">
+      <!-- Specimen A: Study & Reading Notes -->
+      <div class="specimen-box">
+        <div class="specimen-tag">
+          <span>范例一：A4 读书札记与批注版式</span>
+          <span>留白率 ≈ 42%</span>
+        </div>
+        <div class="sheet-preview">
+          <div class="sheet-top">
+            <span class="yan-title">《老子》“无为”与治理辩证札记</span>
+            <span class="sheet-meta">丙午冬月 · 卷二</span>
+          </div>
+          <div class="sheet-text">
+            <p>道家所谓“无为”，并非消极无所作为，而是顺应事物内在机理、不妄加强力干预的高阶理性秩序。正如优秀之版式设计，不靠繁复边框强行约束视线，而以充足留白引导目光自然流转。</p>
+            <div class="sheet-zhu">
+              <strong>朱批要义：</strong>外紧内松，留白四成；心不役于物，则笔墨自生清气。
+            </div>
+            <p><strong>对照思考：</strong></p>
+            <p style="margin-bottom: 4px;">1. 儒家重礼乐外在规范，近于唐楷之严整法度；</p>
+            <p style="margin-bottom: 4px;">2. 道家重自然内在律动，近于晋札之疏朗行气。</p>
+            <div class="sheet-sign">—— 朱曦 书斋手批</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Specimen B: Monograph Title Page & Personal Colophon -->
+      <div class="specimen-box">
+        <div class="specimen-tag">
+          <span>范例二：个人文稿扉页与署名规制</span>
+          <span>晋唐骨力 × 现代极简</span>
+        </div>
+        <div class="sheet-preview" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 295px;">
+          <div>
+            <div style="font-size: 11px; color: #825629; letter-spacing: 0.14em; margin-bottom: 22px;">CLASSICAL LITERATI STYLE · ARCHIVE EDITION</div>
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+              <span style="font-family: 'Kaiti SC', 'STKaiti', serif; font-size: 28px; font-weight: 700; letter-spacing: 0.16em; color: #1a1e24;">朱 曦</span>
+              <span style="width: 22px; height: 22px; border: 1.5px solid #9e2a2b; color: #9e2a2b; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px;">印</span>
+            </div>
+            <div style="font-size: 13px; color: #4f5b69;">简净颜楷立骨 · 晋人行楷致用</div>
+          </div>
+          <div style="border-top: 1px solid #dcd5c9; padding-top: 14px; font-size: 12px; color: #4f5b69; line-height: 1.7;">
+            <div><strong>书写规约：</strong>起笔微顿 · 横轻竖重 · 转折圆韧 · 收笔内敛</div>
+            <div><strong>版面规约：</strong>天头 2.8cm · 左对齐网格 · 1.7× 行高 · 墨黑朱批</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="chap-title" id="v4-8">第八章 书斋日课：可持续的三阶修习与自检规约</h3>
+    <p>旧文人书风的养成，全在“日计不足，岁计有余”的恒心。为避免三分钟热度，建议将修习融入日常学习与工作流中，执行以下<strong>“每日二十分钟三阶日课”</strong>：</p>
+    <ol>
+      <li><strong>第一阶（前 5 分钟）：读帖审结构（心摹手追）</strong>。铺开《颜勤礼碑》或《麻姑仙坛记》高清字帖，不急于动笔，先选定今日要练的 5 个字，用目光测量每个字的“中宫留白面积”与“横竖粗细比例”，做到下笔前胸有成竹。</li>
+      <li><strong>第二阶（中 10 分钟）：精临定骨力（重质不重量）</strong>。用刀锋钢笔或小楷兼毫，在微黄道林纸上精临这 5 个字，每字写 3 遍。写完一遍即与原帖对照，重点检查：<strong>“转折处是否写成了尖角？中宫是否撑开？收笔是否干净内敛？”</strong></li>
+      <li><strong>第三阶（后 5 分钟）：行楷化实用迁移（致用归真）</strong>。将刚才临写的 5 个楷书字，参照《争座位帖》与《圣教序》的笔意，用日常行楷速度写两遍，并顺手抄录一句当天读到的经典文句作为每日书签。</li>
+    </ol>
+
+    <div class="quote-block" style="margin-top: 38px;">
+      <strong>典藏范本跋语：</strong><br>
+      守晋唐之法度，非为炫技于人前，实乃为己身立一处清净安稳之精神秩序。愿此卷考辨与法程，常伴君之几案，笔下有骨，纸上有风，行间有白，心中有静。
+    </div>
+  </main>
+</div>
+</body>
+</html>

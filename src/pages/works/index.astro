@@ -7,4 +7,39 @@ const items = (await getCollection('works')).filter((e) => !e.data.draft)
 ---
 <Base title="作 品">
   <SectionList section="works" zh="作 品" en="Works" items={items} />
+  <div class="type-link">
+    <a href="/works/type/">
+      <span class="seal" aria-hidden="true">字研</span>
+      <span class="tl-body">
+        <b>字体与字符设计研究</b>
+        <i>书写美学考辨 · 晋唐书风复归 · 书法心理 · 字符认知 —— 四卷笺注本</i>
+      </span>
+      <span class="tl-arrow">→</span>
+    </a>
+  </div>
 </Base>
+
+<style>
+  .type-link { padding: 0 48px 56px; }
+  .type-link a {
+    display: flex; align-items: center; gap: 22px;
+    padding: 24px 28px;
+    background: var(--paper); border: 1px solid var(--line);
+    text-decoration: none; color: inherit;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .type-link a:hover { border-color: #b03a2e; box-shadow: 0 6px 24px rgba(176, 58, 46, .12); }
+  .seal {
+    flex: none; display: grid; place-items: center;
+    width: 52px; height: 52px; border-radius: 5px;
+    background: #b03a2e; color: #faf8f4;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+    font-size: 19px; font-weight: 700; writing-mode: vertical-rl; line-height: 1.05;
+    transform: rotate(-3deg); opacity: .92;
+  }
+  .tl-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .tl-body b { font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--serif); font-size: 19px; letter-spacing: .06em; color: var(--ink); }
+  .tl-body i { font-style: normal; font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; color: var(--gray); }
+  .tl-arrow { margin-left: auto; font-size: 22px; color: #b03a2e; }
+  @media (max-width: 860px) { .type-link { padding: 0 22px 40px; } }
+</style>

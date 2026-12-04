@@ -1,0 +1,160 @@
+---
+/* 字研 · 字体与字符设计研究专题 —— 写经刻本风
+   四篇研究专著以笺注本形式收于此：总纲 / 典藏范本 / 书法心理 / 字符心理。
+   原稿为独立 HTML（保留各自版式），此页为函套目录。 */
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const volumes = [
+  {
+    no: '壹', href: '/works/type/writing-typography-variations.html',
+    title: '笔墨之变与文脉之归',
+    sub: '清代以前与新中国之后书写及排版美学变异考辨',
+    tag: '三卷考辨 · 总纲',
+    blurb: '上卷溯千年文脉：晋唐手札、宋刻本版式、明清流变；中卷剖现代裂变：工具、字形、版面三变；下卷立复归法程——晋唐书风如何重返现代人的笔端与屏幕。',
+  },
+  {
+    no: '贰', href: '/works/type/jintang-facheng-annotated.html',
+    title: '晋唐文脉与复归法程',
+    sub: '第一卷与第四卷详注典藏范本',
+    tag: '详注典藏 · 第一、四卷',
+    blurb: '总纲的扩展读本：卷一详考清代以前旧文人书写的版刻美学六章，卷四给出器物、执笔、日课的实操体系——从"知道美"到"写得出"。',
+  },
+  {
+    no: '叁', href: '/works/type/calligraphy-psyche-society.html',
+    title: '笔墨心象与社会表征',
+    sub: '中文书法的深层心理分析、具身认知机制及社会认知研究',
+    tag: '书法心理 · 研究',
+    blurb: '笔迹有无密码？从投射机制、荣格原型到悬腕运笔的本体感觉与镜像神经元——书法如何在字符、身体与社会之间建立回路。',
+  },
+  {
+    no: '肆', href: '/works/type/character-psychology-review.html',
+    title: '字符心理学研究综述',
+    sub: '理论图谱、知觉机制与版面空间认知',
+    tag: '认知科学 · 综述',
+    blurb: '基于十篇核心文献的跨学科整合：双重编码、加工流畅度、眼动控制、跨模态联觉——字符在被阅读时，大脑里发生了什么。',
+  },
+];
+---
+<Base title="字研 · 字体与字符设计研究" description="字体与字符设计研究专题：书写美学考辨、晋唐书风复归、书法心理与字符认知四卷。">
+  <Header current="works" />
+  <main class="hub">
+    <div class="crumb"><a href="/">CRURANIA</a> / <a href="/works/">作品</a> / 字研</div>
+
+    <header class="masthead">
+      <span class="seal" aria-hidden="true">字研</span>
+      <div class="mast-main">
+        <p class="kicker">TYPOGRAPHY &amp; CHARACTER STUDIES · 专题</p>
+        <h1><span class="kai">字体与字符设计研究</span></h1>
+        <p class="foreword">
+          汉字三千年，从甲骨刻辞到屏幕像素，一笔一画里存着中国人的审美与心性。
+          本专题收研究四卷：先立<b>总纲</b>——清以前与新中国之后书写排版的美学变异考辨；
+          再以<b>典藏范本</b>详注晋唐法程，落到执笔日课；两翼分探<b>书法心理</b>与<b>字符认知</b>，
+          一问心，一问脑。纸上一笔，即是一次实验。
+        </p>
+      </div>
+      <span class="vertical kai" aria-hidden="true">字研四卷</span>
+    </header>
+
+    <ol class="shelf">
+      {volumes.map((v) => (
+        <li>
+          <a class="vol" href={v.href}>
+            <span class="vol-no kai">{v.no}</span>
+            <span class="vol-body">
+              <span class="vol-tag">{v.tag}</span>
+              <span class="vol-title kai">{v.title}</span>
+              <span class="vol-sub">{v.sub}</span>
+              <span class="vol-blurb">{v.blurb}</span>
+              <span class="vol-open">开卷 →</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+
+    <p class="colophon">四卷为独立笺注本，各自保留原排版 · 朱砂印「字研」为本专题之记</p>
+  </main>
+  <Footer editUrl="https://github.com/bconnect/crurania/edit/main/src/pages/works/type/index.astro" />
+</Base>
+
+<style>
+  .hub {
+    /* 乌丝栏行格：写经纸的呼吸 */
+    background-image: repeating-linear-gradient(to bottom, transparent 0 35px, rgba(26, 25, 23, .05) 35px 36px);
+  }
+  .crumb { padding: 22px 48px 0; font-family: var(--mono); font-size: .68rem; letter-spacing: .14em; color: var(--gray); }
+  .crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .kai { font-family: "Kaiti SC", "STKaiti", "KaiTi", "TW-Kai", var(--serif); }
+
+  .masthead {
+    position: relative;
+    display: flex; gap: 40px; align-items: flex-start;
+    padding: 40px 48px 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .kicker { font-family: var(--mono); font-size: .62rem; letter-spacing: .3em; color: var(--dawn); margin-bottom: 18px; }
+  .masthead h1 { font-size: clamp(30px, 4.6vw, 52px); font-weight: 700; letter-spacing: .1em; color: var(--ink); }
+  .foreword { margin-top: 26px; max-width: 44em; line-height: 2.1; color: rgba(26, 25, 23, .78); font-size: 15px; }
+  .foreword b { color: var(--dawn); font-weight: 700; }
+
+  /* 朱砂印 */
+  .seal {
+    flex: none; margin-top: 6px;
+    display: grid; place-items: center;
+    width: 64px; height: 64px;
+    background: #b03a2e; color: #faf8f4;
+    font-family: "Kaiti SC", "STKaiti", "KaiTi", var(--serif);
+    font-size: 24px; font-weight: 700; line-height: 1.05;
+    writing-mode: vertical-rl; letter-spacing: .08em;
+    border-radius: 6px; transform: rotate(-3deg);
+    box-shadow: 0 2px 10px rgba(176, 58, 46, .35);
+    opacity: .92;
+  }
+  /* 竖排题签 */
+  .vertical {
+    margin-left: auto; flex: none;
+    writing-mode: vertical-rl;
+    font-size: 20px; letter-spacing: .5em; color: rgba(26, 25, 23, .5);
+    padding-top: 4px; user-select: none;
+  }
+
+  .shelf { list-style: none; padding: 44px 48px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .vol {
+    position: relative; display: flex; gap: 22px;
+    padding: 26px 26px 22px;
+    background: var(--paper); border: 1px solid var(--line);
+    text-decoration: none; color: inherit;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .vol::before, .vol::after { /* 象鼻线：古籍书口的双线记忆 */
+    content: ""; position: absolute; left: 62px; top: 14px; bottom: 14px;
+    width: 1px; background: rgba(26, 25, 23, .12);
+  }
+  .vol::after { left: 66px; }
+  .vol:hover { border-color: var(--dawn); box-shadow: 0 6px 24px rgba(184, 98, 30, .12); transform: translateY(-2px); }
+  .vol-no {
+    flex: none; width: 40px;
+    font-size: 34px; font-weight: 700; color: var(--dawn);
+    writing-mode: vertical-rl; letter-spacing: .2em;
+  }
+  .vol-body { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .vol-tag { font-family: var(--mono); font-size: .62rem; letter-spacing: .22em; color: #b03a2e; }
+  .vol-title { font-size: 24px; font-weight: 700; letter-spacing: .04em; color: var(--ink); }
+  .vol-sub { font-size: 13px; color: rgba(26, 25, 23, .6); letter-spacing: .02em; }
+  .vol-blurb { margin-top: 4px; font-size: 13.5px; line-height: 1.95; color: rgba(26, 25, 23, .75); }
+  .vol-open { margin-top: 8px; font-family: var(--mono); font-size: .68rem; letter-spacing: .2em; color: var(--dawn); }
+
+  .colophon { padding: 12px 48px 48px; font-family: var(--mono); font-size: .64rem; letter-spacing: .18em; color: var(--gray); }
+
+  @media (max-width: 860px) {
+    .crumb { padding: 16px 22px 0; }
+    .masthead { flex-wrap: wrap; gap: 20px; padding: 28px 22px 34px; }
+    .vertical { display: none; }
+    .shelf { grid-template-columns: 1fr; padding: 28px 22px 12px; gap: 18px; }
+    .vol::before, .vol::after { left: 52px; }
+    .vol-no { width: 30px; font-size: 28px; }
+    .colophon { padding: 8px 22px 36px; }
+  }
+</style>

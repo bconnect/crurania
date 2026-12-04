@@ -27,7 +27,8 @@ const sections = [
   { num: '01', zh: '摄 影', en: 'Photography', key: 'photography', items: photography,
     desc: '色彩与街拍。决定性瞬间的收集，光比主题更重要。' },
   { num: '02', zh: '读书笔记', en: 'Reading Notes', key: 'reading', items: reading,
-    desc: '读过的书，留下痕迹的那些。《道德经》王弼版精读进行中。' },
+    desc: '读过的书，留下痕迹的那些。《道德经》王弼本八十一章精读全齐。',
+    href: '/reading/daodejing/' },
   { num: '03', zh: '旅游纪实', en: 'Travels', key: 'travel', items: travel,
     desc: '到过的地方，见过的人。图文游记，按时间与地点归档。' },
   { num: '04', zh: '大事记', en: 'Timeline', key: 'timeline', items: timeline,
@@ -55,7 +56,7 @@ const axisNodes = [...timeline]
           zh={s.zh}
           en={s.en}
           desc={s.desc}
-          href={`/${s.key}`}
+          href={s.href ?? `/${s.key}`}
           latestTitle={hasLatest ? (l.data.title ?? l.data.book ?? '') : undefined}
           latestDate={hasLatest ? (s.key === 'timeline' ? `${l.data.year}` : fmt(l.data.date)) : undefined}
           count={s.items.length}

@@ -1,13 +1,86 @@
 ---
-/* 读书笔记 = 道德经专题（合集现仅道德经八十一章；
-   若日后录入其他书籍，请在本页追加"其他书目"区块，勿恢复 81 行平铺） */
+/* 读书笔记 —— 书架：一书一专题，继续生长。
+   现藏：《道德经》八十一章、《鬼谷子》图谱。新书到，往 cards 里加。 */
 import Base from '../../layouts/Base.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import DaodejingTopic from '../../components/reading/DaodejingTopic.astro';
+
+const books = [
+  {
+    href: '/reading/daodejing/',
+    tag: '道家 · 逐章精读',
+    title: '道德经',
+    en: 'DAO DE JING · WANG BI EDITION',
+    desc: '王弼本为底本，八十一章一好一改一惑并读：好者入摘记，改者入随笔，惑者入疑问。九九方阵收束全书。',
+    count: '81 篇',
+  },
+  {
+    href: '/reading/guiguzi/',
+    tag: '纵横家 · 知识图谱',
+    title: '鬼谷子',
+    en: 'GUIGUZI · KNOWLEDGE GRAPH',
+    desc: '战国纵横家开山经典。上卷察势立论，中卷游说决断，下卷内修治国——十五篇力导向图谱，点击节点看详解。',
+    count: '15 篇 · 图谱',
+  },
+];
 ---
-<Base title="读书笔记 · 道德经八十一章" description="《道德经》王弼本逐章精读笔记八十一篇——一好入摘记，一改入随笔，一惑入疑问。">
+<Base title="读书笔记" description="CRURANIA 读书笔记——一书一专题：《道德经》八十一章精读、《鬼谷子》纵横学知识图谱。">
   <Header current="reading" />
-  <DaodejingTopic variant="index" />
+  <main class="shelf">
+    <header class="head">
+      <div class="crumb"><a href="/">CRURANIA</a> / 读书笔记</div>
+      <h1>读书笔记 <span class="en">READING NOTES · ONE BOOK ONE TOPIC</span></h1>
+      <p class="lede">读过的书，留下痕迹的那些。一书一专题，往下还会继续长。</p>
+    </header>
+
+    <section class="cards">
+      {books.map((b) => (
+        <a class="card" href={b.href}>
+          <div class="top">
+            <span class="tag">{b.tag}</span>
+            <span class="count">{b.count}</span>
+          </div>
+          <h2 class="title">{b.title}</h2>
+          <div class="en">{b.en}</div>
+          <p class="desc">{b.desc}</p>
+          <span class="go">进入专题 →</span>
+        </a>
+      ))}
+      <div class="card slot" aria-hidden="true">
+        <div class="top"><span class="tag">虚位</span></div>
+        <h2 class="title">下一本</h2>
+        <div class="en">NEXT · TBD</div>
+        <p class="desc">书架还留着空位。读到哪里，记到哪里，长到哪里。</p>
+      </div>
+    </section>
+  </main>
   <Footer editUrl="https://github.com/bconnect/crurania/edit/main/src/pages/reading/index.astro" />
 </Base>
+
+<style>
+  .shelf { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  .crumb { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--gray); margin-bottom: 1.25rem; }
+  .crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .crumb a:hover { color: var(--dawn); border-color: var(--dawn); }
+  .head h1 { font-family: var(--serif); font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 700; letter-spacing: .04em; }
+  .head .en { display: block; font-family: var(--mono); font-size: .74rem; font-weight: 400; letter-spacing: .28em; color: var(--dawn); margin-top: .6rem; }
+  .lede { max-width: 40rem; margin-top: 1.4rem; font-size: .95rem; line-height: 1.9; color: var(--ink); }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr)); gap: 1.2rem; margin-top: 3rem; }
+  .card {
+    display: flex; flex-direction: column; gap: .9rem;
+    border: 1px solid var(--line); border-top: 3px solid var(--ink);
+    padding: 1.6rem 1.5rem 1.4rem; background: var(--paper);
+    text-decoration: none; transition: border-color .15s, background .15s;
+  }
+  .card:hover { border-top-color: var(--dawn); background: color-mix(in srgb, var(--dawn) 5%, var(--paper)); }
+  .card .top { display: flex; justify-content: space-between; align-items: baseline; font-family: var(--mono); font-size: .68rem; letter-spacing: .18em; color: var(--gray); }
+  .card .title { font-family: var(--serif); font-size: 1.7rem; font-weight: 700; color: var(--ink); }
+  .card:hover .title { color: var(--dawn); }
+  .card .en { font-family: var(--mono); font-size: .66rem; letter-spacing: .22em; color: var(--gray); }
+  .card .desc { font-size: .88rem; line-height: 1.85; color: var(--ink); flex: 1; }
+  .card .go { font-family: var(--mono); font-size: .72rem; letter-spacing: .15em; color: var(--dawn); }
+  .card.slot { border-style: dashed; border-top-color: var(--line); color: var(--gray); }
+  .card.slot .title, .card.slot .desc { color: var(--gray); }
+  .card.slot:hover { background: var(--paper); }
+</style>

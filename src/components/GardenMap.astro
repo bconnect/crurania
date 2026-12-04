@@ -92,30 +92,30 @@ const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g,
       data: DATA.nodes.map((n) => {
         if (n.kind === 'section') return {
           ...n,
-          symbolSize: 36 + Math.sqrt(n.value) * 3.4,
+          symbolSize: 18 + Math.sqrt(n.value) * 1.7,
           itemStyle: {
             color: catColor(n.sec), borderColor: '#faf8f4', borderWidth: 2,
-            shadowBlur: 18, shadowColor: catColor(n.sec), shadowOffsetY: 0,
+            shadowBlur: 10, shadowColor: catColor(n.sec), shadowOffsetY: 0,
           },
           label: { show: true, color: '#1a1917', fontWeight: 'bold', fontSize: 15 },
         };
         if (n.kind === 'book') return n.name === '下一本' ? {
           ...n,
-          symbolSize: 18,
+          symbolSize: 9,
           itemStyle: { color: '#faf8f4', borderColor: '#a39d92', borderWidth: 1.5, borderType: 'dashed' },
           label: { show: true, color: '#a39d92', fontSize: 13 },
         } : {
           ...n,
-          symbolSize: n.value ? 20 + Math.sqrt(n.value) * 2.4 : 18,
+          symbolSize: n.value ? 10 + Math.sqrt(n.value) * 1.2 : 9,
           itemStyle: {
             color: tint(catColor(n.sec), 0.62), borderColor: catColor(n.sec), borderWidth: 2,
-            shadowBlur: 8, shadowColor: tint(catColor(n.sec), 0.3),
+            shadowBlur: 5, shadowColor: tint(catColor(n.sec), 0.3),
           },
           label: { show: true, color: catColor(n.sec), fontSize: 13, fontWeight: 'bold' },
         };
         return {
           ...n,
-          symbolSize: 7,
+          symbolSize: 4,
           itemStyle: { color: tint(catColor(n.sec), 1 - n.op * 0.45), opacity: 0.5 + n.op * 0.5 },
           label: { show: false },
         };

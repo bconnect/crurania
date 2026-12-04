@@ -81,8 +81,8 @@ const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g,
       textStyle: { color: '#faf8f4', fontSize: 12 },
     },
     series: [{
-      type: 'graph', layout: 'force', roam: true,
-      force: { repulsion: 160, edgeLength: [40, 110], gravity: 0.06, friction: 0.25 },
+      type: 'graph', layout: 'force', roam: true, zoom: 1,
+      force: { repulsion: 70, edgeLength: [25, 65], gravity: 0.14, friction: 0.3 },
       label: {
         show: true, position: 'bottom', distance: 4,
         fontFamily: 'Georgia, "Noto Serif SC", serif',
@@ -116,7 +116,7 @@ const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g,
         return {
           ...n,
           symbolSize: 7,
-          itemStyle: { color: tint(catColor(n.sec), 1 - n.op * 0.55), opacity: 0.35 + n.op * 0.6 },
+          itemStyle: { color: tint(catColor(n.sec), 1 - n.op * 0.45), opacity: 0.5 + n.op * 0.5 },
           label: { show: false },
         };
       }),

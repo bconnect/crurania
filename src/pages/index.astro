@@ -2,11 +2,13 @@
 /* 首页 —— 数据由五个内容集合实时驱动 */
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
+import GardenMap from '../components/GardenMap.astro';
 import TocRow from '../components/TocRow.astro';
 import TimelineTeaser from '../components/TimelineTeaser.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
+
+const today = new Date().toISOString().slice(0, 10).replace(/-/g, '.');
 
 const published = (c: any[]) => c.filter((e) => !e.data.draft);
 
@@ -43,7 +45,27 @@ const axisNodes = [...timeline]
 ---
 <Base>
   <Header />
-  <Hero total={total} />
+  <section class="hero-map">
+    <span class="ghost" aria-hidden="true">晨曦</span>
+    <GardenMap />
+    <div class="hero-overlay">
+      <div class="kicker"><i>[</i> 朱 曦 / ZHU XI — 数字花园 <i>]</i></div>
+      <h1>
+        <span class="serif-part">在记录中</span><br />
+        <span class="sans-part">生长</span><span class="dot">。</span>
+      </h1>
+      <p class="sub">
+        IC 设计工程师。拍照、读书、走路，把正在发生的一切放进这座花园里。
+        这里不是博客，没有更新压力——内容按自己的节奏生长，像植物一样。
+      </p>
+      <div class="meta">
+        <span><b>5</b> 个板块</span>
+        <span><b>{total}</b> 篇记录</span>
+        <span>最近更新 <b>{today}</b></span>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">星图可拖拽 · 滚轮缩放 · 点击直达 ↓ 下滑入花园</div>
+  </section>
 
   <nav class="toc">
     {sections.map((s) => {
@@ -69,6 +91,47 @@ const axisNodes = [...timeline]
 </Base>
 
 <style>
+  /* 星图首屏 */
+  .hero-map { position: relative; overflow: hidden; min-height: calc(100vh - 110px); border-bottom: 1px solid var(--line); }
+  .hero-map :global(.gmap) { z-index: 2; }
+  .ghost {
+    position: absolute; top: 50%; right: 2%; transform: translateY(-50%);
+    writing-mode: vertical-rl; z-index: 1; user-select: none;
+    font-family: var(--serif); font-weight: 700;
+    font-size: clamp(150px, 26vw, 340px); line-height: 1; letter-spacing: .12em;
+    color: transparent; -webkit-text-stroke: 1px rgba(26, 25, 23, .09);
+    pointer-events: none;
+  }
+  .hero-overlay {
+    position: absolute; z-index: 3; pointer-events: none;
+    left: 0; top: 50%; transform: translateY(-58%);
+    padding: 0 48px; max-width: 40rem;
+  }
+  .kicker { font-family: var(--mono); font-size: 12px; color: var(--dawn); letter-spacing: .4em; margin-bottom: 28px; }
+  .kicker i { font-style: normal; color: color-mix(in srgb, var(--dawn) 40%, var(--paper)); }
+  .hero-overlay h1 { font-size: clamp(58px, 9.5vw, 118px); line-height: 1.06; font-weight: 700; letter-spacing: .01em; }
+  .serif-part { font-family: var(--serif); color: var(--ink); letter-spacing: .02em; }
+  .sans-part { font-family: var(--sans); font-weight: 800; color: #e8960f; letter-spacing: .06em; }
+  .dot { font-family: var(--serif); color: rgba(26, 25, 23, .45); }
+  .hero-overlay .sub { margin-top: 32px; max-width: 36em; color: rgba(26, 25, 23, .68); font-size: 15px; line-height: 1.9; }
+  .hero-overlay .meta {
+    margin-top: 44px; padding-top: 22px;
+    border-top: 1px solid rgba(26, 25, 23, .14);
+    display: flex; gap: 48px; flex-wrap: wrap;
+    font-family: var(--mono); font-size: 11px; color: rgba(26, 25, 23, .5); letter-spacing: .08em;
+  }
+  .hero-overlay .meta b { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--dawn); margin-right: 4px; }
+  .scroll-hint {
+    position: absolute; z-index: 3; pointer-events: none;
+    left: 50%; bottom: 22px; transform: translateX(-50%);
+    font-family: var(--mono); font-size: 10px; letter-spacing: .3em; color: rgba(26, 25, 23, .4);
+    white-space: nowrap;
+  }
+
   .toc { padding: 0 48px; }
-  @media (max-width: 860px) { .toc { padding: 0 22px; } }
+  @media (max-width: 860px) {
+    .toc { padding: 0 22px; }
+    .hero-overlay { padding: 0 22px; transform: translateY(-66%); }
+    .hero-overlay .sub { font-size: 13px; }
+  }
 </style>

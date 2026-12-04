@@ -1,0 +1,143 @@
+---
+/* 晨曦星图 —— 全站力导向星图（公共组件）
+   一级：五大板块主节点；二级：读书笔记下分书（道德经 81 叶 / 鬼谷子 / 下一本虚位）。
+   梵高阿尔勒调色盘，悬停看题，点击直达。用法：<GardenMap tall />（tall=页面模式） */
+import { getCollection } from 'astro:content';
+
+const { tall = false } = Astro.props;
+
+/* 梵高阿尔勒调色盘：五主星浓郁分色 */
+const COLORS: Record<string, string> = {
+  reading:     '#e8960f', // 向日葵金
+  photography: '#2b5da6', // 星夜钴蓝
+  travel:      '#35755a', // 柏树墨绿
+  works:       '#6a5fa3', // 鸢尾紫
+  timeline:    '#d98c8c', // 杏花粉
+};
+const ZH: Record<string, string> = {
+  reading: '读书笔记', photography: '摄影', travel: '旅游纪实', works: '作品', timeline: '大事记',
+};
+
+// 日期 → 深浅：越新越浓
+const now = Date.now();
+const age = (d: any) => {
+  const t = d ? new Date(d).getTime() : now - 400 * 864e5;
+  return Math.min(1, Math.max(0.25, 1 - (now - t) / (400 * 864e5)));
+};
+const item = (e: any) => ({
+  name: e.data.title, sec: e.collection, kind: 'leaf',
+  url: e.collection === 'timeline' ? '/timeline/' : `/${e.collection}/${e.id}/`,
+  op: age(e.data.date),
+});
+
+const chapters = (await getCollection('reading')).filter((e) => !e.data.draft).map(item);
+const others: any[] = [];
+for (const c of ['photography', 'travel', 'works', 'timeline'] as const) {
+  for (const e of await getCollection(c)) {
+    if (!e.data.draft) others.push(item(e));
+  }
+}
+
+const nodes = [
+  ...Object.keys(ZH).map((sec) => ({ name: ZH[sec], sec, kind: 'section', value: sec === 'reading' ? chapters.length : others.filter((o) => o.sec === sec).length })),
+  // 二级 · 读书笔记下的书
+  { name: '道德经', sec: 'reading', kind: 'book', value: chapters.length, url: '/reading/daodejing/' },
+  { name: '鬼谷子', sec: 'reading', kind: 'book', value: 1, url: '/reading/guiguzi/' },
+  { name: '下一本', sec: 'reading', kind: 'book', value: 0, url: null },
+  ...chapters.map((c) => ({ ...c, book: '道德经' })),
+  ...others,
+];
+const links = [
+  ...chapters.map((c) => ({ source: '道德经', target: c.name, book: true })),
+  ...others.map((o) => ({ source: ZH[o.sec], target: o.name })),
+  { source: '读书笔记', target: '道德经' },
+  { source: '读书笔记', target: '鬼谷子' },
+  { source: '读书笔记', target: '下一本' },
+];
+const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g, '<\\/');
+---
+<div class={tall ? 'gmap tall' : 'gmap'} id="gmap" role="application" aria-label="全站内容星图"></div>
+
+<script is:inline src="/vendor/echarts.min.js"></script>
+<script is:inline define:vars={{ payload }}>
+  const DATA = JSON.parse(payload);
+  const chart = echarts.init(document.getElementById('gmap'), null, { renderer: 'canvas' });
+  const catColor = (sec) => DATA.colors[sec];
+  const tint = (hex, f) => {
+    const n = parseInt(hex.slice(1), 16);
+    const c = (x) => Math.round(x + (255 - x) * f);
+    return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+  };
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      formatter: (p) => {
+        const d = p.data;
+        if (d.kind === 'section') return `<b>${p.name}</b> · ${d.value} 篇`;
+        if (d.name === '下一本') return '虚位以待 · 书架空位';
+        return p.name;
+      },
+      backgroundColor: '#1a1917', borderWidth: 0,
+      textStyle: { color: '#faf8f4', fontSize: 12 },
+    },
+    series: [{
+      type: 'graph', layout: 'force', roam: true,
+      force: { repulsion: 160, edgeLength: [40, 110], gravity: 0.06, friction: 0.25 },
+      label: {
+        show: true, position: 'bottom', distance: 4,
+        fontFamily: 'Georgia, "Noto Serif SC", serif',
+        formatter: (p) => (p.data.kind !== 'leaf' ? p.name : ''),
+      },
+      emphasis: { focus: 'adjacency', lineStyle: { width: 2 }, label: { fontWeight: 'bold' } },
+      data: DATA.nodes.map((n) => {
+        if (n.kind === 'section') return {
+          ...n,
+          symbolSize: 36 + Math.sqrt(n.value) * 3.4,
+          itemStyle: {
+            color: catColor(n.sec), borderColor: '#faf8f4', borderWidth: 2,
+            shadowBlur: 18, shadowColor: catColor(n.sec), shadowOffsetY: 0,
+          },
+          label: { show: true, color: '#1a1917', fontWeight: 'bold', fontSize: 15 },
+        };
+        if (n.kind === 'book') return n.name === '下一本' ? {
+          ...n,
+          symbolSize: 18,
+          itemStyle: { color: '#faf8f4', borderColor: '#a39d92', borderWidth: 1.5, borderType: 'dashed' },
+          label: { show: true, color: '#a39d92', fontSize: 13 },
+        } : {
+          ...n,
+          symbolSize: n.value ? 20 + Math.sqrt(n.value) * 2.4 : 18,
+          itemStyle: {
+            color: tint(catColor(n.sec), 0.62), borderColor: catColor(n.sec), borderWidth: 2,
+            shadowBlur: 8, shadowColor: tint(catColor(n.sec), 0.3),
+          },
+          label: { show: true, color: catColor(n.sec), fontSize: 13, fontWeight: 'bold' },
+        };
+        return {
+          ...n,
+          symbolSize: 7,
+          itemStyle: { color: tint(catColor(n.sec), 1 - n.op * 0.55), opacity: 0.35 + n.op * 0.6 },
+          label: { show: false },
+        };
+      }),
+      links: DATA.links.map((l) => ({
+        ...l,
+        lineStyle: l.book
+          ? { color: '#c9c2b4', width: 1, opacity: 0.55 }
+          : { color: '#d8d3c8', width: 1, opacity: 0.6 },
+      })),
+    }],
+  });
+  chart.on('click', (p) => {
+    if (p.data && p.data.url) window.location.href = p.data.url;
+  });
+  window.addEventListener('resize', () => chart.resize());
+</script>
+
+<style>
+  .gmap { position: absolute; inset: 0; }
+  .gmap.tall { position: relative; flex: 1; min-height: 70vh; }
+  @media (max-width: 860px) {
+    .gmap.tall { min-height: 62vh; }
+  }
+</style>

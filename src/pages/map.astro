@@ -1,0 +1,127 @@
+---
+/* 晨曦星图 · 试验页 —— 数字花园全图
+   五大板块为主节点，每篇内容为叶节点；墨/琥珀/灰阶按板块分色，
+   悬停看题，点击直达。力导向布局可拖拽整理、滚轮缩放。 */
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getCollection } from 'astro:content';
+
+const COLORS: Record<string, string> = {
+  reading:     '#b8621e', // 晨曦琥珀
+  photography: '#1a1917', // 墨色
+  travel:      '#6f6a61', // 暖灰
+  works:       '#4a463f', // 深褐墨
+  timeline:    '#a39d92', // 浅暖灰
+};
+const ZH: Record<string, string> = {
+  reading: '读书笔记', photography: '摄影', travel: '旅游纪实', works: '作品', timeline: '大事记',
+};
+
+const entries = [
+  ...await getCollection('photography'),
+  ...await getCollection('reading'),
+  ...await getCollection('travel'),
+  ...await getCollection('works'),
+  ...await getCollection('timeline'),
+].filter((e) => !e.data.draft).map((e: any) => ({ sec: e.collection, title: e.data.title, date: e.data.date, id: e.id }));
+
+// 日期 → 深浅：越新越浓
+const now = Date.now();
+const age = (d: any) => {
+  const t = d ? new Date(d).getTime() : now - 400 * 864e5;
+  return Math.min(1, Math.max(0.25, 1 - (now - t) / (400 * 864e5)));
+};
+const url = (e: any) =>
+  e.sec === 'timeline' ? '/timeline/' : `/${e.sec}/${e.id}/`;
+
+const nodes = [
+  ...Object.keys(ZH).map((sec) => ({
+    name: ZH[sec], sec, cat: true,
+    value: entries.filter((e) => e.sec === sec).length,
+  })),
+  ...entries.map((e: any) => ({
+    name: e.title, sec: e.sec, cat: false,
+    url: url(e), op: age(e.date),
+  })),
+];
+const links = entries.map((e: any) => ({ source: ZH[e.sec], target: e.title }));
+const payload = JSON.stringify({ nodes, links, colors: COLORS }).replace(/<\//g, '<\\/');
+---
+<Base title="晨曦星图 · 数字花园全图" description="CRURANIA 全站星图——五大板块与全部内容一张力导向图，点击直达。">
+  <Header current="" />
+  <main class="starmap">
+    <header class="bar">
+      <h1>晨曦星图 <span class="en">THE GARDEN MAP · TRIAL</span></h1>
+      <p class="hint">拖动节点整理布局 · 滚轮缩放 · 点击叶节点直达文章 · 试验页</p>
+    </header>
+    <div id="map" role="application" aria-label="全站内容星图"></div>
+  </main>
+  <Footer editUrl="https://github.com/bconnect/crurania/edit/main/src/pages/map.astro" />
+</Base>
+
+<script is:inline src="/vendor/echarts.min.js"></script>
+<script is:inline define:vars={{ payload }}>
+  const DATA = JSON.parse(payload);
+  const chart = echarts.init(document.getElementById('map'), null, { renderer: 'canvas' });
+  const catColor = (sec) => DATA.colors[sec];
+  const tint = (hex, f) => {
+    const n = parseInt(hex.slice(1), 16);
+    const c = (x) => Math.round(x + (255 - x) * f);
+    return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+  };
+  chart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      formatter: (p) => p.data.cat
+        ? `<b>${p.name}</b> · ${p.data.value} 篇`
+        : `${p.name}`,
+      backgroundColor: '#1a1917', borderWidth: 0,
+      textStyle: { color: '#faf8f4', fontSize: 12 },
+    },
+    series: [{
+      type: 'graph', layout: 'force', roam: true,
+      force: { repulsion: 150, edgeLength: [40, 110], gravity: 0.06, friction: 0.25 },
+      label: {
+        show: true, position: 'bottom', distance: 4,
+        fontSize: 12, color: '#1a1917', fontFamily: 'Georgia, "Noto Serif SC", serif',
+        formatter: (p) => (p.data.cat ? p.name : ''),
+      },
+      emphasis: { focus: 'adjacency', lineStyle: { width: 2 }, label: { fontWeight: 'bold' } },
+      data: DATA.nodes.map((n) => n.cat
+        ? {
+          ...n,
+          symbolSize: 34 + Math.sqrt(n.value) * 3.2,
+          itemStyle: { color: catColor(n.sec), borderColor: '#faf8f4', borderWidth: 2 },
+          label: { color: '#1a1917', fontWeight: 'bold', fontSize: 15 },
+        }
+        : {
+          ...n,
+          symbolSize: 7,
+          itemStyle: { color: tint(catColor(n.sec), 1 - n.op * 0.55), opacity: 0.35 + n.op * 0.6 },
+          label: { show: false },
+        }),
+      links: DATA.links.map((l) => ({ ...l, lineStyle: { color: '#d8d3c8', width: 1, opacity: 0.6 } })),
+    }],
+  });
+  chart.on('click', (p) => {
+    if (p.data && p.data.url) window.location.href = p.data.url;
+  });
+  window.addEventListener('resize', () => chart.resize());
+</script>
+
+<style>
+  .starmap { display: flex; flex-direction: column; min-height: calc(100vh - 120px); }
+  .bar {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap;
+    padding: 1.2rem 48px .8rem; border-bottom: 1px solid var(--line);
+  }
+  .bar h1 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; }
+  .bar .en { font-family: var(--mono); font-size: .62rem; font-weight: 400; letter-spacing: .25em; color: var(--dawn); margin-left: .8rem; }
+  .hint { font-family: var(--mono); font-size: .68rem; letter-spacing: .12em; color: var(--gray); }
+  #map { flex: 1; min-height: 70vh; }
+  @media (max-width: 860px) {
+    .bar { padding: 1rem 22px .7rem; }
+    #map { min-height: 62vh; }
+  }
+</style>

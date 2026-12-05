@@ -218,8 +218,8 @@ tags: [艺术哲学, 美学, 分析哲学, 批判理论]
 
 ### 参考来源
 
-- The Definition of Art — Stanford Encyclopedia of Philosophy
-- 分析哲学视域下"艺术定义"六大理论族群审查与课程评估指南（Gemini Notebook）
-- 法兰克福学派美学理论框架指南：商品化批判与审美反物化机制（Gemini Notebook）
-- 维特根斯坦的反本质主义美学（演示文稿）
-- 管理的艺术哲学（Gemini Notebook）
+- [The Definition of Art — Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/art-definition/)
+- [分析哲学视域下"艺术定义"六大理论族群审查与课程评估指南](https://notebook.google.com/notebook/157f3ea6-257c-483b-9ec2-37366d92b9fd/artifact/ebef5179-349e-4a25-9c9d-cb04d0d15f39)（Gemini Notebook）
+- [法兰克福学派美学理论框架指南：商品化批判与审美反物化机制](https://notebook.google.com/notebook/157f3ea6-257c-483b-9ec2-37366d92b9fd/artifact/99447f2d-0231-4ec6-b035-c5f69bfddf4f)（Gemini Notebook）
+- [管理的艺术哲学](https://notebook.google.com/notebook/157f3ea6-257c-483b-9ec2-37366d92b9fd/artifact/c81bf23e-f597-46a7-8caa-e42cf782f6dd)（Gemini Notebook）
+- 维特根斯坦的反本质主义美学（演示文稿 · 本地档案）

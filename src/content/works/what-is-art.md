@@ -196,6 +196,26 @@ tags: [艺术哲学, 美学, 分析哲学, 批判理论]
 
 ---
 
+### 参考视听
+
+**视频 · 什么是艺术？揭开这个谜题**
+
+<video controls preload="metadata" style="width:100%;max-width:720px;">
+  <source src="/media/what-is-art-video.mp4" type="video/mp4">
+</video>
+
+**视频 · 艺术的本质：精神文化创作实践**
+
+<video controls preload="metadata" style="width:100%;max-width:720px;">
+  <source src="/media/art-essence-video.mp4" type="video/mp4">
+</video>
+
+**音频 · 墙上的香蕉凭什么是艺术**
+
+<audio controls preload="metadata" style="width:100%;max-width:720px;">
+  <source src="/media/banana-on-wall.m4a" type="audio/mp4">
+</audio>
+
 ### 参考来源
 
 - The Definition of Art — Stanford Encyclopedia of Philosophy
@@ -203,4 +223,3 @@ tags: [艺术哲学, 美学, 分析哲学, 批判理论]
 - 法兰克福学派美学理论框架指南：商品化批判与审美反物化机制（Gemini Notebook）
 - 维特根斯坦的反本质主义美学（演示文稿）
 - 管理的艺术哲学（Gemini Notebook）
-- 补充视听材料：《什么是艺术？揭开这个谜题》《艺术的本质：精神文化创作实践》《墙上的香蕉凭什么是艺术》

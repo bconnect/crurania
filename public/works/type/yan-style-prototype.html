@@ -7,6 +7,32 @@
   <meta name="design-style" content="kiln">
   <title>颜体风范：中文网页长文排版原型与版式检验台</title>
   <style>
+@font-face { font-family: 'Noto Serif SC'; src: url('/fonts/type/notoserifsc-300.woff2') format('woff2'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Serif SC'; src: url('/fonts/type/notoserifsc-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Serif SC'; src: url('/fonts/type/notoserifsc-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Serif SC'; src: url('/fonts/type/notoserifsc-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Serif SC'; src: url('/fonts/type/notoserifsc-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('/fonts/type/notosanssc-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('/fonts/type/notosanssc-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans SC'; src: url('/fonts/type/notosanssc-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shippori Mincho'; src: url('/fonts/type/shipporimincho-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shippori Mincho'; src: url('/fonts/type/shipporimincho-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shippori Mincho'; src: url('/fonts/type/shipporimincho-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Shippori Mincho'; src: url('/fonts/type/shipporimincho-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/type/geistmono-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/type/geistmono-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/type/plusjakartasans-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/type/plusjakartasans-500.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Plus Jakarta Sans'; src: url('/fonts/type/plusjakartasans-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('/fonts/type/sourceserif4-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('/fonts/type/sourceserif4-600.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Source Serif 4'; src: url('/fonts/type/sourceserif4-700.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'LXGW WenKai TC'; src: url('/fonts/type/lxgwwenkaitc-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'LXGW WenKai'; src: url('/fonts/type/lxgwwenkai-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Zhuque Fangsong'; src: url('/fonts/type/zhuquefangsong-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ma Shan Zheng'; src: url('/fonts/type/mashanzheng-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'ZCOOL XiaoWei'; src: url('/fonts/type/zcoolxiaowei-400.woff2') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+
     :root {
       color-scheme: light;
 
@@ -41,14 +67,14 @@
       --data-context: #C7BFB0;
 
       /* 2. Typography stacks */
-      --font-headline: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
-      --font-body: 'Songti SC', 'SimSun', 'Source Serif 4', serif;
-      --font-label: 'SF Mono', 'PingFang SC', monospace;
+      --font-headline: 'Shippori Mincho', 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      --font-body: 'Source Serif 4', 'Noto Serif SC', 'PingFang SC', 'Microsoft YaHei', serif;
+      --font-label: 'Geist Mono', 'SF Mono', 'PingFang SC', monospace;
 
       --font-yan-custom: '__YanUserCustomFont__';
       --font-yan-stack: '__YanUserCustomFont__', '方正颜真卿楷书简体', '方正颜真卿楷书_GBK', 'FZYanZQKSJF', 'FZYanTiS-R-GB', '汉仪颜真卿楷书', 'HYYanZhenQingW', '新蒂颜体', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
-      --font-kai-stack: 'Kaiti SC', 'STKaiti', 'BiauKai', 'KaiTi', serif;
-      --font-song-stack: 'Songti SC', 'SimSun', 'Source Han Serif SC', 'PMingLiU', serif;
+      --font-kai-stack: 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'BiauKai', 'KaiTi', serif;
+      --font-song-stack: 'Source Han Serif SC', 'Noto Serif SC', 'Songti SC', 'SimSun', 'PMingLiU', serif;
 
       /* 3. Shape & Kiln rules */
       --rounded: 0.125rem;

@@ -1,0 +1,18 @@
+字体版权说明 / Font Licenses
+=============================
+
+本目录所有字体均基于 SIL Open Font License (OFL) Version 1.1 发布，
+允许自由使用、研究与再分发（含网页嵌入）。完整协议见各字体官方仓库。
+
+- Noto Serif SC / Noto Sans SC — Google（OFL-1.1）— github.com/notofonts
+- Shippori Mincho — FONTWORKS（OFL-1.1）— github.com/google/fonts
+- Source Serif 4 — Adobe（OFL-1.1）— github.com/adobe-fonts/source-serif
+- Geist Mono — Vercel（OFL-1.1）— github.com/vercel/geist-font
+- Plus Jakarta Sans — tokotype（OFL-1.1）— github.com/google/fonts
+- LXGW WenKai TC / LXGW WenKai — 霞鹜开源社区（OFL-1.1）— github.com/lxgw
+- Zhuque Fangsong（朱雀仿宋）— 璇玑造字 TrionesType（OFL-1.1）— github.com/TrionesType/zhuque
+- Ma Shan Zheng（马善政毛笔）— 马善政（OFL-1.1）— github.com/google/fonts
+- ZCOOL XiaoWei（站酷小薇LOGO体）— 站酷（OFL-1.1）— github.com/google/fonts
+
+字体系按页面实际用字 + GB2312 字符集做子集化，服务自托管，
+不从任何外部 CDN 加载。

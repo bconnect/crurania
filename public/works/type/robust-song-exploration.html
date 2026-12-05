@@ -1,0 +1,2254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>比常规宋体更稳健、饱满、含蓄的中文印刷字体探索 — 交互式字谱与排印研究</title>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens: unbleached linen, washi stone, sumi ink, lichen moss, cinnabar */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Non-Latin Chinese coverage listed cleanly alongside Kiln families) */
+      --font-headline: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+      --font-body: 'Songti SC', 'SimSun', 'PingFang SC', 'Microsoft YaHei', serif;
+      --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+      --font-kai: 'Kaiti SC', 'STKaiti', 'KaiTi', 'LXGW WenKai', serif;
+      --font-fangsong: 'Zhuque Fangsong', '朱雀仿宋', 'STFangsong', 'FangSong', '仿宋', 'Noto Serif SC', serif;
+      --font-label: 'SF Mono', 'PingFang SC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 2. Shared Foundation Tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type Scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.98rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing Scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base Reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page Grid & Layout Rhythm */
+    .folio-shell {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      display: grid;
+      gap: var(--space-2xl);
+    }
+    .folio-shell * { min-width: 0; }
+
+    /* Section Dividers */
+    .folio-section {
+      padding-top: var(--space-xl);
+      border-top: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Top Monograph Header */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-block;
+    }
+    .kicker-cn {
+      font-family: var(--font-sans);
+      letter-spacing: 0.06em;
+      text-transform: none;
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0 0;
+      max-width: 44ch;
+    }
+    .lede-prose {
+      font-size: var(--body-size);
+      line-height: 1.78;
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    /* Vertical Cinnabar Seal Stamp (Kiln Signature #1) */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      background-color: var(--background);
+      user-select: none;
+      line-height: 1.3;
+    }
+
+    /* Anchor Navigation Strip */
+    .folio-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md) 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-linen);
+    }
+    .folio-nav-btn {
+      background: transparent;
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      cursor: pointer;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .folio-nav-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .folio-nav-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Washi Spine Cards (Kiln Signature #2) */
+    .thesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .washi-card.is-moss { border-left: var(--rule-moss-left); }
+    .washi-card.is-cinnabar { border-left: var(--rule-cinnabar-left); }
+    .washi-card .card-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+    .washi-card .card-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+    .washi-card .card-note {
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section Headings */
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+      max-width: 66ch;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-sub {
+      font-size: var(--body-size);
+      line-height: 1.72;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* ============================================================
+       SECTION 1: Interactive SVG Glyph Structure & Contrast Inspector
+       ============================================================ */
+    .anatomy-workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .specimen-plate {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .plate-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .plate-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .kiln-btn {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      min-height: 44px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .kiln-btn:hover {
+      background-color: var(--surface-container);
+    }
+    .kiln-btn[aria-pressed="true"],
+    .kiln-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .kiln-btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    .svg-stage-wrap {
+      position: relative;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      place-items: center;
+    }
+    .glyph-svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+    }
+    .overlay-toggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+    }
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .anatomy-readout {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .model-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .model-choice {
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .model-choice:hover {
+      background-color: var(--surface-container);
+    }
+    .model-choice[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .model-choice-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--secondary);
+    }
+    .model-choice-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .anatomy-detail-box {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .anatomy-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+    }
+    .metric-cell {
+      display: grid;
+      gap: 2px;
+    }
+    .metric-label {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .metric-val {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+
+    .chart-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 230px;
+      width: 100%;
+    }
+    .chart-source-note {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* ============================================================
+       SECTION 2: Three Lineages & 9-Typeface Specimen Matrix
+       ============================================================ */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .filter-count {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .specimen-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .specimen-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .font-card {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .font-card:hover {
+      background-color: var(--surface-container);
+    }
+    .font-card.is-selected {
+      background-color: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .font-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .lineage-tag {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .license-pill {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+    .license-pill.is-open {
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .font-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .font-card-preview {
+      font-size: 1.5rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+      padding: var(--space-sm) 0;
+      border-top: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+    }
+    .font-card-summary {
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Sticky Specimen Detail Drawer */
+    .specimen-inspector {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: sticky;
+      top: var(--space-lg);
+    }
+    .inspector-banner {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .inspector-sample-lg {
+      font-size: 1.875rem;
+      line-height: 1.38;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .inspector-sample-sm {
+      font-size: 0.9375rem;
+      line-height: 1.7;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .inspector-meta-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .inspector-meta-list li {
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      display: grid;
+      gap: 2px;
+    }
+    .inspector-meta-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .meta-k {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+    .meta-v {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .stack-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      overflow-x: auto;
+      color: var(--on-surface);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* ============================================================
+       SECTION 3: Live Personal Publication Reading Lab
+       ============================================================ */
+    .lab-presets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .preset-card {
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .preset-card:hover {
+      background-color: var(--surface-container);
+    }
+    .preset-card[aria-pressed="true"] {
+      background-color: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      box-shadow: inset 0 0 0 1px var(--outline);
+    }
+    .preset-card.is-warn[aria-pressed="true"] {
+      border-left: var(--rule-cinnabar-left);
+      box-shadow: inset 0 0 0 1px var(--tertiary);
+    }
+    .preset-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+    }
+    .preset-card.is-warn .preset-tag {
+      color: var(--tertiary);
+    }
+    .preset-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.96875rem;
+      color: var(--on-surface);
+    }
+
+    .lab-workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lab-controls {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .control-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .control-value {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+    }
+    .kiln-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-lg) var(--space-xs) var(--space-sm);
+      background-color: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      cursor: pointer;
+    }
+    .kiln-range {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 32px;
+    }
+    .diagnostic-badge {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border-left: var(--rule-moss-left);
+      background-color: var(--background);
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .diagnostic-badge.is-alert {
+      border-left: var(--rule-cinnabar-left);
+      color: var(--tertiary);
+    }
+
+    .reading-canvas-frame {
+      background-color: var(--background);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .canvas-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .passage-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .reading-paper {
+      margin: 0 auto;
+      width: 100%;
+      transition: max-width var(--dur-short) var(--ease-out);
+    }
+    .reading-paper h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      line-height: 1.25;
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .reading-paper blockquote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-sm) var(--space-md);
+      border-left: var(--rule-moss-left);
+      background-color: var(--surface-container-low);
+      font-family: var(--font-kai);
+      color: var(--on-surface);
+    }
+    .reading-paper .book-emphasis {
+      text-emphasis: filled dot;
+      -webkit-text-emphasis: filled dot;
+      text-emphasis-position: under right;
+      -webkit-text-emphasis-position: under right;
+    }
+
+    .css-export-box {
+      display: grid;
+      gap: var(--space-sm);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+    }
+    .css-export-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .copy-feedback {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    /* ============================================================
+       SECTION 4: Rules Table & Sources
+       ============================================================ */
+    .kiln-table-wrap {
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table th {
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .table-bad {
+      color: var(--tertiary);
+      font-weight: 500;
+    }
+    .table-good {
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .inline-code {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background-color: var(--surface-container-low);
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+    }
+
+    /* Collapsible Sources Drawer */
+    .sources-details {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .sources-details summary {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      color: var(--on-surface);
+    }
+    .sources-list {
+      margin: var(--space-md) 0 0 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+    }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .anatomy-workspace,
+      .specimen-split,
+      .lab-workbench {
+        grid-template-columns: 1fr;
+      }
+      .specimen-inspector {
+        position: static;
+      }
+    }
+    @media (max-width: 640px) {
+      .folio-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .masthead {
+        grid-template-columns: 1fr auto;
+        gap: var(--space-md);
+      }
+      .model-selector-grid {
+        grid-template-columns: 1fr;
+      }
+      .anatomy-metrics {
+        grid-template-columns: 1fr;
+      }
+      .reading-canvas-frame {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="folio-shell">
+
+    <!-- ============================================================
+         MASTHEAD & OPENING THESIS
+         ============================================================ -->
+    <header class="masthead">
+      <div>
+        <span class="kicker kicker-cn">中文印刷字体与个人出版物网页排印研究 · 交互式字谱</span>
+        <h1 class="display-title">比常规宋体更稳健、饱满、含蓄的中文印刷字体探索</h1>
+        <p class="subhead-moss">从横竖比改良、宋明过渡期刻本到当代开源字库的形制比较与网页落地</p>
+        <p class="lede-prose">
+          常规宋体定型于明万历以后，刀刻程式化鲜明，横画纤细而顿角锐利，在发光像素屏幕上常显单薄与冷峭。本交互式字谱整理自相关字体考据、中文排版规范与字符心理学研究，帮助个人出版物设计者在网页中寻回“横细而不浮、结字端整、含蓄耐看”的印刷书卷气。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">字谱考 · 丙午</div>
+    </header>
+
+    <nav class="folio-nav" aria-label="章节导览">
+      <button type="button" class="folio-nav-btn" onclick="scrollToSection('sec-anatomy')">
+        <span class="folio-nav-num">01</span><span>骨相与比例对比</span>
+      </button>
+      <button type="button" class="folio-nav-btn" onclick="scrollToSection('sec-specimens')">
+        <span class="folio-nav-num">02</span><span>三大源流九款字谱</span>
+      </button>
+      <button type="button" class="folio-nav-btn" onclick="scrollToSection('sec-lab')">
+        <span class="folio-nav-num">03</span><span>实境排印实验室</span>
+      </button>
+      <button type="button" class="folio-nav-btn" onclick="scrollToSection('sec-rules')">
+        <span class="folio-nav-num">04</span><span>去轻浮四项红线</span>
+      </button>
+    </nav>
+
+    <section class="thesis-grid" aria-label="报告核心脉络">
+      <article class="washi-card">
+        <span class="card-index">PATH 01 · RATIO</span>
+        <div class="card-value">打破 1:4 尖锐反差</div>
+        <p class="card-note">如余秉楠“圆宋”将宋体横竖笔画比从传统的 1:4 调整为约 3:5，朱雀仿宋则在民国“南宋”活字基础上适度收敛对比度，令横画稳健、整套字面更黑润扎实。</p>
+      </article>
+      <article class="washi-card is-moss">
+        <span class="card-index">PATH 02 · LINEAGE</span>
+        <div class="card-value">回溯宋明过渡期刻本</div>
+        <p class="card-note">以“文悦古典明朝体”“方正宋刻本秀楷”与 1916 年“聚珍仿宋”为代表，取法尚存手写温度与雕版韵味的过渡形态，兼具印刷秩序与温润书卷气。</p>
+      </article>
+      <article class="washi-card is-cinnabar">
+        <span class="card-index">PATH 03 · OPEN SOURCE</span>
+        <div class="card-value">开源字库零门槛落地</div>
+        <p class="card-note">结合“思源宋体”七字重正文支撑、“霞鹜文楷”的仿宋兼楷中间路线，以及“朱雀仿宋”现代正文仿宋探索，在 SIL OFL 1.1 协议下实现网页合规商用。</p>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         SECTION 1: INTERACTIVE SVG ANATOMY & PROPORTION INSPECTOR
+         ============================================================ -->
+    <section id="sec-anatomy" class="folio-section reveal-section">
+      <div class="section-head">
+        <span class="kicker">01 · STROKE RATIO &amp; STRUCTURAL ANATOMY</span>
+        <h2 class="section-title">为什么常规宋体常显“锋利单薄”？四类印刷骨相的直观解剖</h2>
+        <p class="section-sub">
+          由于商业字库无法直接在网页内嵌授权分发，下方使用矢量字形图版精确还原四类字体的关键结构变量——包括横竖笔画比、转折圆融度、中宫松紧与重心落点。点击切换字形与对照模型，观察笔画如何在不失秩序的前提下告别轻浮感。
+        </p>
+      </div>
+
+      <div class="anatomy-workspace">
+        <div class="specimen-plate">
+          <div class="plate-toolbar">
+            <div class="plate-tabs" role="group" aria-label="选择解剖范字">
+              <button type="button" id="btn-char-yong" class="kiln-btn kiln-btn-sm is-active" aria-pressed="true" onclick="setAnatomyChar('yong')">范字「永」</button>
+              <button type="button" id="btn-char-song" class="kiln-btn kiln-btn-sm" aria-pressed="false" onclick="setAnatomyChar('song')">范字「宋」</button>
+            </div>
+            <span class="kicker" style="margin: 0;" id="plate-spec-label">MODEL: REGULAR SONG</span>
+          </div>
+
+          <div class="svg-stage-wrap">
+            <svg id="anatomy-svg" class="glyph-svg" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="中文印刷字体骨相结构矢量图版">
+              <!-- Rendered dynamically by renderAnatomySvg() -->
+            </svg>
+          </div>
+
+          <div class="overlay-toggles">
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-guides" checked onchange="toggleAnatomyGuides(this.checked)">
+              <span>显示九宫格、中宫框与重心标尺</span>
+            </label>
+            <label class="toggle-label">
+              <input type="checkbox" id="chk-ghost" onchange="toggleAnatomyGhost(this.checked)">
+              <span>叠加常规宋体轮廓（虚线参照）</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="anatomy-readout">
+          <div class="model-selector-grid" role="group" aria-label="选择字形结构模型">
+            <button type="button" id="model-btn-regular" class="model-choice" aria-pressed="true" onclick="setAnatomyModel('regular')">
+              <span class="model-choice-tag">BASELINE · 1:4</span>
+              <span class="model-choice-name">常规宋体（基准对照）</span>
+            </button>
+            <button type="button" id="model-btn-yuansong" class="model-choice" aria-pressed="false" onclick="setAnatomyModel('yuansong')">
+              <span class="model-choice-tag">MODIFIED · 3:5</span>
+              <span class="model-choice-name">改良圆宋（方正秉楠圆宋）</span>
+            </button>
+            <button type="button" id="model-btn-zhuque" class="model-choice" aria-pressed="false" onclick="setAnatomyModel('zhuque')">
+              <span class="model-choice-tag">FANGSONG · 1:2.2</span>
+              <span class="model-choice-name">朱雀仿宋 / 民国南宋</span>
+            </button>
+            <button type="button" id="model-btn-wenkai" class="model-choice" aria-pressed="false" onclick="setAnatomyModel('wenkai')">
+              <span class="model-choice-tag">HYBRID · 1:1.5</span>
+              <span class="model-choice-name">霞鹜文楷 / 宋刻秀楷</span>
+            </button>
+          </div>
+
+          <div class="anatomy-detail-box">
+            <h3 id="anatomy-model-title" style="margin: 0; font-family: var(--font-headline); font-size: 1.25rem;">常规宋体（明万历以后程式化基准）</h3>
+            <p id="anatomy-model-desc" style="margin: 0; font-size: 0.9375rem; line-height: 1.7; color: var(--on-surface-variant);"></p>
+            <div class="anatomy-metrics">
+              <div class="metric-cell">
+                <span class="metric-label">横竖笔画比</span>
+                <span id="metric-ratio" class="metric-val">1 : 4</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">中宫与重心</span>
+                <span id="metric-center" class="metric-val">方正居中</span>
+              </div>
+              <div class="metric-cell">
+                <span class="metric-label">转折与视觉心理</span>
+                <span id="metric-corner" class="metric-val">锐角 / 权威冷峭</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+              <span class="kicker" style="margin: 0;">HORIZONTAL STROKE THICKNESS (% OF VERTICAL)</span>
+            </div>
+            <div class="chart-canvas-wrap"><svg viewBox="0 0 560 200" style="width:100%;height:auto;display:block;" role="img" aria-label="四类印刷字体横画相对厚度对比图表">
+  <style>
+    .bar-label { font: 12px "PingFang SC","Microsoft YaHei",sans-serif; fill: #5e5a51; }
+    .bar-value { font: bold 12px "SF Mono",monospace; fill: #1c1b18; }
+    .bar-title { font: bold 13px "PingFang SC","Microsoft YaHei",sans-serif; fill: #1c1b18; }
+    .axis { stroke: #d2cbbd; stroke-width: 1; }
+  </style>
+  <text class="bar-title" x="0" y="16">横画相对竖画厚度（%）</text>
+  <!-- scale: 68% = 340px max -->
+  <line class="axis" x1="140" y1="30" x2="140" y2="180"/>
+  <!-- 常规宋体 25% -->
+  <rect x="140" y="36" width="125" height="22" fill="#1c1b18"/>
+  <text class="bar-label" x="0" y="52">常规宋体 (1:4)</text>
+  <text class="bar-value" x="271" y="52">25%</text>
+  <!-- 朱雀仿宋 45% -->
+  <rect x="140" y="68" width="225" height="22" fill="#9e3b2b"/>
+  <text class="bar-label" x="0" y="84">朱雀仿宋 (1:2.2)</text>
+  <text class="bar-value" x="371" y="84">45%</text>
+  <!-- 方正秉楠圆宋 60% -->
+  <rect x="140" y="100" width="300" height="22" fill="#4a5d46"/>
+  <text class="bar-label" x="0" y="116">方正秉楠圆宋 (3:5)</text>
+  <text class="bar-value" x="446" y="116">60%</text>
+  <!-- 霞鹜文楷 68% -->
+  <rect x="140" y="132" width="340" height="22" fill="#8a6f48"/>
+  <text class="bar-label" x="0" y="148">霞鹜文楷 (1:1.5)</text>
+  <text class="bar-value" x="486" y="148">68%</text>
+</svg></div>
+            <p class="chart-source-note">数据依据：《光明日报》余秉楠访谈（传统宋体 1:4 与圆宋 3:5）、朱雀仿宋及字符心理学轮廓对比资料。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2: THREE LINEAGES & 9-FONT SPECIMEN EXPLORER
+         ============================================================ -->
+    <section id="sec-specimens" class="folio-section reveal-section">
+      <div class="section-head">
+        <span class="kicker">02 · TYPEFACE LINEAGE CATALOGUE</span>
+        <h2 class="section-title">三大源流九款代表字体：形制、授权与个人出版物选型图谱</h2>
+        <p class="section-sub">
+          完整收录研究报告涉及的九款中文印刷字库。左侧按流派筛选并点选任意卡片，右侧即时展示该字体的实际渲染样本（若本机已安装对应商业或开源字体将优先调用，否则以近似字体族回退呈现，并在技术栈中标明实测条件）。
+        </p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" role="group" aria-label="按字体流派筛选">
+          <button type="button" id="filter-all" class="kiln-btn is-active" aria-pressed="true" onclick="filterLineage('all')">全部流派 (9)</button>
+          <button type="button" id="filter-modified" class="kiln-btn" aria-pressed="false" onclick="filterLineage('modified')">宋体改良与大师实践 (3)</button>
+          <button type="button" id="filter-revival" class="kiln-btn" aria-pressed="false" onclick="filterLineage('revival')">宋明刻本与民国复刻 (3)</button>
+          <button type="button" id="filter-open" class="kiln-btn" aria-pressed="false" onclick="filterLineage('open')">当代开源与免费商用 (3)</button>
+        </div>
+        <span id="specimen-count" class="filter-count">SHOWING 9 OF 9 SPECIMENS</span>
+      </div>
+
+      <div class="specimen-split">
+        <div id="specimen-grid" class="specimen-grid">
+          <!-- Populated dynamically by renderSpecimenGrid() -->
+        </div>
+
+        <aside id="specimen-inspector" class="specimen-inspector" aria-live="polite">
+          <!-- Populated dynamically by renderSpecimenInspector() -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3: PERSONAL PUBLICATION READING LAB
+         ============================================================ -->
+    <section id="sec-lab" class="folio-section reveal-section">
+      <div class="section-head">
+        <span class="kicker">03 · LIVE TYPESETTING WORKBENCH</span>
+        <h2 class="section-title">实境排印实验室：验证稳健、饱满、含蓄的网页阅读秩序</h2>
+        <p class="section-sub">
+          好字体仍需版面参数护航。依据 W3C《中文排版需求》、typo.css 与字符心理学文献，字号、行高、版心行长与字重共同决定屏幕上的“加工流畅度”。点击下方预设方案，或手动拖动滑块，直观对照“沉稳书卷风”与“轻浮失衡版”的真实阅读感受。
+        </p>
+      </div>
+
+      <div class="lab-presets" role="group" aria-label="排印预设方案">
+        <button type="button" id="preset-book" class="preset-card" aria-pressed="true" onclick="applyLabPreset('book')">
+          <span class="preset-tag">PRESET 01 · 推荐基准</span>
+          <span class="preset-title">思源宋体长文 + 楷体引文</span>
+        </button>
+        <button type="button" id="preset-fangsong" class="preset-card" aria-pressed="false" onclick="applyLabPreset('fangsong')">
+          <span class="preset-tag">PRESET 02 · 朱雀文脉</span>
+          <span class="preset-title">仿宋散文补偿版（19px / 1.85）</span>
+        </button>
+        <button type="button" id="preset-wenkai" class="preset-card" aria-pressed="false" onclick="applyLabPreset('wenkai')">
+          <span class="preset-tag">PRESET 03 · 霞鹜温楷</span>
+          <span class="preset-title">诗词与中等篇幅（20px / 1.90）</span>
+        </button>
+        <button type="button" id="preset-flimsy" class="preset-card is-warn" aria-pressed="false" onclick="applyLabPreset('flimsy')">
+          <span class="preset-tag">ANTI-PATTERN · 反面警示</span>
+          <span class="preset-title">轻浮失衡版（细字重 + 拉字距 + 强斜体）</span>
+        </button>
+      </div>
+
+      <div class="lab-workbench">
+        <div class="lab-controls">
+          <div class="control-field">
+            <label for="lab-font-select" class="control-label">正文字体方案（Webfont / 系统栈）</label>
+            <select id="lab-font-select" class="kiln-select" onchange="updateLabFromControls()">
+              <option value="noto-serif">思源宋体 Noto Serif SC（开源长文主力）</option>
+              <option value="lxgw-wenkai">霞鹜文楷 LXGW WenKai（温润仿宋兼楷）</option>
+              <option value="fangsong">朱雀仿宋 / 系统仿宋文脉栈</option>
+              <option value="shippori">Shippori Mincho / 古典明朝风</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="lab-size-range" class="control-label">基准字号</label>
+              <span id="val-size" class="control-value">18px</span>
+            </div>
+            <input id="lab-size-range" class="kiln-range" type="range" min="14" max="24" step="1" value="18" oninput="updateLabFromControls()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="lab-lh-range" class="control-label">行高比例（W3C 建议 1.5–2.0）</label>
+              <span id="val-lh" class="control-value">1.75</span>
+            </div>
+            <input id="lab-lh-range" class="kiln-range" type="range" min="1.25" max="2.15" step="0.05" value="1.75" oninput="updateLabFromControls()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="lab-width-range" class="control-label">版心行长（单行最大字数）</label>
+              <span id="val-width" class="control-value">36ch</span>
+            </div>
+            <input id="lab-width-range" class="kiln-range" type="range" min="22" max="62" step="2" value="36" oninput="updateLabFromControls()">
+          </div>
+
+          <div class="control-field">
+            <label for="lab-weight-select" class="control-label">字重（Windows 需 400 以上防发虚）</label>
+            <select id="lab-weight-select" class="kiln-select" onchange="updateLabFromControls()">
+              <option value="300">300 Light（警示：小屏易模糊发虚）</option>
+              <option value="400" selected>400 Regular（常规安全底线）</option>
+              <option value="500">500 Medium（推荐：墨色更显饱满）</option>
+              <option value="600">600 SemiBold（厚重：适合短篇/标题）</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label for="lab-tracking-range" class="control-label">正文字距（原则上须保持 0）</label>
+              <span id="val-tracking" class="control-value">0.00em</span>
+            </div>
+            <input id="lab-tracking-range" class="kiln-range" type="range" min="0" max="0.18" step="0.02" value="0" oninput="updateLabFromControls()">
+          </div>
+
+          <div class="control-field">
+            <label for="lab-para-select" class="control-label">段落与对齐秩序</label>
+            <select id="lab-para-select" class="kiln-select" onchange="updateLabFromControls()">
+              <option value="book">两端对齐 + 首行缩进 2em（如书呈现）</option>
+              <option value="web" selected>左对齐 + 段落间距 0.85em（网页舒适）</option>
+            </select>
+          </div>
+
+          <div class="control-field">
+            <label class="toggle-label" style="min-height: 36px;">
+              <input type="checkbox" id="lab-italic-chk" onchange="updateLabFromControls()">
+              <span>模拟错误：对引文强制使用斜体（oblique）</span>
+            </label>
+          </div>
+
+          <div id="lab-diagnostic" class="diagnostic-badge">
+            当前配置处于 W3C 与字符心理学舒适区间，加工流畅度高。
+          </div>
+        </div>
+
+        <div class="reading-canvas-frame">
+          <div class="canvas-header-bar">
+            <div class="passage-tabs" role="group" aria-label="切换阅读试排文本">
+              <button type="button" id="btn-passage-essay" class="kiln-btn kiln-btn-sm is-active" aria-pressed="true" onclick="setLabPassage('essay')">随笔散文</button>
+              <button type="button" id="btn-passage-poem" class="kiln-btn kiln-btn-sm" aria-pressed="false" onclick="setLabPassage('poem')">诗词与引文</button>
+              <button type="button" id="btn-passage-bilingual" class="kiln-btn kiln-btn-sm" aria-pressed="false" onclick="setLabPassage('bilingual')">中西文混排</button>
+            </div>
+            <span id="canvas-metrics-badge" class="kicker" style="margin: 0;">18PX · LH 1.75 · 36CH</span>
+          </div>
+
+          <article id="reading-paper" class="reading-paper" aria-live="polite">
+            <!-- Populated dynamically by updateLabPreview() -->
+          </article>
+
+          <div class="css-export-box">
+            <div class="css-export-top">
+              <span class="kicker" style="margin: 0;">GENERATED CSS SPECIMEN</span>
+              <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                <span id="copy-feedback" class="copy-feedback" aria-live="polite"></span>
+                <button type="button" class="kiln-btn kiln-btn-sm" onclick="copyLabCss()">复制当前 CSS 参数</button>
+              </div>
+            </div>
+            <pre id="lab-css-output" class="stack-code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4: FOUR RED LINES & SOURCES
+         ============================================================ -->
+    <section id="sec-rules" class="folio-section reveal-section">
+      <div class="section-head">
+        <span class="kicker">04 · DISCIPLINE &amp; ACCEPTANCE CHECKLIST</span>
+        <h2 class="section-title">摆脱“轻浮感”的四项网页排版红线</h2>
+        <p class="section-sub">
+          选对了稳健饱满的字体，仍需通过严谨的版式规则守住庄重感。下表综合 W3C《中文排版需求》、颜体网页美学笔记与前端排版实践，列出个人出版物网页上线前须逐项核验的边界。
+        </p>
+      </div>
+
+      <div class="kiln-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>核验项目</th>
+              <th>常见“轻浮/失真”误区</th>
+              <th>稳健含蓄的规范做法</th>
+              <th>核心 CSS 落地</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. 严禁中文斜体</strong></td>
+              <td class="table-bad">沿用浏览器默认 <span class="inline-code">em/i</span> 倾斜，使方块字重心倾颓</td>
+              <td class="table-good">重置为正体，改用着重号、加粗或切换至楷体/仿宋</td>
+              <td><span class="inline-code">em { font-style: normal; }</span></td>
+            </tr>
+            <tr>
+              <td><strong>2. 严禁正文拉字距</strong></td>
+              <td class="table-bad">盲目模仿英文标题拉宽 <span class="inline-code">letter-spacing</span>，破坏词组边界</td>
+              <td class="table-good">正文保持零字距密排，效法碑刻与铅字“行间茂密、字间栉比”</td>
+              <td><span class="inline-code">letter-spacing: 0;</span></td>
+            </tr>
+            <tr>
+              <td><strong>3. 守住字重与墨色</strong></td>
+              <td class="table-bad">Windows 下使用 300 细体发虚；或纯白底配浅灰弱对比</td>
+              <td class="table-good">正文与小标字重至少 400 起步；纸底微暖，墨色深于 <span class="inline-code">#666</span></td>
+              <td><span class="inline-code">font-weight: 400–500;</span></td>
+            </tr>
+            <tr>
+              <td><strong>4. 严禁空格假缩进</strong></td>
+              <td class="table-bad">手动敲入半角空格做段首缩进或中西文隔断，导致错位</td>
+              <td class="table-good">用容器缩进或段间距，搭配全角标点与标准行首行尾禁则</td>
+              <td><span class="inline-code">text-indent: 2em; max-width: 38ch;</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="sources-details">
+        <summary>文献考据与开源参考来源（共 12 份跨领域资料索引）</summary>
+        <ol class="sources-list">
+          <li><strong>研究报告：《比常规宋体更稳健、饱满、含蓄的中文印刷字体尝试》</strong> — 梳理宋体改良、宋明刻本复刻与当代开源探索三条主线。</li>
+          <li><strong>光明日报（2015-12-26）：《余秉楠：创造有中国风格的印刷字体》</strong> — 记述方正秉楠圆宋将宋体横竖比由 1:4 调和至约 3:5 的创新实践。</li>
+          <li><strong>Monotype 蒙纳字库官方资料</strong> — 印研宋七体（上海印研所徐学成手稿）与蒙纳秀明体、蒙纳宋体之笔形特征。</li>
+          <li><strong>央视网 / 北京青年报（2023-04-26）：《你经常用的仿宋体是这么来的》</strong> — 考据 1916 年丁氏聚珍仿宋版活字源流及 1961 年上海印研所字模改革。</li>
+          <li><strong>文悦字库官方资料</strong> — 文悦古典明朝体（宋明过渡雕版善本）与文悦古体仿宋（聚珍仿宋头号方体原件）复刻说明。</li>
+          <li><strong>TrionesType / 璇玑造字（GitHub: TrionesType/zhuque）</strong> — 朱雀仿宋开源项目，基于 1932 年百宋铸字印刷局“南宋”活字改刻，SIL OFL 1.1 授权。</li>
+          <li><strong>落霞孤鹜（GitHub: lxgw/LxgwWenKai）</strong> — 霞鹜文楷开源项目，基于 Fontworks Klee One 衍生，兼有仿宋与楷体之长，SIL OFL 1.1 授权。</li>
+          <li><strong>Adobe × Google（Source Han Serif / 思源宋体）</strong> — 泛 CJK 七字重开源衬线字库，针对屏幕阅读与文学性文本优化。</li>
+          <li><strong>W3C 国际化兴趣组：《中文排版需求（Requirements for Chinese Text Layout）》</strong> — 规范版心行距（字号 50%–100%，即 line-height 1.5–2.0）、字号换算与标点禁则。</li>
+          <li><strong>董福兴（WANDERER books）：《简单做好中文排版：十项让长文章更容易阅读的原则》</strong> — 提出正文零字距、无斜体、楷体作引文、长文回归明/宋体的实操原则。</li>
+          <li><strong>GitHub: sofish/typo.css 与 lyrasoft/coding-standards</strong> — 中文四大印刷体辅助类（.typo-serif / .typo-kai / .typo-fangsong）及 Windows 400+ 字重底线规范。</li>
+          <li><strong>字符心理学核心文献综述（Reber et al. 2004；Dyson 2004；Bar &amp; Neta 2006；Bernard et al. 2003）</strong> — 阐述加工流畅度、曲线偏好与屏幕字号工效学。</li>
+        </ol>
+      </details>
+    </section>
+
+  </main>
+
+  <script>
+    // ============================================================
+    // 1. DATA MODELS (All strings in backtick literals, no trailing commas)
+    // ============================================================
+
+    const ANATOMY_MODELS = {
+      regular: {
+        tag: `MODEL: REGULAR SONG (1:4)`,
+        title: `常规宋体（明万历以后程式化基准）`,
+        desc: `横竖对比度高达 1:4 左右，横画细若游丝而右端带有明显三角形顿角，竖画粗壮刚硬。在印刷纸面清晰锐利，但在发光屏幕常规字号下，过细的横画易显得尖锐、冷峭或产生像素发虚感。`,
+        ratio: `1 : 4 (25%)`,
+        center: `中宫略收，重心居中`,
+        corner: `锐角顿角 / 冷峻权威`,
+        horizW: 8,
+        vertW: 30,
+        radius: 0,
+        serifSize: 16,
+        tilt: 0,
+        cgX: 180,
+        cgY: 176,
+        counterPad: 112
+      },
+      yuansong: {
+        tag: `MODEL: YUANSONG (3:5)`,
+        title: `方正秉楠圆宋（余秉楠横竖比改良）`,
+        desc: `打破传统宋体 1:4 的悬殊比例，将横竖笔画调和至约 3:5；同时弱化尖锐三角形衬脚，将起收转折处磨润为微圆弧度。整套字面更黑润扎实，在屏幕上呈现极佳的稳健度与清晰度。`,
+        ratio: `3 : 5 (60%)`,
+        center: `中宫饱满，重心稳重`,
+        corner: `微圆润 / 饱满温和`,
+        horizW: 18,
+        vertW: 30,
+        radius: 5,
+        serifSize: 6,
+        tilt: 0,
+        cgX: 180,
+        cgY: 180,
+        counterPad: 102
+      },
+      zhuque: {
+        tag: `MODEL: ZHUQUE FANGSONG (1:2.2)`,
+        title: `朱雀仿宋（改刻 1932 民国“南宋”活字）`,
+        desc: `承袭民国“南宋”活字重心略靠右下、中宫收紧、撇捺舒展的书卷格局，横画带有仿宋特有的微仰斜势；同时适度削弱原始“南宋”的强笔画对比并规整版面，含蓄秀美而充满力量感。`,
+        ratio: `约 1 : 2.2 (45%)`,
+        center: `中宫收紧，重心略右下`,
+        corner: `劲挺斜肩 / 含蓄书卷`,
+        horizW: 13,
+        vertW: 28,
+        radius: 2,
+        serifSize: 7,
+        tilt: -5.5,
+        cgX: 188,
+        cgY: 186,
+        counterPad: 118
+      },
+      wenkai: {
+        tag: `MODEL: LXGW WENKAI (1:1.5)`,
+        title: `霞鹜文楷 / 宋刻秀楷（仿宋兼楷中间路线）`,
+        desc: `吸收日本教科书体与传统楷书基因，笔画粗细对比温和（约 1:1.5），转折如手写般顺畅圆融，减弱锐角带来的视觉警觉感。既保留印刷体的整齐行款，又极具诗词与中等长度文本的亲和力。`,
+        ratio: `约 1 : 1.5 (68%)`,
+        center: `中宫宽松，字怀均匀`,
+        corner: `手写圆转 / 柔和可亲`,
+        horizW: 19,
+        vertW: 28,
+        radius: 8,
+        serifSize: 3,
+        tilt: -3,
+        cgX: 180,
+        cgY: 179,
+        counterPad: 96
+      }
+    };
+
+    const FONT_SPECIMENS = [
+      {
+        id: `bingnan-yuansong`,
+        name: `方正秉楠圆宋`,
+        lineage: `modified`,
+        lineageLabel: `宋体改良与大师实践`,
+        license: `商业授权`,
+        isOpen: false,
+        designer: `余秉楠（1987 年设计原稿，2013 年方正数字化）`,
+        origin: `针对传统宋体横细竖粗（1:4）在长文阅读中略显单薄尖锐的痛点进行结构性改良。`,
+        traits: `横竖比调和至约 3:5，整体字面较常规宋体略黑一点，兼顾黑润感、清晰度与圆润度。`,
+        webRole: `适合高定出版物标题与厚重正文对照范本（网页需购买商业子集授权，否则以思源宋体 500 字重近似）。`,
+        previewCss: `'FZBNYuanSong', 'Noto Serif SC', 'Shippori Mincho', serif`,
+        previewWeight: 600,
+        sampleTitle: `横竖三比五，墨润自生光`,
+        sampleBody: `余秉楠先生用马克笔重塑宋体骨架，令横画不再纤弱飘浮，整版排印呈现出厚重而不失明快的中国印刷气象。`
+      },
+      {
+        id: `yinyan-songqi`,
+        name: `印研宋七体`,
+        lineage: `modified`,
+        lineageLabel: `宋体改良与大师实践`,
+        license: `商业授权（蒙纳）`,
+        isOpen: false,
+        designer: `徐学成原稿（上海印刷技术研究所非遗传承人）/ 蒙纳开发`,
+        origin: `源于二十世纪上海印刷技术研究所为经典著作专门设计的“宋七”体原稿，历经多年完成数字化开发。`,
+        traits: `笔形饱满、字形略显修长，保留了强烈的传统手工版刻风格，温润秀丽且古朴典雅。`,
+        webRole: `适合文化展览、典籍选注与庄重人文站点标题（蒙纳授权字体，网页回退可用 Shippori Mincho）。`,
+        previewCss: `'MStiffSong', 'Shippori Mincho', 'Noto Serif SC', serif`,
+        previewWeight: 500,
+        sampleTitle: `版刻存古意，修长见秀骨`,
+        sampleBody: `在铅活字与手刻稿的交汇处，“宋七”体以饱满的起收笔势留住了经典文献排印的庄重分寸。`
+      },
+      {
+        id: `monotype-smart`,
+        name: `蒙纳秀明体`,
+        lineage: `modified`,
+        lineageLabel: `宋体改良与大师实践`,
+        license: `商业授权（蒙纳）`,
+        isOpen: false,
+        designer: `Monotype 蒙纳字库`,
+        origin: `在浑厚稳重的现代明朝体骨架之上，重新精修起笔、收笔与笔画衔接细节。`,
+        traits: `整体粗细对比度高却不失饱满的手写感与人文感，兼具古朴气韵与现代版面的简洁利落。`,
+        webRole: `适合品牌专栏主标题与视觉锚点，在保留古典仪式感的同时不流于繁琐。`,
+        previewCss: `'MSmart', 'Noto Serif SC', 'Shippori Mincho', serif`,
+        previewWeight: 600,
+        sampleTitle: `起落藏锋芒，浑厚见灵动`,
+        sampleBody: `将手写笔意注入印刷秩序之中，使高对比度的明朝体在现代大屏上同样温润耐看。`
+      },
+      {
+        id: `wenyue-gudian`,
+        name: `文悦古典明朝体`,
+        lineage: `revival`,
+        lineageLabel: `宋明刻本与民国复刻`,
+        license: `商业授权（文悦）`,
+        isOpen: false,
+        designer: `文悦字库（取材明代及清初雕版善本）`,
+        origin: `取材于中国雕版印刷由宋朝体向明朝体过渡时期的高质量刻本（如《芥子园画传〈序〉》类善本风格），字库完备且可替代已停授的康熙字典体。`,
+        traits: `避开了明万历以后僵化的刀刻程式，书法特征浓郁，呈古拙温润、手泽犹存的人文韵律。`,
+        webRole: `适合文学志、个人随笔刊头、诗集扉页，极能消解常规数字宋体的冰冷机械感。`,
+        previewCss: `'Wenyue Gudian Mingchao', 'Shippori Mincho', 'Noto Serif SC', serif`,
+        previewWeight: 500,
+        sampleTitle: `雕版遗温韵，古拙胜新刻`,
+        sampleBody: `一切有为法，如梦幻泡影，如露亦如电。宋明之际的刻本尚存写刻相融的呼吸，字字皆有手温。`
+      },
+      {
+        id: `wenyue-juzhen`,
+        name: `文悦古体仿宋（聚珍仿宋）`,
+        lineage: `revival`,
+        lineageLabel: `宋明刻本与民国复刻`,
+        license: `商业授权（文悦）`,
+        isOpen: false,
+        designer: `文悦字库（基于 1916 年丁善之、丁辅之“聚珍仿宋”头号方体原件）`,
+        origin: `民国初年丁氏兄弟不满日本输入宋体铅字的呆板松散，参照北宋刊本创制“丁氏聚珍仿宋版活字”，用于《四部备要》排印，乃现代仿宋开山之作。`,
+        traits: `秀美挺拔、书卷气浓郁，带有北宋刻本特有的方正舒朗与清雅骨力。`,
+        webRole: `适合古典文献专栏、书评刊物与题记排版（本地未装时由系统仿宋或宋体接管）。`,
+        previewCss: `'Wenyue Guti Fangsong', 'Zhuque Fangsong', 'STFangsong', 'FangSong', 'Noto Serif SC', serif`,
+        previewWeight: 400,
+        sampleTitle: `聚珍仿北宋，四部立风范`,
+        sampleBody: `丁氏兄弟以宋版刻本破除早期机械铅字之板滞，开启民国仿宋体蓬勃发展之黄金时代。`
+      },
+      {
+        id: `founder-songkeben`,
+        name: `方正宋刻本秀楷家族`,
+        lineage: `revival`,
+        lineageLabel: `宋明刻本与民国复刻`,
+        license: `商业授权（方正）`,
+        isOpen: false,
+        designer: `方正字库（复刻自宋代刻本《攻媿先生文集》）`,
+        origin: `直接以南宋楼钥《攻媿先生文集》精刻本为底本数字化，并扩展为现代多字重家族。`,
+        traits: `呈现楷书向宋体演变的过渡态——既有楷法之流动清秀，又留存雕版刀锋之齐整秩序，多字重可满足分级标题。`,
+        webRole: `适合需要从标题到正文保持同一古典血脉的出版物页面，兼具可辨识度与雅致感。`,
+        previewCss: `'FZSongKeBenXiuKai', 'LXGW WenKai TC', 'Noto Serif SC', serif`,
+        previewWeight: 500,
+        sampleTitle: `由楷入宋时，刀笔尚相亲`,
+        sampleBody: `在宋刻本里，字体尚未完全脱离毛笔书写习惯，每一笔转折都自带克制而从容的文气。`
+      },
+      {
+        id: `zhuque-fangsong`,
+        name: `朱雀仿宋 Zhuque Fangsong`,
+        lineage: `open`,
+        lineageLabel: `当代开源与免费商用`,
+        license: `SIL OFL 1.1 免费商用`,
+        isOpen: true,
+        designer: `璇玑造字 TrionesType（主创余俊益，AIGC 辅助迭代设计）`,
+        origin: `改刻自 1932 年“百宋铸字印刷局”推出的民国活字“南宋”（韩佑之原稿、邹根培刻模），突破市面上仿宋长期收敛于“华丰真宋”一系的单一面貌。`,
+        traits: `承袭“南宋”重心略靠右下、中宫收紧、撇捺舒展的书卷气息；又适度削弱对比度、规整版面，含蓄秀美而充满力量感（西文暂配 Alegreya）。`,
+        webRole: `个人出版物网页极其珍贵的开源正文仿宋选择，可子集化 WOFF2 嵌入网页或用于 TeX / 长文排印。`,
+        previewCss: `'Zhuque Fangsong', '朱雀仿宋', 'STFangsong', 'FangSong', '仿宋', 'Noto Serif SC', serif`,
+        previewWeight: 400,
+        sampleTitle: `南宋活字新生，正文自有清气`,
+        sampleBody: `不落“华丰真宋”窠臼，以民国“南宋”活字为骨，适度调和笔画反差，让仿宋重返长篇正文舞台。`
+      },
+      {
+        id: `lxgw-wenkai`,
+        name: `霞鹜文楷 LXGW WenKai`,
+        lineage: `open`,
+        lineageLabel: `当代开源与免费商用`,
+        license: `SIL OFL 1.1 免费商用`,
+        isOpen: true,
+        designer: `落霞孤鹜 lxgw（基于 Fontworks Klee One 补全衍生）`,
+        origin: `为填补开源中文字库楷体匮乏，以日文教科书体 Klee One 的 SemiBold 作为 Regular 字重，补全简繁日韩数万汉字。`,
+        traits: `兼有仿宋与楷体之长，转折温润含蓄、中宫宽松不堵死，字形自带文艺书卷气息；但更适合诗词、引文、注释等中等长度文本。`,
+        webRole: `Google Fonts 已提供 TC 繁体/子集接入，亦可自托管轻便版（Lite）与 GB 版，是引文区块（blockquote）的绝佳搭档。`,
+        previewCss: `'LXGW WenKai TC', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', serif`,
+        previewWeight: 400,
+        sampleTitle: `半楷半仿宋，温润宜吟诵`,
+        sampleBody: `以日本教科书体为基，补全简繁通用字汇，在电子屏幕的高清像素上呈现出少见的从容与书斋温度。`
+      },
+      {
+        id: `source-han-serif`,
+        name: `思源宋体 Source Han Serif`,
+        lineage: `open`,
+        lineageLabel: `当代开源与免费商用`,
+        license: `SIL OFL 1.1 免费商用`,
+        isOpen: true,
+        designer: `Adobe × Google（常州华文、Sandoll、Iwata 联合制作，Ken Lunde 领衔）`,
+        origin: `与思源黑体对应的泛 CJK 开源衬线体，提供 7 种字重（ExtraLight 至 Heavy），每种含 65,535 个字形并区分地区字形标准。`,
+        traits: `针对高分屏显示与文学性长篇文本专项优化，字重 400–500 时比传统系统宋体（如旧版中易宋体）更稳健均匀，不会在屏幕发虚。`,
+        webRole: `个人出版物网页最可靠的正文底座：与“颜体主标”或“霞鹜文楷引文”形成“主标立骨、正文求畅”的黄金分层。`,
+        previewCss: `'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif`,
+        previewWeight: 500,
+        sampleTitle: `七重字重备，长文稳若磐`,
+        sampleBody: `高分屏时代中文网页不必再局限于黑体。以思源宋体 400 至 500 字重排布长文，加工流畅度与古典尊严兼得。`
+      }
+    ];
+
+    const LAB_PASSAGES = {
+      essay: {
+        title: `论版面之“形密气聚”与书卷气`,
+        p1: `观唐人碑刻，四面刻字皆有界格，行间茂密而字间栉比，锋芒尽敛于中，故其大朴庄严之气自宏。移诸今日个人出版物网页，亦不必靠夸张留白与轻佻动效取宠，而当求版心紧凑有序、文字清晰沉稳。`,
+        quote: `「印刷字体的面貌，往往沉淀着一段阅读史。让横画站稳、让转折含蓄、让行距从容呼吸，读者方能忘却屏幕的发光颗粒，真正走入文气之中。」`,
+        p2: `实证阅读心理学亦指出，高“加工流畅度”源于清晰的图地对比与稳定的回扫锚点。当字重稳守四百以上、正文字距归零、行高处于字号的一点七五倍区间时，眼球每一次换行回扫都自然省力。`
+      },
+      poem: {
+        title: `辛弃疾〈青玉案〉暨民国活字跋语`,
+        p1: `近世排印诗词与短札，常苦常规宋体过于冷硬、标准黑体又太工业化。若取仿宋兼楷之中间路线——如霞鹜文楷或民国南宋活字一脉——适度放大字号至二十像素，行间便自然生出纸本墨香。`,
+        quote: `东风夜放花千树。更吹落、星如雨。宝马雕车香满路。凤箫声动，玉壶光转，一夜鱼龙舞。`,
+        p2: `众里寻他千百度。蓦然回首，那人却在，灯火阑珊处。凡此中等篇幅抒情之作，须以宽松行距（约一点八五至一点九倍）相衬，方不致上下行撇捺交错而显局促。`
+      },
+      bilingual: {
+        title: `W3C 中文排版需求与混排实测`,
+        p1: `在技术随笔或跨语言出版物中，中文方块字与拉丁比例字体（如 Alegreya 或 Ysabeau）同列一行，若不加节制，极易因字高与基线参差而破坏版面安静感。`,
+        quote: `依据 W3C Requirements for Chinese Text Layout 规范，横排长文行距宜介于字型的 1.5 至 2.0 倍之间；单行汉字上限不宜超过 48 字，通常控制在 35 至 40 字最为省力。`,
+        p2: `此外，现代 CSS 已可借助 font-variant-numeric 与标准标点挤压来维持整齐列界，切忌在正文里手动敲入全角或半角空格强行留白，更不可用倾斜的 oblique 冒充中文强调——改以<span class="book-emphasis">着重号</span>或加粗足矣。`
+      }
+    };
+
+    const LAB_PRESETS = {
+      book: {
+        font: `noto-serif`,
+        size: 18,
+        lh: 1.75,
+        width: 36,
+        weight: `400`,
+        tracking: 0,
+        para: `web`,
+        italic: false
+      },
+      fangsong: {
+        font: `fangsong`,
+        size: 19,
+        lh: 1.85,
+        width: 34,
+        weight: `400`,
+        tracking: 0,
+        para: `book`,
+        italic: false
+      },
+      wenkai: {
+        font: `lxgw-wenkai`,
+        size: 20,
+        lh: 1.9,
+        width: 30,
+        weight: `400`,
+        tracking: 0,
+        para: `web`,
+        italic: false
+      },
+      flimsy: {
+        font: `noto-serif`,
+        size: 14,
+        lh: 1.3,
+        width: 58,
+        weight: `300`,
+        tracking: 0.14,
+        para: `web`,
+        italic: true
+      }
+    };
+
+    // ============================================================
+    // 2. APPLICATION STATE
+    // ============================================================
+
+    let currentAnatomyChar = `yong`;
+    let currentAnatomyModel = `regular`;
+    let showGuides = true;
+    let showGhost = false;
+
+    let currentLineageFilter = `all`;
+    let currentSpecimenId = `zhuque-fangsong`;
+
+    let currentLabPassage = `essay`;
+    let currentPresetId = `book`;
+
+    // ============================================================
+    // 3. NAVIGATION & SCROLL HELPERS
+    // ============================================================
+
+    function scrollToSection(id) {
+      const target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: `smooth`, block: `start` });
+      }
+    }
+
+    // ============================================================
+    // 4. SECTION 1: SVG ANATOMY & CHART.JS
+    // ============================================================
+
+    function setAnatomyChar(ch) {
+      currentAnatomyChar = ch;
+      const btnYong = document.getElementById(`btn-char-yong`);
+      const btnSong = document.getElementById(`btn-char-song`);
+      if (btnYong) {
+        btnYong.classList.toggle(`is-active`, ch === `yong`);
+        btnYong.setAttribute(`aria-pressed`, ch === `yong` ? `true` : `false`);
+      }
+      if (btnSong) {
+        btnSong.classList.toggle(`is-active`, ch === `song`);
+        btnSong.setAttribute(`aria-pressed`, ch === `song` ? `true` : `false`);
+      }
+      renderAnatomySvg();
+    }
+
+    function setAnatomyModel(modelKey) {
+      if (!ANATOMY_MODELS[modelKey]) return;
+      currentAnatomyModel = modelKey;
+      const keys = [`regular`, `yuansong`, `zhuque`, `wenkai`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`model-btn-` + k);
+        if (btn) {
+          btn.setAttribute(`aria-pressed`, k === modelKey ? `true` : `false`);
+        }
+      }
+      renderAnatomyDetails();
+      renderAnatomySvg();
+    }
+
+    function toggleAnatomyGuides(checked) {
+      showGuides = Boolean(checked);
+      renderAnatomySvg();
+    }
+
+    function toggleAnatomyGhost(checked) {
+      showGhost = Boolean(checked);
+      renderAnatomySvg();
+    }
+
+    function renderAnatomyDetails() {
+      const m = ANATOMY_MODELS[currentAnatomyModel];
+      if (!m) return;
+      const labelEl = document.getElementById(`plate-spec-label`);
+      const titleEl = document.getElementById(`anatomy-model-title`);
+      const descEl = document.getElementById(`anatomy-model-desc`);
+      const ratioEl = document.getElementById(`metric-ratio`);
+      const centerEl = document.getElementById(`metric-center`);
+      const cornerEl = document.getElementById(`metric-corner`);
+
+      if (labelEl) labelEl.textContent = m.tag;
+      if (titleEl) titleEl.textContent = m.title;
+      if (descEl) descEl.textContent = m.desc;
+      if (ratioEl) ratioEl.textContent = m.ratio;
+      if (centerEl) centerEl.textContent = m.center;
+      if (cornerEl) cornerEl.textContent = m.corner;
+    }
+
+    function buildGlyphGroupMarkup(model, ch, isGhost) {
+      const hw = model.horizW;
+      const vw = model.vertW;
+      const r = model.radius;
+      const s = model.serifSize;
+      const tilt = model.tilt;
+
+      const fillAttr = isGhost ? `none` : `var(--on-surface)`;
+      const strokeAttr = isGhost ? `var(--data-2)` : `none`;
+      const strokeDash = isGhost ? `stroke-dasharray="4 3" stroke-width="1.5"` : ``;
+      const opacityAttr = isGhost ? `opacity="0.72"` : `opacity="1"`;
+
+      if (ch === `yong`) {
+        // Architectural vector construction of 「永」 (Eight Principles of Yong)
+        // Shows top dot, horizontal-hook (横折钩), left sweep (撇), and right sweep (捺)
+        const hx1 = 104;
+        const hy1 = 128;
+        const hx2 = 222;
+        const hy2 = 128 + tilt;
+        const serifPath = s > 0
+          ? `<path d="M ${hx2 - s * 0.7} ${hy2 - hw / 2} L ${hx2 + s * 0.35} ${hy2 - hw / 2 - s * 0.65} L ${hx2 + vw * 0.45} ${hy2 + hw / 2} L ${hx2 - s * 0.7} ${hy2 + hw / 2} Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`
+          : ``;
+
+        // Horizontal bar of 横折钩
+        const horizBar = `<rect x="${hx1}" y="${hy1 - hw / 2}" width="${hx2 - hx1}" height="${hw}" rx="${r}" ry="${r}" transform="rotate(${tilt * 0.6}, ${hx1}, ${hy1})" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        // Vertical spine of 永
+        const vx = 180 - vw / 2;
+        const vertBar = `<rect x="${vx}" y="122" width="${vw}" height="156" rx="${r}" ry="${r}" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        // Top dot (侧/点)
+        const topDot = `<path d="M 164 62 Q 186 72 ${182 + vw * 0.25} 102 Q 168 106 154 84 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        // Bottom hook (趯/钩)
+        const hook = `<path d="M ${vx} 266 L ${vx + vw} 266 Q ${vx + vw - 4} 296 ${vx - 32} 288 Q ${vx - 10} 278 ${vx} 266 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        // Left-side 横撇 (挑/撇)
+        const leftHoriz = `<rect x="74" y="${182 - hw / 2}" width="68" height="${hw}" rx="${r}" ry="${r}" transform="rotate(${tilt}, 74, 182)" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+        const leftSweep = `<path d="M 136 178 Q 124 232 62 276 Q 92 276 ${136 + hw * 0.7} 196 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        // Right-side 短撇 & 长捺 (extended further in Zhuque model)
+        const naStretch = model === ANATOMY_MODELS.zhuque ? 18 : 0;
+        const rightShort = `<path d="M 256 142 Q 238 176 204 192 Q 232 188 268 156 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+        const rightNa = `<path d="M 192 178 Q 228 238 ${292 + naStretch} 276 Q 272 292 ${266 + naStretch * 0.6} 290 Q 218 258 186 192 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        return `<g ${opacityAttr}>${topDot}${horizBar}${serifPath}${vertBar}${hook}${leftHoriz}${leftSweep}${rightShort}${rightNa}</g>`;
+      } else {
+        // Architectural vector construction of 「宋」 (Roof 宀 + Wood 木)
+        const roofDot = `<path d="M 166 56 Q 188 68 186 94 Q 170 98 156 76 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+        const roofLeftDrop = `<path d="M 78 96 Q 74 128 62 146 Q 78 150 92 114 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+        const roofBeam = `<rect x="78" y="${102 - hw / 2}" width="204" height="${hw}" rx="${r}" ry="${r}" transform="rotate(${tilt * 0.4}, 78, 102)" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+        const roofHook = `<path d="M 274 96 L ${274 + vw * 0.45} 102 L 254 142 Q 248 122 262 106 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        // Wood (木) crossbeam + vertical + sweeps
+        const woodBeamX = 82;
+        const woodBeamY = 178;
+        const woodBeam = `<rect x="${woodBeamX}" y="${woodBeamY - hw / 2}" width="196" height="${hw}" rx="${r}" ry="${r}" transform="rotate(${tilt * 0.55}, ${woodBeamX}, ${woodBeamY})" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+        const woodSerif = s > 0
+          ? `<path d="M ${278 - s * 0.7} ${woodBeamY - hw / 2} L ${278 + s * 0.3} ${woodBeamY - hw / 2 - s * 0.65} L ${278 + vw * 0.35} ${woodBeamY + hw / 2} L ${278 - s * 0.7} ${woodBeamY + hw / 2} Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`
+          : ``;
+        const woodVert = `<rect x="${180 - vw / 2}" y="132" width="${vw}" height="168" rx="${r}" ry="${r}" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        const naStretch = model === ANATOMY_MODELS.zhuque ? 16 : 0;
+        const woodLeft = `<path d="M 168 184 Q 134 242 64 282 Q 96 286 172 204 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+        const woodRight = `<path d="M 192 184 Q 232 244 ${292 + naStretch} 280 Q 272 296 ${266 + naStretch * 0.6} 292 Q 216 254 186 202 Z" fill="${fillAttr}" stroke="${strokeAttr}" ${strokeDash} />`;
+
+        return `<g ${opacityAttr}>${roofDot}${roofLeftDrop}${roofBeam}${roofHook}${woodBeam}${woodSerif}${woodVert}${woodLeft}${woodRight}</g>`;
+      }
+    }
+
+    function renderAnatomySvg() {
+      const svg = document.getElementById(`anatomy-svg`);
+      if (!svg) return;
+      const m = ANATOMY_MODELS[currentAnatomyModel];
+      if (!m) return;
+
+      let markup = ``;
+
+      // Outer Em-Square frame
+      markup += `<rect x="30" y="30" width="300" height="300" fill="none" stroke="var(--outline-variant)" stroke-width="1" />`;
+
+      if (showGuides) {
+        // Nine-square grid (九宫格)
+        markup += `
+          <g stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4">
+            <line x1="130" y1="30" x2="130" y2="330" />
+            <line x1="230" y1="30" x2="230" y2="330" />
+            <line x1="30" y1="130" x2="330" y2="130" />
+            <line x1="30" y1="230" x2="330" y2="230" />
+            <line x1="180" y1="30" x2="180" y2="330" />
+            <line x1="30" y1="180" x2="330" y2="180" />
+          </g>
+        `;
+        // Inner counter box (中宫框)
+        const cSize = 360 - m.counterPad * 2;
+        markup += `<rect x="${m.counterPad}" y="${m.counterPad}" width="${cSize}" height="${cSize}" fill="none" stroke="var(--data-1)" stroke-width="1.25" stroke-dasharray="5 3" />`;
+      }
+
+      // Ghost reference of Regular Songti
+      if (showGhost && currentAnatomyModel !== `regular`) {
+        markup += buildGlyphGroupMarkup(ANATOMY_MODELS.regular, currentAnatomyChar, true);
+      }
+
+      // Primary glyph
+      markup += buildGlyphGroupMarkup(m, currentAnatomyChar, false);
+
+      if (showGuides) {
+        // Center of gravity crosshair
+        markup += `
+          <g>
+            <circle cx="${m.cgX}" cy="${m.cgY}" r="7" fill="var(--background)" stroke="var(--data-2)" stroke-width="2" />
+            <circle cx="${m.cgX}" cy="${m.cgY}" r="2.5" fill="var(--data-2)" />
+            <text x="${m.cgX + 12}" y="${m.cgY + 4}" font-family="Geist Mono, Noto Sans SC, monospace" font-size="10" fill="var(--data-2)">重心 (${m.cgX}, ${m.cgY})</text>
+          </g>
+          <g>
+            <text x="36" y="48" font-family="Geist Mono, Noto Sans SC, monospace" font-size="10" fill="var(--data-1)">中宫框 · 横:${m.horizW} / 竖:${m.vertW}</text>
+          </g>
+        `;
+      }
+
+      svg.innerHTML = markup;
+    }
+
+    function initRatioChart() {
+      const canvas = document.getElementById(`ratio-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const data1 = styles.getPropertyValue(`--data-1`).trim();
+      const data2 = styles.getPropertyValue(`--data-2`).trim();
+      const data3 = styles.getPropertyValue(`--data-3`).trim();
+      const data4 = styles.getPropertyValue(`--data-4`).trim();
+      const gridColor = styles.getPropertyValue(`--outline-variant`).trim();
+      const textColor = styles.getPropertyValue(`--on-surface-variant`).trim();
+
+      new Chart(canvas, {
+        type: `bar`,
+        data: {
+          labels: [
+            `常规宋体 (1:4)`,
+            `朱雀仿宋 (1:2.2)`,
+            `方正秉楠圆宋 (3:5)`,
+            `霞鹜文楷 (1:1.5)`
+          ],
+          datasets: [{
+            label: `横画相对竖画厚度 (%)`,
+            data: [25, 45, 60, 68],
+            backgroundColor: [data3, data2, data1, data4],
+            borderWidth: 0,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` 横画厚度约占竖画 ` + ctx.parsed.x + `%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 80,
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                callback: function(v) { return v + `%`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: textColor }
+            }
+          }
+        }
+      });
+    }
+
+    // ============================================================
+    // 5. SECTION 2: LINEAGE FILTER & SPECIMEN INSPECTOR
+    // ============================================================
+
+    function filterLineage(lineage) {
+      currentLineageFilter = lineage;
+      const keys = [`all`, `modified`, `revival`, `open`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`filter-` + k);
+        if (btn) {
+          btn.classList.toggle(`is-active`, k === lineage);
+          btn.setAttribute(`aria-pressed`, k === lineage ? `true` : `false`);
+        }
+      }
+      renderSpecimenGrid();
+    }
+
+    function selectSpecimen(id) {
+      currentSpecimenId = id;
+      renderSpecimenGrid();
+      renderSpecimenInspector();
+    }
+
+    function renderSpecimenGrid() {
+      const grid = document.getElementById(`specimen-grid`);
+      const countEl = document.getElementById(`specimen-count`);
+      if (!grid) return;
+
+      const filtered = [];
+      for (let i = 0; i < FONT_SPECIMENS.length; i++) {
+        const item = FONT_SPECIMENS[i];
+        if (currentLineageFilter === `all` || item.lineage === currentLineageFilter) {
+          filtered.push(item);
+        }
+      }
+
+      if (countEl) {
+        countEl.textContent = `SHOWING ` + filtered.length + ` OF ` + FONT_SPECIMENS.length + ` SPECIMENS`;
+      }
+
+      let html = ``;
+      for (let i = 0; i < filtered.length; i++) {
+        const f = filtered[i];
+        const selectedClass = f.id === currentSpecimenId ? ` is-selected` : ``;
+        const licenseClass = f.isOpen ? `license-pill is-open` : `license-pill`;
+        html += `
+          <button type="button" class="font-card${selectedClass}" onclick="selectSpecimen('${f.id}')">
+            <div class="font-card-top">
+              <span class="lineage-tag">${f.lineageLabel}</span>
+              <span class="${licenseClass}">${f.license}</span>
+            </div>
+            <h3 class="font-card-title">${f.name}</h3>
+            <div class="font-card-preview" style="font-family: ${f.previewCss}; font-weight: ${f.previewWeight};">
+              ${f.sampleTitle}
+            </div>
+            <p class="font-card-summary">${f.traits}</p>
+          </button>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function renderSpecimenInspector() {
+      const box = document.getElementById(`specimen-inspector`);
+      if (!box) return;
+
+      let item = FONT_SPECIMENS[0];
+      for (let i = 0; i < FONT_SPECIMENS.length; i++) {
+        if (FONT_SPECIMENS[i].id === currentSpecimenId) {
+          item = FONT_SPECIMENS[i];
+          break;
+        }
+      }
+
+      box.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+          <span class="kicker" style="margin: 0;">SPECIMEN INSPECTOR</span>
+          <span class="${item.isOpen ? `license-pill is-open` : `license-pill`}">${item.license}</span>
+        </div>
+        <h3 style="margin: 0; font-family: var(--font-headline); font-size: 1.5rem;">${item.name}</h3>
+        <div class="inspector-banner">
+          <p class="inspector-sample-lg" style="font-family: ${item.previewCss}; font-weight: ${item.previewWeight};">${item.sampleTitle}</p>
+          <p class="inspector-sample-sm" style="font-family: ${item.previewCss}; font-weight: ${item.previewWeight};">${item.sampleBody}</p>
+        </div>
+        <ul class="inspector-meta-list">
+          <li>
+            <span class="meta-k">创作与底本渊源</span>
+            <span class="meta-v">${item.designer} —— ${item.origin}</span>
+          </li>
+          <li>
+            <span class="meta-k">字形美学特征</span>
+            <span class="meta-v">${item.traits}</span>
+          </li>
+          <li>
+            <span class="meta-k">个人出版物网页定位</span>
+            <span class="meta-v">${item.webRole}</span>
+          </li>
+        </ul>
+        <div>
+          <span class="meta-k" style="display: block; margin-bottom: var(--space-xs);">建议 CSS 字体回退栈</span>
+          <div class="stack-code">font-family: ${item.previewCss};</div>
+        </div>
+      `;
+    }
+
+    // ============================================================
+    // 6. SECTION 3: INTERACTIVE READING LAB
+    // ============================================================
+
+    function getFontStackByKey(key) {
+      if (key === `lxgw-wenkai`) {
+        return `'LXGW WenKai TC', 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'KaiTi', serif`;
+      }
+      if (key === `fangsong`) {
+        return `'Zhuque Fangsong', '朱雀仿宋', 'STFangsong', 'FangSong', '仿宋', 'Noto Serif SC', serif`;
+      }
+      if (key === `shippori`) {
+        return `'Shippori Mincho', 'Noto Serif SC', 'Songti SC', serif`;
+      }
+      return `'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', serif`;
+    }
+
+    function applyLabPreset(presetKey) {
+      const p = LAB_PRESETS[presetKey];
+      if (!p) return;
+      currentPresetId = presetKey;
+
+      const presetKeys = [`book`, `fangsong`, `wenkai`, `flimsy`];
+      for (let i = 0; i < presetKeys.length; i++) {
+        const k = presetKeys[i];
+        const btn = document.getElementById(`preset-` + k);
+        if (btn) btn.setAttribute(`aria-pressed`, k === presetKey ? `true` : `false`);
+      }
+
+      const fontEl = document.getElementById(`lab-font-select`);
+      const sizeEl = document.getElementById(`lab-size-range`);
+      const lhEl = document.getElementById(`lab-lh-range`);
+      const widthEl = document.getElementById(`lab-width-range`);
+      const weightEl = document.getElementById(`lab-weight-select`);
+      const trackEl = document.getElementById(`lab-tracking-range`);
+      const paraEl = document.getElementById(`lab-para-select`);
+      const italicEl = document.getElementById(`lab-italic-chk`);
+
+      if (fontEl) fontEl.value = p.font;
+      if (sizeEl) sizeEl.value = String(p.size);
+      if (lhEl) lhEl.value = String(p.lh);
+      if (widthEl) widthEl.value = String(p.width);
+      if (weightEl) weightEl.value = p.weight;
+      if (trackEl) trackEl.value = String(p.tracking);
+      if (paraEl) paraEl.value = p.para;
+      if (italicEl) italicEl.checked = p.italic;
+
+      updateLabPreview();
+    }
+
+    function setLabPassage(passageKey) {
+      if (!LAB_PASSAGES[passageKey]) return;
+      currentLabPassage = passageKey;
+      const keys = [`essay`, `poem`, `bilingual`];
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        const btn = document.getElementById(`btn-passage-` + k);
+        if (btn) {
+          btn.classList.toggle(`is-active`, k === passageKey);
+          btn.setAttribute(`aria-pressed`, k === passageKey ? `true` : `false`);
+        }
+      }
+      updateLabPreview();
+    }
+
+    function updateLabFromControls() {
+      const presetKeys = [`book`, `fangsong`, `wenkai`, `flimsy`];
+      for (let i = 0; i < presetKeys.length; i++) {
+        const btn = document.getElementById(`preset-` + presetKeys[i]);
+        if (btn) btn.setAttribute(`aria-pressed`, `false`);
+      }
+      updateLabPreview();
+    }
+
+    function updateLabPreview() {
+      const fontEl = document.getElementById(`lab-font-select`);
+      const sizeEl = document.getElementById(`lab-size-range`);
+      const lhEl = document.getElementById(`lab-lh-range`);
+      const widthEl = document.getElementById(`lab-width-range`);
+      const weightEl = document.getElementById(`lab-weight-select`);
+      const trackEl = document.getElementById(`lab-tracking-range`);
+      const paraEl = document.getElementById(`lab-para-select`);
+      const italicEl = document.getElementById(`lab-italic-chk`);
+
+      if (!fontEl || !sizeEl || !lhEl || !widthEl || !weightEl || !trackEl || !paraEl || !italicEl) return;
+
+      const fontKey = fontEl.value;
+      const fontSize = Number(sizeEl.value);
+      const lineHeight = Number(lhEl.value);
+      const maxCh = Number(widthEl.value);
+      const weight = weightEl.value;
+      const tracking = Number(trackEl.value);
+      const paraStyle = paraEl.value;
+      const forceItalic = italicEl.checked;
+
+      // Update label readouts
+      const valSize = document.getElementById(`val-size`);
+      const valLh = document.getElementById(`val-lh`);
+      const valWidth = document.getElementById(`val-width`);
+      const valTracking = document.getElementById(`val-tracking`);
+      const badge = document.getElementById(`canvas-metrics-badge`);
+
+      if (valSize) valSize.textContent = fontSize + `px`;
+      if (valLh) valLh.textContent = lineHeight.toFixed(2);
+      if (valWidth) valWidth.textContent = maxCh + `ch`;
+      if (valTracking) valTracking.textContent = tracking.toFixed(2) + `em`;
+      if (badge) badge.textContent = fontSize + `PX · LH ` + lineHeight.toFixed(2) + ` · ` + maxCh + `CH · W` + weight;
+
+      // Render passage
+      const paper = document.getElementById(`reading-paper`);
+      const passage = LAB_PASSAGES[currentLabPassage] || LAB_PASSAGES.essay;
+      const fontStack = getFontStackByKey(fontKey);
+
+      if (paper) {
+        paper.style.fontFamily = fontStack;
+        paper.style.fontSize = fontSize + `px`;
+        paper.style.lineHeight = String(lineHeight);
+        paper.style.maxWidth = maxCh + `ch`;
+        paper.style.fontWeight = weight;
+        paper.style.letterSpacing = tracking + `em`;
+
+        const pStyle = paraStyle === `book`
+          ? `margin: 0; text-indent: 2em; text-align: justify; text-justify: inter-ideographic;`
+          : `margin: 0 0 0.85em 0; text-indent: 0; text-align: left;`;
+
+        const quoteStyle = forceItalic
+          ? `font-style: italic; font-family: inherit;`
+          : `font-style: normal;`;
+
+        const textColorStyle = weight === `300` ? `color: var(--on-surface-variant);` : `color: var(--on-surface);`;
+
+        paper.innerHTML = `
+          <h3 style="font-family: ${fontStack}; font-size: 1.55em; font-weight: 600; letter-spacing: 0;">${passage.title}</h3>
+          <p style="${pStyle} ${textColorStyle}">${passage.p1}</p>
+          <blockquote style="${quoteStyle}">${passage.quote}</blockquote>
+          <p style="${pStyle} ${textColorStyle}">${passage.p2}</p>
+        `;
+      }
+
+      // Evaluate diagnostics against W3C & psychology guidelines
+      const issues = [];
+      if (weight === `300`) issues.push(`字重低于 400（Windows 屏幕易模糊发虚）`);
+      if (fontSize < 16) issues.push(`字号偏小（低于 16px，笔画对比细节易糊化）`);
+      if (lineHeight < 1.5) issues.push(`行高低于 W3C 1.5 倍下限（易导致换行串行）`);
+      if (maxCh > 48) issues.push(`单行超过 48 字（眼球大幅度回扫易丢行）`);
+      if (tracking > 0) issues.push(`拉大了正文字距（破坏汉字紧凑方向感）`);
+      if (forceItalic) issues.push(`对中文强制启用斜体（oblique 致字形倾颓轻浮）`);
+
+      const diagEl = document.getElementById(`lab-diagnostic`);
+      if (diagEl) {
+        if (issues.length > 0) {
+          diagEl.classList.add(`is-alert`);
+          diagEl.textContent = `触发排印警示：` + issues.join(`；`) + `。`;
+        } else {
+          diagEl.classList.remove(`is-alert`);
+          diagEl.textContent = `符合 W3C《中文排版需求》与字符心理学稳健区：结构紧致、阅读流畅、不显轻浮。`;
+        }
+      }
+
+      // Generate live CSS snippet
+      const cssEl = document.getElementById(`lab-css-output`);
+      if (cssEl) {
+        const alignLines = paraStyle === `book`
+          ? `  text-align: justify;\n  text-justify: inter-ideographic;\n  text-indent: 2em;\n  margin: 0;`
+          : `  text-align: left;\n  margin-bottom: 0.85em;`;
+        cssEl.textContent =
+`.publication-article {\n` +
+`  font-family: ${fontStack};\n` +
+`  font-size: ${fontSize}px;\n` +
+`  font-weight: ${weight};\n` +
+`  line-height: ${lineHeight.toFixed(2)};\n` +
+`  max-width: ${maxCh}ch;\n` +
+`  letter-spacing: ${tracking.toFixed(2)}em;\n` +
+`  color: #1c1b18;\n` +
+`}\n` +
+`.publication-article p {\n` +
+`${alignLines}\n` +
+`}\n` +
+`em { font-style: normal; text-emphasis: filled dot; }`;
+      }
+    }
+
+    function copyLabCss() {
+      const cssEl = document.getElementById(`lab-css-output`);
+      const fbEl = document.getElementById(`copy-feedback`);
+      if (!cssEl) return;
+      const text = cssEl.textContent || ``;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (fbEl) fbEl.textContent = `已复制当前 CSS 规则`;
+          setTimeout(function() {
+            if (fbEl) fbEl.textContent = ``;
+          }, 2400);
+        }, function() {
+          if (fbEl) fbEl.textContent = `请手动选中下方代码复制`;
+        });
+      } else {
+        if (fbEl) fbEl.textContent = `请手动选中下方代码复制`;
+      }
+    }
+
+    // ============================================================
+    // 7. INITIALIZATION
+    // ============================================================
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderAnatomyDetails();
+      renderAnatomySvg();
+      initRatioChart();
+      renderSpecimenGrid();
+      renderSpecimenInspector();
+      applyLabPreset(`book`);
+    });
+  </script>
+</body>
+</html>

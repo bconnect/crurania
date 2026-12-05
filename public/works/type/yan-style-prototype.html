@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="kiln">
+  <title>颜体风范：中文网页长文排版原型与版式检验台</title>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln base tokens harmonized with user-requested 宣纸暖白 / 徽墨深灰 / 朱砂红 */
+      --background: #FAF8F4;
+      --surface-container-low: #F1EDE4;
+      --surface-container: #E8E2D5;
+      --surface-container-high: #DED6C6;
+
+      --on-surface: #222222;
+      --on-surface-variant: #555555;
+      --ink-heading: #111111;
+      --ink-strong: #000000;
+
+      --outline: #222222;
+      --outline-variant: #D8D2C5;
+
+      --primary: #222222;
+      --on-primary: #FAF8F4;
+      --primary-container: #F1EDE4;
+      --on-primary-container: #222222;
+      --secondary: #4A5D46;
+      --tertiary: #9E2A2B;
+      --on-tertiary: #FAF8F4;
+      --error: #9E2A2B;
+      --on-error: #FAF8F4;
+
+      --data-1: #4A5D46;
+      --data-2: #9E2A2B;
+      --data-3: #222222;
+      --data-4: #8A6F48;
+      --data-context: #C7BFB0;
+
+      /* 2. Typography stacks */
+      --font-headline: 'Songti SC', 'SimSun', 'Noto Serif SC', serif;
+      --font-body: 'Songti SC', 'SimSun', 'Source Serif 4', serif;
+      --font-label: 'SF Mono', 'PingFang SC', monospace;
+
+      --font-yan-custom: '__YanUserCustomFont__';
+      --font-yan-stack: '__YanUserCustomFont__', '方正颜真卿楷书简体', '方正颜真卿楷书_GBK', 'FZYanZQKSJF', 'FZYanTiS-R-GB', '汉仪颜真卿楷书', 'HYYanZhenQingW', '新蒂颜体', 'Kaiti SC', 'STKaiti', 'KaiTi', serif;
+      --font-kai-stack: 'Kaiti SC', 'STKaiti', 'BiauKai', 'KaiTi', serif;
+      --font-song-stack: 'Songti SC', 'SimSun', 'Source Han Serif SC', 'PMingLiU', serif;
+
+      /* 3. Shape & Kiln rules */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-seal: 1px solid var(--tertiary);
+      --rule-quote: 3px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* 4. Shared tokens */
+      --positive: #3B5E3A;
+      --warning: #8A5A19;
+      --focus: #9E2A2B;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Live Specimen Interactive Variables */
+      --specimen-size: 18px;
+      --specimen-lh: 1.75;
+      --specimen-measure: 38em;
+      --specimen-h1-font: var(--font-yan-stack);
+      --specimen-h2-font: var(--font-yan-stack);
+      --specimen-quote-font: var(--font-yan-stack);
+      --specimen-body-font: var(--font-song-stack);
+      --specimen-body-weight: 400;
+      --specimen-align: justify;
+      --specimen-indent: 0em;
+      --specimen-p-gap: 0.9em;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      font-size: 100%;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Masthead */
+    .masthead {
+      position: static !important;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .masthead-main {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      margin: 0;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--ink-heading);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      max-width: 58ch;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .seal-stamp {
+      flex-shrink: 0;
+      border: var(--rule-seal);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.8125rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      border-radius: var(--rounded);
+      user-select: none;
+      line-height: 1.2;
+    }
+
+    /* Workbench Control Panel */
+    .workbench {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .workbench-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+
+    .workbench-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--ink-heading);
+      margin: 0;
+    }
+
+    .font-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+
+    .font-status-pill.is-custom {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--secondary);
+      border-radius: var(--rounded);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .font-status-pill.is-custom .status-dot {
+      background: var(--tertiary);
+    }
+
+    /* Density Scheme Tabs */
+    .control-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .scheme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+
+    .scheme-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .scheme-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .scheme-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .scheme-name {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+    }
+
+    .scheme-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .scheme-btn.is-active .scheme-desc {
+      color: var(--surface-container);
+    }
+
+    /* Sliders Grid */
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .param-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .param-input-row {
+      display: flex;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+
+    .range-slider {
+      flex: 1;
+      accent-color: var(--tertiary);
+      height: 44px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .num-input {
+      width: 4.5rem;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      text-align: right;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .chip-btn {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .chip-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .chip-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Toggles & Local Font Row */
+    .toggles-and-font {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), border-color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .toggle-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .toggle-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      border-color: var(--outline);
+      font-weight: 500;
+    }
+
+    .toggle-indicator {
+      width: 10px;
+      height: 10px;
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      display: inline-block;
+      background: transparent;
+      flex-shrink: 0;
+    }
+
+    .toggle-btn[aria-pressed="true"] .toggle-indicator {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .local-font-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .local-font-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-xs);
+    }
+
+    .text-input {
+      flex: 1;
+      min-width: 160px;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      border-bottom: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: var(--rule-sumi);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+    }
+
+    .action-btn:hover {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .action-btn.is-secondary {
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+
+    .action-btn.is-secondary:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline);
+    }
+
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    .inline-msg {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25em;
+    }
+
+    .inline-msg.is-error {
+      color: var(--error);
+    }
+
+    /* Telemetry Strip */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .washi-card .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--ink-heading);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.25;
+    }
+
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    /* ============================================================
+       SPECIMEN STAGE — 真实长文样张预览画布
+       ============================================================ */
+    .specimen-stage {
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-xl) var(--space-lg);
+      position: relative;
+    }
+
+    .specimen-stage-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      max-width: var(--specimen-measure);
+      margin: 0 auto var(--space-lg);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .measure-ruler {
+      display: none;
+      max-width: var(--specimen-measure);
+      margin: 0 auto var(--space-md);
+      padding: var(--space-xs) 0;
+      border-top: 1px dashed var(--tertiary);
+      border-left: 1px dashed var(--tertiary);
+      border-right: 1px dashed var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      text-align: center;
+      background: var(--surface-container-low);
+    }
+
+    .specimen-stage.show-grid .measure-ruler {
+      display: block;
+    }
+
+    /* The Yan-Style Article Prototype */
+    .yan-article {
+      font-size: var(--specimen-size);
+      line-height: var(--specimen-lh);
+      max-width: var(--specimen-measure);
+      margin: 0 auto;
+      padding: 2em 1.75em;
+      color: var(--on-surface);
+      font-family: var(--specimen-body-font);
+      font-weight: var(--specimen-body-weight);
+      letter-spacing: 0;
+      border-top: 2px solid var(--outline);
+      border-bottom: var(--rule-linen);
+      font-variant-east-asian: proportional-width;
+      text-autospace: normal;
+      transition: max-width var(--dur-short) var(--ease-out);
+    }
+
+    .specimen-stage.show-grid .yan-article {
+      border-left: var(--rule-linen);
+      border-right: var(--rule-linen);
+      box-shadow: inset 0 0 0 1px var(--outline-variant);
+    }
+
+    .yan-meta-line {
+      font-family: var(--font-label);
+      font-size: 0.72em;
+      color: var(--secondary);
+      text-align: center;
+      letter-spacing: 0.08em;
+      margin: 0 0 0.8em 0;
+    }
+
+    .yan-article h1,
+    .yan-article h2,
+    .yan-article h3 {
+      color: var(--ink-heading);
+      line-height: 1.25;
+      text-wrap: balance;
+      font-weight: 700;
+    }
+
+    .yan-article h1 {
+      font-family: var(--specimen-h1-font);
+      font-size: 2.05em;
+      margin: 0 0 0.9em 0;
+      text-align: center;
+      letter-spacing: 0.04em;
+    }
+
+    .yan-article h2 {
+      font-family: var(--specimen-h2-font);
+      font-size: 1.4em;
+      margin: 1.85em 0 0.7em 0;
+      padding-bottom: 0.3em;
+      border-bottom: var(--rule-linen);
+    }
+
+    .yan-article h3 {
+      font-family: var(--specimen-h2-font);
+      font-size: 1.15em;
+      margin: 1.35em 0 0.55em 0;
+      color: var(--on-surface);
+    }
+
+    .yan-article p {
+      margin-top: 0;
+      margin-bottom: var(--specimen-p-gap);
+      text-indent: var(--specimen-indent);
+      text-align: var(--specimen-align);
+      text-justify: inter-ideographic;
+      line-break: strict;
+      overflow-wrap: break-word;
+    }
+
+    .specimen-stage.show-grid .yan-article p {
+      border-bottom: 1px dotted var(--outline-variant);
+      padding-bottom: 0.25em;
+    }
+
+    .yan-article blockquote {
+      margin: 1.4em 0;
+      padding: 0.6em 1.25em;
+      border-left: var(--rule-quote);
+      background: var(--surface-container-low);
+      font-family: var(--specimen-quote-font);
+      color: var(--on-surface-variant);
+      line-height: 1.8;
+      text-align: var(--specimen-align);
+      text-justify: inter-ideographic;
+      line-break: strict;
+    }
+
+    .yan-article blockquote cite {
+      display: block;
+      margin-top: 0.45em;
+      font-style: normal;
+      font-family: var(--font-label);
+      font-size: 0.78em;
+      color: var(--secondary);
+      text-align: right;
+    }
+
+    /* Emphasis: strict no-italic with under-dot emphasis, toggleable for comparison */
+    .yan-article em {
+      font-style: normal;
+      -webkit-text-emphasis: filled dot;
+      text-emphasis: filled dot;
+      -webkit-text-emphasis-position: under right;
+      text-emphasis-position: under right;
+      -webkit-text-emphasis-color: var(--tertiary);
+      text-emphasis-color: var(--tertiary);
+    }
+
+    .yan-article.demo-bad-italic em {
+      font-style: italic;
+      -webkit-text-emphasis: none;
+      text-emphasis: none;
+      color: var(--tertiary);
+    }
+
+    .yan-article strong {
+      font-weight: 700;
+      color: var(--ink-strong);
+    }
+
+    .yan-article .proper-name {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.24em;
+      text-decoration-color: var(--on-surface-variant);
+    }
+
+    .yan-article code.inline-token {
+      font-family: var(--font-label);
+      font-size: 0.86em;
+      padding: 0.08em 0.35em;
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--secondary);
+    }
+
+    .yan-colophon {
+      margin-top: 1.8em;
+      padding-top: 0.9em;
+      border-top: var(--rule-linen);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Structural SVG Comparison Strip */
+    .anatomy-panel {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .anatomy-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .anatomy-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .anatomy-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+    }
+
+    .anatomy-caption strong {
+      color: var(--ink-heading);
+      font-family: var(--font-headline);
+    }
+
+    /* CSS Output Section */
+    .code-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      padding: var(--space-lg);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+    }
+
+    .code-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .code-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .css-pre {
+      margin: 0;
+      padding: var(--space-md);
+      background: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+      overflow-x: auto;
+      white-space: pre;
+      max-height: 440px;
+    }
+
+    /* Mapping Table (Kiln styling: 1px sumi header rules, linen row hairlines, no zebra) */
+    .table-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      color: var(--ink-heading);
+      margin: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      text-align: left;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+
+    .kiln-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+
+    .kiln-table td:first-child {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--ink-heading);
+      min-width: 11rem;
+    }
+
+    /* Footer */
+    .sources-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .sources-footer p {
+      margin: 0 0 var(--space-xs);
+    }
+
+    @media (max-width: 780px) {
+      .toggles-and-font {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-sm) var(--space-xl);
+        gap: var(--space-lg);
+      }
+
+      .masthead {
+        flex-direction: column;
+      }
+
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        letter-spacing: 0.12em;
+        padding: var(--space-xs) var(--space-sm);
+      }
+
+      .workbench,
+      .specimen-stage,
+      .code-panel,
+      .anatomy-panel {
+        padding: var(--space-md);
+      }
+
+      .yan-article {
+        padding: 1.5em 1em;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- 1. Masthead -->
+    <header class="masthead">
+      <div class="masthead-main">
+        <p class="kicker">颜真卿楷书美学 × W3C 中文排版需求 · 网页版式实装实验室</p>
+        <h1 class="display">颜体风范：中文长文网页排版原型</h1>
+        <p class="subhead-moss">
+          以真实中文长文样张，直接在浏览器中检验“全篇颜体”与“颜体题引 + 端庄正文”的视觉张力、字号行距边界与有界格密排秩序，并即时导出可落地的 CSS 配置。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">颜鲁公法度 · TB-366</div>
+    </header>
+
+    <!-- 2. Interactive Workbench Controls -->
+    <section class="workbench" aria-label="颜体版式参数检验控制台">
+      <div class="workbench-head">
+        <h2 class="workbench-title">版式检验参数台</h2>
+        <div id="font-status-pill" class="font-status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="font-status-text">正在检测本机颜体字库与在线书法回退栈…</span>
+        </div>
+      </div>
+
+      <!-- Density Presets -->
+      <div class="control-block">
+        <div class="control-label">
+          <span>颜体字使用密度方案</span>
+          <span>点击即时重排下方样张</span>
+        </div>
+        <div class="scheme-grid" role="group" aria-label="颜体使用密度方案">
+          <button type="button" class="scheme-btn" data-scheme="full-yan" onclick="setScheme('full-yan')">
+            <span class="scheme-name">一、全篇颜体（极限检验）</span>
+            <span class="scheme-desc">标题、引文、正文全部启用颜体书法栈，直观检验长文屏显笔触与可读性边界</span>
+          </button>
+          <button type="button" class="scheme-btn is-active" data-scheme="yan-hybrid" onclick="setScheme('yan-hybrid')">
+            <span class="scheme-name">二、颜体题引 + 思源宋体正文（推荐）</span>
+            <span class="scheme-desc">大标、节标与引文用颜体压阵，正文用端庄思源宋体护航长文眼动流畅度</span>
+          </button>
+          <button type="button" class="scheme-btn" data-scheme="yan-title-kai-quote" onclick="setScheme('yan-title-kai-quote')">
+            <span class="scheme-name">三、颜体标题 + 楷体引文 + 宋体正文</span>
+            <span class="scheme-desc">仅标题取颜体雄浑骨架，引文按传统书刊改用楷体，克制而有书卷气</span>
+          </button>
+          <button type="button" class="scheme-btn" data-scheme="song-baseline" onclick="setScheme('song-baseline')">
+            <span class="scheme-name">四、全篇思源宋体（基准对照）</span>
+            <span class="scheme-desc">700/400 字重对比模拟“横细竖粗”，用作高分屏衬线正文的基准对照</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Numeric Sliders -->
+      <div class="sliders-grid">
+        <div class="param-card">
+          <label class="control-label" for="input-size">
+            <span>正文字号 (font-size)</span>
+            <span>范围 15–24px</span>
+          </label>
+          <div class="param-input-row">
+            <input type="range" id="slider-size" class="range-slider" min="15" max="24" step="1" value="18" aria-label="正文字号滑块" oninput="syncSizeFromSlider(this.value)">
+            <input type="number" id="input-size" class="num-input" min="15" max="24" step="1" value="18" oninput="syncSizeFromNumber(this.value)">
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip-btn" onclick="applySizePreset(16)">16px 小屏基准</button>
+            <button type="button" class="chip-btn is-active" onclick="applySizePreset(18)">18px 精读默认</button>
+            <button type="button" class="chip-btn" onclick="applySizePreset(20)">20px 疏朗展陈</button>
+          </div>
+        </div>
+
+        <div class="param-card">
+          <label class="control-label" for="input-lh">
+            <span>正文行距 (line-height)</span>
+            <span>W3C 建议 1.50–2.00</span>
+          </label>
+          <div class="param-input-row">
+            <input type="range" id="slider-lh" class="range-slider" min="1.45" max="2.10" step="0.05" value="1.75" aria-label="正文行距滑块" oninput="syncLhFromSlider(this.value)">
+            <input type="number" id="input-lh" class="num-input" min="1.45" max="2.10" step="0.05" value="1.75" oninput="syncLhFromNumber(this.value)">
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip-btn" onclick="applyLhPreset(1.55)">1.55 紧凑</button>
+            <button type="button" class="chip-btn is-active" onclick="applyLhPreset(1.75)">1.75 黄金</button>
+            <button type="button" class="chip-btn" onclick="applyLhPreset(1.95)">1.95 疏朗</button>
+          </div>
+        </div>
+
+        <div class="param-card">
+          <label class="control-label" for="input-measure">
+            <span>版心行宽 (每行字数)</span>
+            <span>书籍建议 17–40 字</span>
+          </label>
+          <div class="param-input-row">
+            <input type="range" id="slider-measure" class="range-slider" min="28" max="48" step="1" value="38" aria-label="版心每行字数滑块" oninput="syncMeasureFromSlider(this.value)">
+            <input type="number" id="input-measure" class="num-input" min="28" max="48" step="1" value="38" oninput="syncMeasureFromNumber(this.value)">
+          </div>
+          <div class="preset-row">
+            <button type="button" class="chip-btn" onclick="applyMeasurePreset(32)">32 字窄栏</button>
+            <button type="button" class="chip-btn is-active" onclick="applyMeasurePreset(38)">38 字标准</button>
+            <button type="button" class="chip-btn" onclick="applyMeasurePreset(46)">46 字宽幅</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toggles & Local Yan Font Injection -->
+      <div class="toggles-and-font">
+        <div class="control-block">
+          <span class="control-label"><span>微观排版法度开关</span><span>对照检验斜体禁忌、有界格与对齐方式</span></span>
+          <div class="toggle-group">
+            <button type="button" id="btn-grid" class="toggle-btn" aria-pressed="true" onclick="toggleGrid()">
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              <span>显示有界格线框</span>
+            </button>
+            <button type="button" id="btn-justify" class="toggle-btn" aria-pressed="true" onclick="toggleJustify()">
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              <span id="label-justify">两端对齐 (justify)</span>
+            </button>
+            <button type="button" id="btn-emphasis" class="toggle-btn" aria-pressed="true" onclick="toggleEmphasis()">
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              <span id="label-emphasis">禁用斜体 · 改用着重号</span>
+            </button>
+            <button type="button" id="btn-indent" class="toggle-btn" aria-pressed="false" onclick="toggleIndent()">
+              <span class="toggle-indicator" aria-hidden="true"></span>
+              <span id="label-indent">段间距 0.9em（可切首行缩进 2em）</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="local-font-box">
+          <label class="control-label" for="custom-font-name">
+            <span>实装本机颜体字库（支持输入字体名或载入本地 .ttf/.otf/.woff2）</span>
+          </label>
+          <div class="local-font-controls">
+            <input type="text" id="custom-font-name" class="text-input" placeholder="如：方正颜真卿楷书简体" aria-label="输入本机颜体字体名称">
+            <button type="button" class="action-btn" onclick="applyCustomFontName()">应用字体名</button>
+            <label for="local-font-file" class="action-btn is-secondary" tabindex="0" onkeydown="handleFileLabelKey(event)">载入字体文件</label>
+            <input type="file" id="local-font-file" class="file-input-hidden" accept=".ttf,.otf,.woff,.woff2,.ttc" onchange="handleLocalFontFile(this)">
+          </div>
+          <div id="local-font-msg" class="inline-msg">提示：无本地商业字库时，颜体层自动由 Ma Shan Zheng 书法楷体承担笔触预览。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Real-time Telemetry Cards -->
+    <section class="telemetry-grid" aria-label="实时排版度量与阅读工效评估">
+      <div class="washi-card">
+        <span class="label">版心行长与物理宽度</span>
+        <span class="value" id="metric-measure">38 字 · 684px</span>
+        <span class="note" id="metric-measure-note">位于 W3C 书籍建议（17–40 字）与颜体风范（35–40 字）理想区间</span>
+      </div>
+      <div class="washi-card">
+        <span class="label">行高与行间净空</span>
+        <span class="value" id="metric-lh">1.75 · 净空 13.5px</span>
+        <span class="note" id="metric-lh-note">大于 W3C 双面装最小净空（5/8 em = 11.3px），着重号不拥挤</span>
+      </div>
+      <div class="washi-card">
+        <span class="label">当前颜体生效层</span>
+        <span class="value" id="metric-density">题引颜体 + 宋文</span>
+        <span class="note" id="metric-density-note">标题/引文立颜体骨力，正文取思源宋体 400 字重保长文流畅</span>
+      </div>
+      <div class="washi-card">
+        <span class="label">阅读心理与眼动评估</span>
+        <span class="value" id="metric-ergo">高加工流畅度</span>
+        <span class="note" id="metric-ergo-note">端正字怀搭配 1.75 倍行距，降低回扫串行率与侧向掩蔽</span>
+      </div>
+    </section>
+
+    <!-- 4. Live Long-Form Chinese Specimen Preview -->
+    <section id="specimen-stage" class="specimen-stage show-grid" aria-label="真实中文长文样张预览区">
+      <div class="specimen-stage-bar">
+        <span>真迹样张画布 · 宣纸底色 #FAF8F4 · 徽墨 #222222 · 朱砂 #9E2A2B</span>
+        <span id="stage-readout">当前字号 18px / 行高 1.75 / 限宽 38em</span>
+      </div>
+
+      <div id="measure-ruler" class="measure-ruler">
+        ── 有界格版心标尺：当前限宽 <span id="ruler-chars">38</span> 个全角汉字（≈ <span id="ruler-px">684</span>px），四面界格线已开启 ──
+      </div>
+
+      <article id="yan-article" class="yan-article">
+        <p class="yan-meta-line">唐建中元年（780年）立碑 · 东京国立博物馆藏本 TB-366 · 网页长文排版实测样张</p>
+
+        <h1>人书俱老，大朴静穆：从《颜氏家庙碑》论“颜体”在现代网页中的法度重塑</h1>
+
+        <p>
+          唐建中元年（公元 780 年），时年七十二岁的<span class="proper-name">颜真卿</span>为其父<span class="proper-name">颜惟贞</span>镌立《颜氏家庙碑》，由自己亲自撰文并书丹，特邀篆书名家<span class="proper-name">李阳冰</span>篆额。原碑高 <code class="inline-token">338.1 cm</code>、宽 <code class="inline-token">176 cm</code>，碑面二十四行、行四十七字，现藏于西安碑林；而东京国立博物馆所藏编号 <code class="inline-token">TB-366</code> 的挂轴拓本，亦完整留存了这座晚年巨作浑厚苍润的风神。
+        </p>
+
+        <p>
+          回顾颜鲁公（709–785，字清臣，谥文忠）一生的书学演进，五十岁前尚在《多宝塔碑》中存留初唐的整密与妩媚；自三十余岁师从<span class="proper-name">张旭</span>悟得<em>“如锥画沙，使其藏锋，画乃沉着”</em>之笔法，又历经安史之乱的家国巨变与仕途贬谪，其中年《祭侄文稿》《争座位帖》与晚期《颜勤礼碑》《颜氏家庙碑》遂彻底摆脱纤巧，归于古人所赞的“大朴、沉郁、宽厚、雄力、庄严、静穆”十德境界。
+        </p>
+
+        <blockquote>
+          “诗至于杜子美，文至于韩退之，画至于吴道子，书至于颜鲁公，而古今之变，天下之能事尽矣。”<br>
+          —— 又唐人评《颜氏家庙碑》气象：“荆卿按剑，樊哙拥盾，金刚怒目，力士挥拳。”
+          <cite>引自北宋苏轼题跋与唐人书论文献</cite>
+        </blockquote>
+
+        <h2>一、结体与笔法：横细竖粗、中宫宽绰与“相向”之势</h2>
+
+        <h3>1. 外圆内方的向心力与“颜筋”骨力</h3>
+
+        <p>
+          颜真卿以篆籀中锋入楷，确立了楷书史上最具辨识度的建筑感。在点画形态上，颜体呈现鲜明的<strong>横细竖粗</strong>对比，然横画即便细如毫发，亦因中锋蓄力而不流于轻浮；横末常呈“蚕头燕尾”，转折处则用提笔暗转，如“折钗股”般外圆内方，绝不作尖锐轻佻的折角与“鼠尾”收笔。
+        </p>
+
+        <p>
+          在结字空间上，颜体打破了初唐楷书瘦长紧收的旧局，改为<em>中宫宽绰、外廓方正</em>。当字中左右两竖并峙时，常以相向拱起之势取代相背张力，使字怀饱满而四周向中心凝聚；在通篇布白上，颜书讲究<em>“字间栉比、行间茂密”</em>，以“形密”取整体气势，锋芒尽藏于内而神采自足。
+        </p>
+
+        <h2>二、从碑刻界格到现代屏幕：中文排版的工效学边界</h2>
+
+        <h3>1. 密度选择、加工流畅度与眼动控制</h3>
+
+        <p>
+          将书法美学迁徙至数字屏幕时，必须正视介质差异。汉字字符心理学与眼动研究表明，电脑与手机屏幕依赖发光像素阵列成像：若将笔画厚重、转折丰富的楷书或颜体字直接铺满千字长文，在小于 <code class="inline-token">16px</code> 的字号或低于 <code class="inline-token">1.5</code> 的行距下，极易产生像素粘连与“侧向掩蔽”（Crowding），导致单次注视时长上升、回视率增加。因此，在上方控制台中切换<strong>“全篇颜体”</strong>与<strong>“颜体题引 + 思源宋体正文”</strong>两种方案，正是为了亲眼检验不同字体密度下的加工流畅度边界。
+        </p>
+
+        <p>
+          依据 <code class="inline-token">W3C</code>《中文排版需求》（<code class="inline-token">CLREQ</code>）与 <code class="inline-token">typo.css</code> 的现代中文实践，若要保留“有界格、形密气聚”的视觉秩序，正文须严守零字距（<code class="inline-token">letter-spacing: 0</code>），绝不可手动拉散字距破坏汉字 <code class="inline-token">1:1</code> 方阵的方向感；同时通过 <code class="inline-token">max-width: 38em</code> 将单行控制在 35 至 40 字区间（不超过横排 48 字上限），并保持 <code class="inline-token">1.75</code> 倍行距，确保上下行笔画与行间着重号互不干扰。
+        </p>
+
+        <h3>2. 禁绝中文斜体、标点禁则与混排对齐实测</h3>
+
+        <p>
+          最后需特别留意微观禁则：传统汉字并无西方“Italic”斜体概念，浏览器对 <code class="inline-token">&lt;em&gt;</code> 的默认强行倾斜会瞬间摧毁颜体端庄稳重的字架，故必须以 <code class="inline-token">font-style: normal</code> 复位，改用下置<em>着重号</em>标注。而在中西文混排段落中——例如并列出现 <code class="inline-token">font-variant-east-asian</code>、<code class="inline-token">inter-ideographic</code> 与全角标点“”、——；。时——请尝试点击上方“两端对齐 / 左对齐”开关，即可直观观察容器在窄屏或长拉丁词条件下的行尾平齐度与避头尾规则（<code class="inline-token">line-break: strict</code>）表现。
+        </p>
+
+        <div class="yan-colophon">
+          <span>版式规范基准：W3C CLREQ · typo.css · 思源宋体 400/700</span>
+          <span>底色 #FAF8F4 · 徽墨 #222222 · 朱砂 #9E2A2B</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5. Structural Anatomy Visual Anchor (SVG) -->
+    <section class="anatomy-panel" aria-label="颜体结构法度与网页版心几何映射图解">
+      <figure class="anatomy-figure">
+        <svg class="anatomy-svg" viewBox="0 0 360 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="20" width="140" height="140" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="90" y1="20" x2="90" y2="160" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1"/>
+          <line x1="20" y1="90" x2="160" y2="90" stroke="var(--outline-variant)" stroke-dasharray="3 3" stroke-width="1"/>
+          <!-- Outer arched vertical strokes (向势) -->
+          <path d="M 46 42 Q 36 90 46 138" fill="none" stroke="var(--on-surface)" stroke-width="5.5" stroke-linecap="round"/>
+          <path d="M 134 42 Q 144 90 134 138" fill="none" stroke="var(--on-surface)" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Thin horizontal stroke (横细) -->
+          <line x1="48" y1="44" x2="132" y2="44" stroke="var(--on-surface)" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="48" y1="136" x2="132" y2="136" stroke="var(--on-surface)" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- Inner open space (中宫宽绰) -->
+          <rect x="64" y="64" width="52" height="52" fill="none" stroke="var(--tertiary)" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <text x="90" y="94" text-anchor="middle" font-size="11" fill="var(--tertiary)">中宫宽绰</text>
+
+          <!-- Annotations on right -->
+          <text x="180" y="42" font-size="12" font-weight="600" fill="var(--ink-heading)">字架几何：外圆内方</text>
+          <text x="180" y="64" font-size="11" fill="var(--on-surface-variant)">1. 横画轻细而劲健（font-weight 400）</text>
+          <text x="180" y="84" font-size="11" fill="var(--on-surface-variant)">2. 竖画雄厚呈“向势”（标题 700 压阵）</text>
+          <text x="180" y="104" font-size="11" fill="var(--on-surface-variant)">3. 中宫饱满疏朗（忌过细或紧窄体）</text>
+          <text x="180" y="124" font-size="11" fill="var(--on-surface-variant)">4. 转折暗转如折钗股（忌锐利锯齿）</text>
+          <text x="180" y="152" font-size="10" fill="var(--secondary)">对应：标题 700 / 正文 400 + 衬线或楷书骨架</text>
+        </svg>
+        <figcaption class="anatomy-caption">
+          <strong>图 1 · 单字字架映射：</strong>颜体“横细竖粗、两竖相向”的建筑感，在屏幕上体现为“标题高字重压阵 + 正文字怀饱满稳重”。
+        </figcaption>
+      </figure>
+
+      <figure class="anatomy-figure">
+        <svg class="anatomy-svg" viewBox="0 0 360 190" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <!-- Page boundary -->
+          <rect x="18" y="16" width="324" height="158" fill="none" stroke="var(--outline-variant)" stroke-width="1"/>
+          <!-- Type area (版心有界格) -->
+          <rect x="68" y="28" width="224" height="134" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <line x1="68" y1="28" x2="292" y2="28" stroke="var(--outline)" stroke-width="2.5"/>
+          <!-- Text rows -->
+          <line x1="88" y1="54" x2="272" y2="54" stroke="var(--on-surface)" stroke-width="4"/>
+          <line x1="88" y1="74" x2="272" y2="74" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+          <line x1="88" y1="90" x2="272" y2="90" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+          <line x1="88" y1="106" x2="272" y2="106" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+          <line x1="88" y1="122" x2="220" y2="122" stroke="var(--on-surface-variant)" stroke-width="2.5"/>
+          <!-- Emphasis dots under line -->
+          <circle cx="140" cy="96" r="1.8" fill="var(--tertiary)"/>
+          <circle cx="150" cy="96" r="1.8" fill="var(--tertiary)"/>
+          <circle cx="160" cy="96" r="1.8" fill="var(--tertiary)"/>
+          <!-- Labels -->
+          <text x="180" y="148" text-anchor="middle" font-size="10" fill="var(--secondary)">限宽 35–40 字 (max-width: 38em) · 字距 0 · 行距 1.75</text>
+          <text x="43" y="95" text-anchor="middle" font-size="10" fill="var(--tertiary)">外宽</text>
+          <text x="317" y="95" text-anchor="middle" font-size="10" fill="var(--tertiary)">内聚</text>
+        </svg>
+        <figcaption class="anatomy-caption">
+          <strong>图 2 · 版心秩序映射：</strong>效法《颜氏家庙碑》四面界格与“字间栉比、行间茂密”，限宽两端对齐、零字距密排、着重号置于字下。
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. Live Copyable CSS Configuration -->
+    <section class="code-panel" aria-label="可直接复制落地的 CSS 参数配置">
+      <div class="code-header">
+        <div>
+          <h2 class="section-heading">可复制落地的 CSS 参数配置</h2>
+          <p class="kicker">随上方滑块与密度方案实时同步更新，可直接粘贴至个人出版物或长文网站样式表</p>
+        </div>
+        <div class="code-actions">
+          <button type="button" id="btn-copy-css" class="action-btn" onclick="copyCssCode()">复制完整 CSS</button>
+          <button type="button" class="action-btn is-secondary" onclick="downloadCssFile()">导出 .css 文件</button>
+          <button type="button" class="action-btn is-secondary" onclick="resetDefaults(this)">恢复默认法度</button>
+        </div>
+      </div>
+      <div id="css-action-msg" class="inline-msg" aria-live="polite"></div>
+      <pre class="css-pre"><code id="css-output"></code></pre>
+    </section>
+
+    <!-- 7. Aesthetic & Standard Mapping Table -->
+    <section class="table-section" aria-label="颜体美学到现代中文网页 CSS 规范映射表">
+      <h2 class="section-heading">从“颜体法度”到“网页 CSS”的参数映射依据</h2>
+      <div class="table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>颜体核心美学</th>
+              <th>网页版式映射</th>
+              <th>工程落地参数与禁则</th>
+              <th>规范来源</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>横细竖粗 · 中宫宽绰</td>
+              <td>高分屏衬线与楷法搭配，标题字重压阵</td>
+              <td>标题字重 600–700、正文 400（Windows 下忌低于 300 防发虚）；可按需于标题/引文或全篇启用颜体栈</td>
+              <td>颜真卿技法解析 · lyrasoft 中文排版指南</td>
+            </tr>
+            <tr>
+              <td>行间茂密 · 字间栉比</td>
+              <td>正文零字距密排 + 适度呼吸行距</td>
+              <td>正文强制 <code class="inline-token">letter-spacing: 0</code>；行高取 <code class="inline-token">1.7–1.75</code>（标题收紧至 <code class="inline-token">1.25–1.3</code>）</td>
+              <td>W3C CLREQ · 董福兴中文排版十原则</td>
+            </tr>
+            <tr>
+              <td>有界格 · 外宽内聚</td>
+              <td>限宽 35–40 字版心 + 两端对齐与禁则</td>
+              <td><code class="inline-token">max-width: 38em</code>（不超 48 字上限），开启 <code class="inline-token">text-align: justify</code> 与 <code class="inline-token">line-break: strict</code></td>
+              <td>W3C CLREQ 7.1 · typo.css</td>
+            </tr>
+            <tr>
+              <td>大朴静穆 · 少润色修饰</td>
+              <td>宣纸暖白 × 徽墨深灰 × 克制朱砂与着重号</td>
+              <td>底色 <code class="inline-token">#FAF8F4</code>、墨色 <code class="inline-token">#222222</code>（对比度 &gt; 15:1）；<code class="inline-token">em</code> 禁用斜体改用字下着重号</td>
+              <td>《颜氏家庙碑》书论 · W3C CLREQ 5.3</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. Sources Attribution -->
+    <footer class="sources-footer">
+      <p><strong>史料与排版规范参考：</strong>东京国立博物馆 ColBase 藏品档案（TB-366 颜真卿《颜氏家庙碑》拓本）、《中国艺术报》〈颜真卿书法与大唐时代精神〉、文化艺术网〈《颜氏家庙碑》书法艺术〉、书法字典〈颜真卿《颜勤礼碑》技法解析〉。</p>
+      <p><strong>网页排版工程依据：</strong>W3C《中文排版需求》（Requirements for Chinese Text Layout, CLREQ）、sofish/typo.css、lyrasoft/chinese.md、董福兴《简单做好中文排版》、Adobe × Google 思源宋体规范、Storybench 开发者排版指南与字符心理学研究综述。</p>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const DEFAULT_STATE = {
+      scheme: 'yan-hybrid',
+      fontSize: 18,
+      lineHeight: 1.75,
+      measure: 38,
+      showGrid: true,
+      useJustify: true,
+      useEmphasis: true,
+      useIndent: false,
+      customFontName: ''
+    };
+
+    let appState = Object.assign({}, DEFAULT_STATE);
+    let loadedFontFaceFamily = '';
+
+    const SCHEMES = {
+      'full-yan': {
+        label: `全篇颜体（极限检验）`,
+        shortLabel: `全篇颜体`,
+        note: `标题、引文、正文全部采用颜体栈；建议字号 ≥ 18px、行高 ≥ 1.75 以保持清晰字口`,
+        h1: `var(--font-yan-stack)`,
+        h2: `var(--font-yan-stack)`,
+        quote: `var(--font-yan-stack)`,
+        body: `var(--font-yan-stack)`,
+        bodyWeight: 400
+      },
+      'yan-hybrid': {
+        label: `颜体题引 + 思源宋体正文（推荐）`,
+        shortLabel: `题引颜体 + 宋文`,
+        note: `标题/引文立颜体骨力，正文取思源宋体 400 字重护航长文连续阅读`,
+        h1: `var(--font-yan-stack)`,
+        h2: `var(--font-yan-stack)`,
+        quote: `var(--font-yan-stack)`,
+        body: `var(--font-song-stack)`,
+        bodyWeight: 400
+      },
+      'yan-title-kai-quote': {
+        label: `颜体标题 + 楷体引文 + 宋体正文`,
+        shortLabel: `颜标 + 楷引宋文`,
+        note: `仅大标与节标取颜体镇场，引文依传统出版改用楷体，正文保持思源宋体`,
+        h1: `var(--font-yan-stack)`,
+        h2: `var(--font-yan-stack)`,
+        quote: `var(--font-kai-stack)`,
+        body: `var(--font-song-stack)`,
+        bodyWeight: 400
+      },
+      'song-baseline': {
+        label: `全篇思源宋体（基准对照）`,
+        shortLabel: `全篇思源宋体`,
+        note: `统一以思源宋体 700/400 字重对比呈现“横细竖粗”，用作标准屏显参照`,
+        h1: `var(--font-song-stack)`,
+        h2: `var(--font-song-stack)`,
+        quote: `var(--font-kai-stack)`,
+        body: `var(--font-song-stack)`,
+        bodyWeight: 400
+      }
+    };
+
+    const LOCAL_YAN_CANDIDATES = [
+      `方正颜真卿楷书简体`,
+      `方正颜真卿楷书_GBK`,
+      `FZYanZQKSJF`,
+      `FZYanTiS-R-GB`,
+      `汉仪颜真卿楷书`,
+      `HYYanZhenQingW`,
+      `新蒂颜体`
+    ];
+
+    function detectLocalFont(fontName) {
+      try {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return false;
+        const sample = `颜氏家庙碑大唐建中元年永和`;
+        ctx.font = `48px monospace`;
+        const baseWidth = ctx.measureText(sample).width;
+        ctx.font = `48px "${fontName}", monospace`;
+        const testWidth = ctx.measureText(sample).width;
+        return Math.abs(testWidth - baseWidth) > 0.5;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function updateFontStatusBanner() {
+      const pill = document.getElementById('font-status-pill');
+      const textEl = document.getElementById('font-status-text');
+      if (!pill || !textEl) return;
+
+      if (loadedFontFaceFamily) {
+        pill.classList.add('is-custom');
+        textEl.textContent = `已注入本地颜体字体文件：${loadedFontFaceFamily}`;
+        return;
+      }
+
+      if (appState.customFontName) {
+        const hit = detectLocalFont(appState.customFontName);
+        pill.classList.toggle('is-custom', hit);
+        textEl.textContent = hit
+          ? `已命中本机字体：${appState.customFontName}`
+          : `已置于字体栈首位：${appState.customFontName}（未检测到本地字形，回退书法楷体预览）`;
+        return;
+      }
+
+      const detected = LOCAL_YAN_CANDIDATES.find(detectLocalFont);
+      if (detected) {
+        pill.classList.add('is-custom');
+        textEl.textContent = `检测到本机颜体字库：${detected}`;
+      } else {
+        pill.classList.remove('is-custom');
+        textEl.textContent = `未检测到本地颜体字库 · 当前以书法楷体回退栈（Ma Shan Zheng）+ 思源宋体预览`;
+      }
+    }
+
+    function buildCssOutputText() {
+      const s = SCHEMES[appState.scheme] || SCHEMES['yan-hybrid'];
+      const customPrefix = appState.customFontName
+        ? `"${appState.customFontName}", `
+        : loadedFontFaceFamily
+          ? `"${loadedFontFaceFamily}", `
+          : ``;
+      const yanStack = `${customPrefix}"方正颜真卿楷书简体", "FZYanZQKSJF", "汉仪颜真卿楷书", "Ma Shan Zheng", "Kaiti SC", "STKaiti", "KaiTi", serif`;
+      const songStack = `"Source Serif 4", "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", "PMingLiU", serif`;
+      const kaiStack = `"LXGW WenKai", "Kaiti SC", "STKaiti", "BiauKai", "KaiTi", "Ma Shan Zheng", serif`;
+
+      const h1Font = s.h1 === 'var(--font-yan-stack)' ? 'var(--font-yan)' : 'var(--font-serif-yan)';
+      const quoteFont = s.quote === 'var(--font-yan-stack)'
+        ? 'var(--font-yan)'
+        : (s.quote === 'var(--font-kai-stack)' ? 'var(--font-kai-yan)' : 'var(--font-serif-yan)');
+      const bodyFont = s.body === 'var(--font-yan-stack)' ? 'var(--font-yan)' : 'var(--font-serif-yan)';
+
+      const borderLines = appState.showGrid
+        ? `  border: 1px solid var(--border-grid);\n  border-top: 2px solid var(--ink-primary);`
+        : `  border-top: 2px solid var(--ink-primary);\n  border-bottom: 1px solid var(--border-grid);`;
+
+      const alignVal = appState.useJustify ? `justify` : `left`;
+      const justifyExtra = appState.useJustify ? `\n  text-justify: inter-ideographic;` : ``;
+      const indentRules = appState.useIndent
+        ? `  margin-top: 0;\n  margin-bottom: 0;\n  text-indent: 2em;`
+        : `  margin-top: 0;\n  margin-bottom: 0.9em;\n  text-indent: 0;`;
+
+      const emRules = appState.useEmphasis
+        ? `  font-style: normal; /* 严禁汉字强行斜体 */\n  text-emphasis: filled dot;\n  text-emphasis-position: under right;\n  text-emphasis-color: var(--accent-seal);`
+        : `  font-style: italic; /* 仅作对照，中文长文不建议开启 */`;
+
+      const rootPct = ((appState.fontSize / 16) * 100).toFixed(2).replace(/\.00$/, '');
+
+      return `/* =========================================================
+   颜体风范 · 中文长文网页版式系统 (${s.label})
+   ========================================================= */
+
+:root {
+  /* 1. 字体栈：颜体书法栈 + 思源宋体 + 楷体 */
+  --font-yan: ${yanStack};
+  --font-serif-yan: ${songStack};
+  --font-kai-yan: ${kaiStack};
+
+  /* 2. 色彩：大朴静穆（宣纸暖白 × 徽墨深灰 × 克制朱砂） */
+  --bg-paper: #FAF8F4;
+  --ink-primary: #222222;
+  --ink-secondary: #555555;
+  --border-grid: #D8D2C5;
+  --accent-seal: #9E2A2B;
+
+  /* 3. 尺度基准：以百分比尊重浏览器默认字号设置 */
+  font-size: ${rootPct}%; /* 16px 基准下等价 ${appState.fontSize}px */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 3rem 1.25rem;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: ${bodyFont};
+  font-weight: 400; /* Windows 下 >= 400 防渲染发虚 */
+  line-height: ${appState.lineHeight.toFixed(2)};
+  letter-spacing: 0; /* 正文严守密排，绝不拉大字距 */
+}
+
+/* 有界格阅读版心：限宽 ${appState.measure} 个汉字 */
+.yan-article {
+  max-width: ${appState.measure}em;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+${borderLines}
+  font-variant-east-asian: proportional-width;
+  text-autospace: normal;
+}
+
+/* 标题层级：端严压阵（字重 700 + 收紧行高 + 避免孤字） */
+.yan-article h1,
+.yan-article h2,
+.yan-article h3 {
+  font-family: ${h1Font};
+  font-weight: 700;
+  line-height: 1.25;
+  text-wrap: balance;
+  color: #111111;
+}
+
+.yan-article h1 {
+  font-size: 2.05em;
+  margin: 0 0 0.9em 0;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+.yan-article h2 {
+  font-size: 1.4em;
+  margin: 1.85em 0 0.7em 0;
+  padding-bottom: 0.3em;
+  border-bottom: 1px solid var(--border-grid);
+}
+
+/* 正文段落：形密气聚 */
+.yan-article p {
+${indentRules}
+  text-align: ${alignVal};${justifyExtra}
+  line-break: strict;
+  overflow-wrap: break-word;
+}
+
+/* 引文与摘句 */
+.yan-article blockquote {
+  margin: 1.4em 0;
+  padding: 0.6em 1.25em;
+  border-left: 3px solid var(--accent-seal);
+  font-family: ${quoteFont};
+  color: var(--ink-secondary);
+  line-height: 1.8;
+}
+
+/* 强调与专名 */
+.yan-article em {
+${emRules}
+}
+
+.yan-article strong {
+  font-weight: 700;
+  color: #000000;
+}
+
+/* 窄屏手机自适应兜底 */
+@media (max-width: 640px) {
+  .yan-article {
+    padding: 1.5rem 1rem;
+  }
+  .yan-article p {
+    text-align: left;
+  }
+}`;
+    }
+
+    function applyStateToDOM() {
+      const root = document.documentElement;
+      const schemeObj = SCHEMES[appState.scheme] || SCHEMES['yan-hybrid'];
+
+      const activeCustom = loadedFontFaceFamily || appState.customFontName;
+      const yanStackVal = activeCustom
+        ? `"${activeCustom}", '方正颜真卿楷书简体', '方正颜真卿楷书_GBK', 'FZYanZQKSJF', 'FZYanTiS-R-GB', '汉仪颜真卿楷书', 'HYYanZhenQingW', '新蒂颜体', 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif`
+        : `'方正颜真卿楷书简体', '方正颜真卿楷书_GBK', 'FZYanZQKSJF', 'FZYanTiS-R-GB', '汉仪颜真卿楷书', 'HYYanZhenQingW', '新蒂颜体', 'Ma Shan Zheng', 'Kaiti SC', 'STKaiti', 'KaiTi', serif`;
+
+      root.style.setProperty('--font-yan-stack', yanStackVal);
+      root.style.setProperty('--specimen-size', appState.fontSize + 'px');
+      root.style.setProperty('--specimen-lh', appState.lineHeight.toFixed(2));
+      root.style.setProperty('--specimen-measure', appState.measure + 'em');
+      root.style.setProperty('--specimen-h1-font', schemeObj.h1);
+      root.style.setProperty('--specimen-h2-font', schemeObj.h2);
+      root.style.setProperty('--specimen-quote-font', schemeObj.quote);
+      root.style.setProperty('--specimen-body-font', schemeObj.body);
+      root.style.setProperty('--specimen-body-weight', String(schemeObj.bodyWeight));
+      root.style.setProperty('--specimen-align', appState.useJustify ? 'justify' : 'left');
+      root.style.setProperty('--specimen-indent', appState.useIndent ? '2em' : '0em');
+      root.style.setProperty('--specimen-p-gap', appState.useIndent ? '0em' : '0.9em');
+
+      const stage = document.getElementById('specimen-stage');
+      const article = document.getElementById('yan-article');
+      if (stage) {
+        stage.classList.toggle('show-grid', Boolean(appState.showGrid));
+      }
+      if (article) {
+        article.classList.toggle('demo-bad-italic', !appState.useEmphasis);
+      }
+
+      // Sync scheme buttons
+      const schemeBtns = document.querySelectorAll('.scheme-btn');
+      schemeBtns.forEach(function(btn) {
+        btn.classList.toggle('is-active', btn.dataset.scheme === appState.scheme);
+      });
+
+      // Sync sliders & numeric inputs
+      const sliderSize = document.getElementById('slider-size');
+      const inputSize = document.getElementById('input-size');
+      if (sliderSize) sliderSize.value = String(appState.fontSize);
+      if (inputSize) inputSize.value = String(appState.fontSize);
+
+      const sliderLh = document.getElementById('slider-lh');
+      const inputLh = document.getElementById('input-lh');
+      if (sliderLh) sliderLh.value = appState.lineHeight.toFixed(2);
+      if (inputLh) inputLh.value = appState.lineHeight.toFixed(2);
+
+      const sliderMeasure = document.getElementById('slider-measure');
+      const inputMeasure = document.getElementById('input-measure');
+      if (sliderMeasure) sliderMeasure.value = String(appState.measure);
+      if (inputMeasure) inputMeasure.value = String(appState.measure);
+
+      // Sync preset chips
+      updatePresetChips();
+
+      // Sync toggles
+      const btnGrid = document.getElementById('btn-grid');
+      if (btnGrid) btnGrid.setAttribute('aria-pressed', String(Boolean(appState.showGrid)));
+
+      const btnJustify = document.getElementById('btn-justify');
+      const lblJustify = document.getElementById('label-justify');
+      if (btnJustify) btnJustify.setAttribute('aria-pressed', String(Boolean(appState.useJustify)));
+      if (lblJustify) lblJustify.textContent = appState.useJustify ? `两端对齐 (justify)` : `左对齐 (left 固定锚点)`;
+
+      const btnEmphasis = document.getElementById('btn-emphasis');
+      const lblEmphasis = document.getElementById('label-emphasis');
+      if (btnEmphasis) btnEmphasis.setAttribute('aria-pressed', String(Boolean(appState.useEmphasis)));
+      if (lblEmphasis) lblEmphasis.textContent = appState.useEmphasis ? `禁用斜体 · 改用着重号` : `已切回斜体反例（慎用）`;
+
+      const btnIndent = document.getElementById('btn-indent');
+      const lblIndent = document.getElementById('label-indent');
+      if (btnIndent) btnIndent.setAttribute('aria-pressed', String(Boolean(appState.useIndent)));
+      if (lblIndent) lblIndent.textContent = appState.useIndent ? `首行缩进 2em（书刊模式）` : `段间距 0.9em（网页模式）`;
+
+      const customInput = document.getElementById('custom-font-name');
+      if (customInput && document.activeElement !== customInput) {
+        customInput.value = appState.customFontName || '';
+      }
+
+      // Telemetry updates
+      const pxWidth = Math.round(appState.fontSize * appState.measure);
+      const pxGap = ((appState.lineHeight - 1) * appState.fontSize).toFixed(1);
+      const minDoubleGap = (appState.fontSize * 0.625).toFixed(1);
+
+      const mMeasure = document.getElementById('metric-measure');
+      const mMeasureNote = document.getElementById('metric-measure-note');
+      if (mMeasure) mMeasure.textContent = `${appState.measure} 字 · ${pxWidth}px`;
+      if (mMeasureNote) {
+        if (appState.measure <= 40) {
+          mMeasureNote.textContent = `位于 W3C 书籍建议（17–40 字）与颜体风范（35–40 字）理想区间`;
+        } else {
+          mMeasureNote.textContent = `处于 41–48 字宽幅区间（未超横排 48 字上限），回扫距离较长`;
+        }
+      }
+
+      const mLh = document.getElementById('metric-lh');
+      const mLhNote = document.getElementById('metric-lh-note');
+      if (mLh) mLh.textContent = `${appState.lineHeight.toFixed(2)} · 净空 ${pxGap}px`;
+      if (mLhNote) {
+        if (appState.lineHeight >= 1.65) {
+          mLhNote.textContent = `高于 W3C 双面装最小净空（5/8 em = ${minDoubleGap}px），着重号不拥挤`;
+        } else {
+          mLhNote.textContent = `行间偏紧凑（参考净空 ${minDoubleGap}px），长文连续阅读建议 ≥ 1.65`;
+        }
+      }
+
+      const mDensity = document.getElementById('metric-density');
+      const mDensityNote = document.getElementById('metric-density-note');
+      if (mDensity) mDensity.textContent = schemeObj.shortLabel;
+      if (mDensityNote) mDensityNote.textContent = schemeObj.note;
+
+      const mErgo = document.getElementById('metric-ergo');
+      const mErgoNote = document.getElementById('metric-ergo-note');
+      if (mErgo && mErgoNote) {
+        if (appState.scheme === 'full-yan') {
+          if (appState.fontSize >= 18 && appState.lineHeight >= 1.75) {
+            mErgo.textContent = `书法展陈 · 适中`;
+            mErgoNote.textContent = `全篇颜体在 ${appState.fontSize}px / ${appState.lineHeight.toFixed(2)} 行高下笔触可辨，适合短中篇碑帖气质阅读`;
+          } else {
+            mErgo.textContent = `偏高视觉负荷`;
+            mErgoNote.textContent = `全篇楷法在较小字号或紧凑行距下易产生笔画拥挤，建议调大至 ≥ 18px 与 ≥ 1.75`;
+          }
+        } else if (appState.fontSize < 16 || appState.lineHeight < 1.55) {
+          mErgo.textContent = `行间偏紧`;
+          mErgoNote.textContent = `屏幕正文低于 16px 或行高低于 1.55 易增加换行串行率，建议适当放宽`;
+        } else {
+          mErgo.textContent = `高加工流畅度`;
+          mErgoNote.textContent = `端正字怀搭配 ${appState.lineHeight.toFixed(2)} 行距与 0 字距，兼顾庄重气韵与眼动效率`;
+        }
+      }
+
+      const stageReadout = document.getElementById('stage-readout');
+      if (stageReadout) {
+        stageReadout.textContent = `当前字号 ${appState.fontSize}px / 行高 ${appState.lineHeight.toFixed(2)} / 限宽 ${appState.measure}em (${pxWidth}px)`;
+      }
+
+      const rulerChars = document.getElementById('ruler-chars');
+      const rulerPx = document.getElementById('ruler-px');
+      if (rulerChars) rulerChars.textContent = String(appState.measure);
+      if (rulerPx) rulerPx.textContent = String(pxWidth);
+
+      const cssOutput = document.getElementById('css-output');
+      if (cssOutput) cssOutput.textContent = buildCssOutputText();
+
+      updateFontStatusBanner();
+    }
+
+    function updatePresetChips() {
+      const cards = document.querySelectorAll('.param-card');
+      cards.forEach(function(card, idx) {
+        const chips = card.querySelectorAll('.chip-btn');
+        chips.forEach(function(chip) {
+          const txt = chip.textContent || '';
+          let active = false;
+          if (idx === 0) active = txt.indexOf(appState.fontSize + 'px') === 0;
+          if (idx === 1) active = txt.indexOf(appState.lineHeight.toFixed(2)) === 0;
+          if (idx === 2) active = txt.indexOf(appState.measure + ' 字') === 0;
+          chip.classList.toggle('is-active', active);
+        });
+      });
+    }
+
+    function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        window.notebookAppApi.setAppState({
+          scheme: appState.scheme,
+          fontSize: appState.fontSize,
+          lineHeight: appState.lineHeight,
+          measure: appState.measure,
+          showGrid: appState.showGrid,
+          useJustify: appState.useJustify,
+          useEmphasis: appState.useEmphasis,
+          useIndent: appState.useIndent,
+          customFontName: appState.customFontName
+        });
+      }
+    }
+
+    // Hoisted handler functions for inline HTML events
+    function setScheme(schemeId) {
+      if (!SCHEMES[schemeId]) return;
+      appState.scheme = schemeId;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function clampNum(val, min, max, fallback) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return fallback;
+      return Math.min(max, Math.max(min, n));
+    }
+
+    function syncSizeFromSlider(val) {
+      appState.fontSize = Math.round(clampNum(val, 15, 24, 18));
+      const numEl = document.getElementById('input-size');
+      if (numEl) numEl.value = String(appState.fontSize);
+      applyStateToDOM();
+      persistState();
+    }
+
+    function syncSizeFromNumber(val) {
+      appState.fontSize = Math.round(clampNum(val, 15, 24, 18));
+      const sliderEl = document.getElementById('slider-size');
+      if (sliderEl) sliderEl.value = String(appState.fontSize);
+      applyStateToDOM();
+      persistState();
+    }
+
+    function applySizePreset(px) {
+      appState.fontSize = px;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function syncLhFromSlider(val) {
+      appState.lineHeight = Number(clampNum(val, 1.45, 2.10, 1.75).toFixed(2));
+      const numEl = document.getElementById('input-lh');
+      if (numEl) numEl.value = appState.lineHeight.toFixed(2);
+      applyStateToDOM();
+      persistState();
+    }
+
+    function syncLhFromNumber(val) {
+      appState.lineHeight = Number(clampNum(val, 1.45, 2.10, 1.75).toFixed(2));
+      const sliderEl = document.getElementById('slider-lh');
+      if (sliderEl) sliderEl.value = appState.lineHeight.toFixed(2);
+      applyStateToDOM();
+      persistState();
+    }
+
+    function applyLhPreset(lh) {
+      appState.lineHeight = lh;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function syncMeasureFromSlider(val) {
+      appState.measure = Math.round(clampNum(val, 28, 48, 38));
+      const numEl = document.getElementById('input-measure');
+      if (numEl) numEl.value = String(appState.measure);
+      applyStateToDOM();
+      persistState();
+    }
+
+    function syncMeasureFromNumber(val) {
+      appState.measure = Math.round(clampNum(val, 28, 48, 38));
+      const sliderEl = document.getElementById('slider-measure');
+      if (sliderEl) sliderEl.value = String(appState.measure);
+      applyStateToDOM();
+      persistState();
+    }
+
+    function applyMeasurePreset(chars) {
+      appState.measure = chars;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function toggleGrid() {
+      appState.showGrid = !appState.showGrid;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function toggleJustify() {
+      appState.useJustify = !appState.useJustify;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function toggleEmphasis() {
+      appState.useEmphasis = !appState.useEmphasis;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function toggleIndent() {
+      appState.useIndent = !appState.useIndent;
+      applyStateToDOM();
+      persistState();
+    }
+
+    function applyCustomFontName() {
+      const input = document.getElementById('custom-font-name');
+      const msg = document.getElementById('local-font-msg');
+      if (!input) return;
+      const val = input.value.trim().replace(/["';{}]/g, '');
+      loadedFontFaceFamily = '';
+      appState.customFontName = val;
+      applyStateToDOM();
+      persistState();
+      if (msg) {
+        msg.classList.remove('is-error');
+        msg.textContent = val
+          ? `已将“${val}”置入颜体栈首位；若需全篇效果可选择上方“全篇颜体”。`
+          : `已清除自定义字体名，恢复默认颜体识别栈。`;
+      }
+    }
+
+    function handleFileLabelKey(e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const fileInput = document.getElementById('local-font-file');
+        if (fileInput) fileInput.click();
+      }
+    }
+
+    function handleLocalFontFile(inputEl) {
+      const msg = document.getElementById('local-font-msg');
+      if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+      const file = inputEl.files[0];
+      if (typeof FontFace === 'undefined') {
+        if (msg) {
+          msg.classList.add('is-error');
+          msg.textContent = `当前浏览器不支持 FontFace 接口，请改用输入本机字体名方式。`;
+        }
+        return;
+      }
+
+      const familyName = `UserYanFont_${Date.now()}`;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const buffer = evt.target && evt.target.result;
+          if (!buffer) return;
+          const face = new FontFace(familyName, buffer);
+          face.load().then(function(loaded) {
+            document.fonts.add(loaded);
+            loadedFontFaceFamily = familyName;
+            appState.customFontName = '';
+            applyStateToDOM();
+            if (msg) {
+              msg.classList.remove('is-error');
+              msg.textContent = `已从本地成功加载字体文件“${file.name}”并注入样张！`;
+            }
+          }).catch(function() {
+            if (msg) {
+              msg.classList.add('is-error');
+              msg.textContent = `字体解析失败，请确认“${file.name}”为有效的 .ttf/.otf/.woff2 文件。`;
+            }
+          });
+        } catch (err) {
+          if (msg) {
+            msg.classList.add('is-error');
+            msg.textContent = `载入字体时发生错误，请更换字体文件重试。`;
+          }
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function copyCssCode() {
+      const cssText = buildCssOutputText();
+      const msgEl = document.getElementById('css-action-msg');
+      const btn = document.getElementById('btn-copy-css');
+
+      function showCopied() {
+        if (msgEl) msgEl.textContent = `完整 CSS 已复制到剪贴板，可直接粘贴至项目样式表。`;
+        if (btn) {
+          btn.textContent = `已复制 CSS`;
+          setTimeout(function() {
+            if (btn) btn.textContent = `复制完整 CSS`;
+          }, 1800);
+        }
+      }
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(cssText).then(showCopied).catch(function() {
+          fallbackCopyText(cssText, showCopied);
+        });
+      } else {
+        fallbackCopyText(cssText, showCopied);
+      }
+    }
+
+    function fallbackCopyText(text, onDone) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (onDone) onDone();
+      } catch (e) {
+        const msgEl = document.getElementById('css-action-msg');
+        if (msgEl) msgEl.textContent = `请手动全选下方代码块复制 CSS。`;
+      }
+    }
+
+    function downloadCssFile() {
+      const cssText = buildCssOutputText();
+      const msgEl = document.getElementById('css-action-msg');
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: cssText,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'yan-typography.css'
+        });
+        if (msgEl) msgEl.textContent = `已触发导出 yan-typography.css。`;
+        return;
+      }
+      try {
+        const blob = new Blob([cssText], { type: 'text/css;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'yan-typography.css';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (msgEl) msgEl.textContent = `已下载 yan-typography.css。`;
+      } catch (e) {
+        if (msgEl) msgEl.textContent = `当前环境不支持文件下载，请点击“复制完整 CSS”。`;
+      }
+    }
+
+    function resetDefaults(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次点击确认恢复`;
+        setTimeout(function() {
+          if (btn && btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `恢复默认法度`;
+          }
+        }, 3000);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = `恢复默认法度`;
+      }
+      loadedFontFaceFamily = '';
+      appState = Object.assign({}, DEFAULT_STATE);
+      applyStateToDOM();
+      persistState();
+      const msgEl = document.getElementById('css-action-msg');
+      if (msgEl) msgEl.textContent = `已恢复默认颜体风范法度（18px · 行距 1.75 · 38字版心）。`;
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.scheme && SCHEMES[saved.scheme]) appState.scheme = saved.scheme;
+            if (typeof saved.fontSize === 'number') appState.fontSize = clampNum(saved.fontSize, 15, 24, 18);
+            if (typeof saved.lineHeight === 'number') appState.lineHeight = clampNum(saved.lineHeight, 1.45, 2.10, 1.75);
+            if (typeof saved.measure === 'number') appState.measure = clampNum(saved.measure, 28, 48, 38);
+            if (typeof saved.showGrid === 'boolean') appState.showGrid = saved.showGrid;
+            if (typeof saved.useJustify === 'boolean') appState.useJustify = saved.useJustify;
+            if (typeof saved.useEmphasis === 'boolean') appState.useEmphasis = saved.useEmphasis;
+            if (typeof saved.useIndent === 'boolean') appState.useIndent = saved.useIndent;
+            if (typeof saved.customFontName === 'string') appState.customFontName = saved.customFontName;
+          }
+        }
+      } catch (e) {
+        // Fallback to DEFAULT_STATE safely
+      }
+
+      applyStateToDOM();
+
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function() {
+          updateFontStatusBanner();
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>

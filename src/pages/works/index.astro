@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import SectionList from '../../components/SectionList.astro';
 import { getCollection } from 'astro:content';
-const items = (await getCollection('works')).filter((e) => !e.data.draft)
+const items = (await getCollection('works')).filter((e) => !e.data.draft && !e.id.includes('/'))
   .sort((a, b) => (b.data.date ?? 0) - (a.data.date ?? 0));
 ---
 <Base title="作 品">

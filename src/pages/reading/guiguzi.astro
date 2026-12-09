@@ -24,6 +24,47 @@ import Footer from '../../components/Footer.astro';
       <div id="graph" role="img" aria-label="鬼谷子知识图谱：根节点连接三卷，三卷各辖若干篇章，篇与篇之间有交叉引用"></div>
       <aside id="panel" aria-live="polite"></aside>
     </div>
+
+    <section class="chapters" aria-label="篇章精读目录">
+      <h2>篇章精读 <span class="en">CHAPTER NOTES</span></h2>
+      <p class="ch-lede">逐篇解读、原文校本、图解与摘记——仿道德经读书笔记体例。</p>
+      <div class="vol">
+        <h3>上卷 · 察势</h3>
+        <div class="cells">
+          <a href="/reading/guiguzi-baihe/"><b>捭阖第一</b><i>阴阳开阖</i></a>
+          <a href="/reading/guiguzi-fanying/"><b>反应第二</b><i>反听钓语</i></a>
+          <a href="/reading/guiguzi-neiqian/"><b>内揵第三</b><i>心意相合</i></a>
+          <a href="/reading/guiguzi-dixi/"><b>抵巇第四</b><i>察隙补夺</i></a>
+        </div>
+      </div>
+      <div class="vol">
+        <h3>中卷 · 谋略</h3>
+        <div class="cells">
+          <a href="/reading/guiguzi-feiqian/"><b>飞箝第五</b><i>作誉牵持</i></a>
+          <a href="/reading/guiguzi-wuhe/"><b>忤合第六</b><i>择主而事</i></a>
+          <a href="/reading/guiguzi-chuai/"><b>揣篇第七</b><i>量权揣情</i></a>
+          <a href="/reading/guiguzi-mo/"><b>摩篇第八</b><i>十法隐摩</i></a>
+          <a href="/reading/guiguzi-quan/"><b>权篇第九</b><i>见人说法</i></a>
+          <a href="/reading/guiguzi-mou/"><b>谋篇第十</b><i>制人之术</i></a>
+          <a href="/reading/guiguzi-jue/"><b>决篇第十一</b><i>决疑五法</i></a>
+          <a href="/reading/guiguzi-fuyan/"><b>符言第十二</b><i>君道九守</i></a>
+        </div>
+      </div>
+      <div class="vol">
+        <h3>下卷 · 内修</h3>
+        <div class="cells">
+          <a href="/reading/guiguzi-yinfu/"><b>本经阴符七术</b><i>内炼神意</i></a>
+          <a href="/reading/guiguzi-chishu/"><b>持枢</b><i>顺天时序</i></a>
+          <a href="/reading/guiguzi-zhongjing/"><b>中经</b><i>外御七术</i></a>
+        </div>
+      </div>
+      <div class="vol">
+        <h3>考辨</h3>
+        <div class="cells">
+          <a href="/reading/guiguzi-zhuanwan/"><b>转丸 · 胠乱</b><i>佚篇文献公案</i></a>
+        </div>
+      </div>
+    </section>
   </main>
   <Footer editUrl="https://github.com/bconnect/crurania/edit/main/src/pages/reading/guiguzi.astro" />
 
@@ -247,5 +288,23 @@ import Footer from '../../components/Footer.astro';
       #graph { height: 56vh; }
       #panel { width: 100%; border-left: none; border-top: 1px solid var(--line); }
     }
+
+    .chapters { padding: 56px 48px 64px; border-top: 1px solid var(--line); }
+    .chapters h2 { font-family: var(--serif); font-size: clamp(22px, 3vw, 30px); font-weight: 700; }
+    .chapters h2 .en { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .28em; color: var(--dawn); margin-left: 12px; vertical-align: middle; }
+    .ch-lede { margin-top: 10px; color: #55524c; font-size: 14px; }
+    .vol { margin-top: 34px; }
+    .vol h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--gray); padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .cells { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px; margin-top: 12px; }
+    .cells a {
+      display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 12px;
+      border: 1px solid var(--line); background: var(--paper); text-decoration: none;
+      transition: background .15s, border-color .15s;
+    }
+    .cells a:hover { background: #f5f2eb; border-color: var(--dawn); }
+    .cells b { font-family: var(--serif); font-size: 15.5px; color: var(--ink); font-weight: 700; }
+    .cells i { font-style: normal; font-size: 11.5px; color: var(--gray); font-family: var(--mono); letter-spacing: .06em; }
+    .cells a:hover b { color: var(--dawn); }
+    @media (max-width: 860px) { .chapters { padding: 40px 22px 48px; } }
   </style>
 </Base>

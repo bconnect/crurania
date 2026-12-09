@@ -24,7 +24,8 @@ tags: [历史, 清史, 盛宣怀]
 
 ## 史料档案
 
-- [盛宣怀日记（下）](/references/sheng-xuanhuai-diary-vol2.pdf) —— （清）盛宣怀撰 · 扫描版 · 77页 · 上册暂缺
+- [盛宣怀日记（上）](/references/sheng-xuanhuai-diary-vol1.pdf) —— （清）盛宣怀撰 · 扫描版 · 87页
+- [盛宣怀日记（下）](/references/sheng-xuanhuai-diary-vol2.pdf) —— （清）盛宣怀撰 · 扫描版 · 77页
 
 ## 参考阅读
 

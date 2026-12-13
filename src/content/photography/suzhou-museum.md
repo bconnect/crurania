@@ -76,4 +76,4 @@ tags: [苏州, 建筑, 贝聿铭, 博物馆]
 
 ---
 
-十一月也拍过沧浪亭的秋天，见 [沧浪秋深](/travel/suzhou/photos/canglang-autumn/)。
+十一月也拍过沧浪亭的秋天，见 [沧浪秋深](/photography/canglang-autumn/)。

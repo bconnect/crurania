@@ -1,28 +1,12 @@
 ---
-/* 苏州专题 · 照片墙 —— 摄影合集（原「摄影」板块）+ 苏州专题 photo 条目，按日期倒序 */
+/* 苏州专题 · 照片墙 —— 聚合 type=photo 的条目，按 day 分组渲染 */
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
-import { getCollection } from 'astro:content';
-const firstImg = (body?: string) => body?.match(/<img[^>]+src="([^"]+)"/)?.[1];
-const fromPosts = (await getCollection('photography')).filter((e) => !e.data.draft)
-  .map((p) => ({
-    href: `/travel/suzhou/photos/${p.id}/`,
-    cover: p.data.cover ?? firstImg(p.body),
-    title: p.data.title,
-    label: p.data.location ?? '',
-    date: p.data.date,
-  }));
-const fromSuzhou = (await getCollection('suzhou'))
+import { getCollection, render } from 'astro:content';
+const photos = (await getCollection('suzhou'))
   .filter((e) => e.data.type === 'photo' && !e.data.draft)
-  .map((p) => ({
-    href: `/travel/suzhou/${p.id}/`,
-    cover: p.data.cover ?? firstImg(p.body),
-    title: p.data.title,
-    label: p.data.day ? `DAY ${p.data.day}` : '苏州',
-    date: p.data.date,
-  }));
-const photos = [...fromPosts, ...fromSuzhou].sort((a, b) => b.date - a.date);
+  .sort((a, b) => (a.data.day ?? 0) - (b.data.day ?? 0));
 ---
 <Base title="苏州照片" description="苏州三日的照片墙。">
   <Header current="travel" />
@@ -35,17 +19,17 @@ const photos = [...fromPosts, ...fromSuzhou].sort((a, b) => b.date - a.date);
   {photos.length === 0 && (
     <section class="empty">
       <p>相机还没背回来。</p>
-      <p class="hint">回来之后：进后台（/admin）→ 摄影（或苏州专题 → 照片）→ 新建条目 → 上传图片写说明，这一页自动上墙。</p>
+      <p class="hint">回来之后：进后台（/admin）→ 苏州专题 → 新建"照片"条目 → 上传图片写说明，这一页自动上墙。</p>
     </section>
   )}
 
   <section class="wall">
     {photos.map((p) => (
-      <a class="card" href={p.href}>
-        {p.cover && <img src={p.cover} alt={p.title} />}
+      <a class="card" href={`/travel/suzhou/${p.id}/`}>
+        {p.data.cover && <img src={p.data.cover} alt={p.data.title} />}
         <div class="cap">
-          <span class="day">{p.label}</span>
-          <span class="t">{p.title}</span>
+          <span class="day">{p.data.day ? `DAY ${p.data.day}` : '苏州'}</span>
+          <span class="t">{p.data.title}</span>
         </div>
       </a>
     ))}

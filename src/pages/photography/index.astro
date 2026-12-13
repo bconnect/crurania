@@ -1,14 +1,10 @@
 ---
-/* 「摄影」板块已迁入 苏州三日 → 照片；本页仅作跳转 */
-const target = '/travel/suzhou/photos/';
+import Base from '../../layouts/Base.astro';
+import SectionList from '../../components/SectionList.astro';
+import { getCollection } from 'astro:content';
+const items = (await getCollection('photography')).filter((e) => !e.data.draft)
+  .sort((a, b) => (b.data.date ?? 0) - (a.data.date ?? 0));
 ---
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content={`0; url=${target}`}>
-<link rel="canonical" href={target}>
-<title>摄影 → 照片 · CRURANIA</title>
-</head>
-<body>摄影板块已迁至 <a href={target}>苏州三日 · 照片</a>，正在跳转……</body>
-</html>
+<Base title="摄 影">
+  <SectionList section="photography" zh="摄 影" en="Photography" items={items} />
+</Base>

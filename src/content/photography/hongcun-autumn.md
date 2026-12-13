@@ -100,4 +100,4 @@ tags: [皖南, 宏村, 秋天, 徽州, 水乡]
 
 ---
 
-同是徽州晒秋，见 [土屋山乡](/travel/suzhou/photos/yangchan-tulou/)；同季的塔川稻田，见 [金色秋天](/travel/suzhou/photos/tachuan-autumn/)。
+同是徽州晒秋，见 [土屋山乡](/photography/yangchan-tulou/)；同季的塔川稻田，见 [金色秋天](/photography/tachuan-autumn/)。

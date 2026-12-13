@@ -76,10 +76,11 @@ tags: [历史, 陈独秀, 新文化运动]
     <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">《上海三次暴动》 · 《上海抉择》</span>
     <span style="margin-left:auto;font-size:18px;color:#b03a2e;">→</span>
   </a>
-  <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px dashed var(--line);">
+  <a href="/works/chen-duxiu/kmt-reorg/" style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:inherit;">
     <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">创建两党</b>
-    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">整理中</span>
-  </div>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">《陈独秀与国民党改组》 · 《国民党一大》</span>
+    <span style="margin-left:auto;font-size:18px;color:#b03a2e;">→</span>
+  </a>
 </div>
 
 <p style="font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--gray);margin-top:32px;">文 / 朱曦 · 每阶附视频解说（制作中） · 参考：唐宝林《陈独秀全传》《陈独秀年谱》（与林茂生合编）、贾兴权《陈独秀传》、朱文华《终身的反对派：陈独秀评传》、《陈独秀研究动态》（唐宝林主编，第 1–39 期）</p>

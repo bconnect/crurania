@@ -1,0 +1,147 @@
+---
+/* 九章算术 · 九卷精读 —— 专题页 */
+import Base from '../../layouts/Base.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const chapters = [
+  { n: '卷一', slug: 'ch1', name: '方田',   gist: '面积与分数' },
+  { n: '卷二', slug: 'ch2', name: '粟米',   gist: '兑换与比例' },
+  { n: '卷三', slug: 'ch3', name: '衰分',   gist: '权重与分配' },
+  { n: '卷四', slug: 'ch4', name: '少广',   gist: '开方与极限' },
+  { n: '卷五', slug: 'ch5', name: '商功',   gist: '体积与工程' },
+  { n: '卷六', slug: 'ch6', name: '均输',   gist: '运输与优化' },
+  { n: '卷七', slug: 'ch7', name: '盈不足', gist: '假设与修正' },
+  { n: '卷八', slug: 'ch8', name: '方程',   gist: '消元与正负' },
+  { n: '卷九', slug: 'ch9', name: '勾股',   gist: '相似与测量' },
+];
+const his = [
+  { q: '连经典都是用来批改的，不是用来背诵的。', ref: 'ch1' },
+  { q: '查表与计算的分工，今天还在每个芯片里上演。', ref: 'ch2' },
+  { q: '公平从来不是平均。权重即秩序，秩序即制度。', ref: 'ch3' },
+  { q: '把 bug 留在正文，把原因写进注里，把修复留给未来。', ref: 'ch4' },
+  { q: '几何的正确性可以由无限细分来担保。', ref: 'ch5' },
+  { q: '目标函数这个词九章没有，思想九章有。', ref: 'ch6' },
+  { q: '一切数值方法都是假设—比较—修正的循环。', ref: 'ch7' },
+  { q: '列即向量，消元即变换。', ref: 'ch8' },
+  { q: '测量可以不用角。', ref: 'ch9' },
+];
+const refName: Record<string, string> = Object.fromEntries(chapters.map((c) => [c.slug, c.name]));
+---
+<Base title="九章算术 · 九卷精读" description="《九章算术》刘徽注本逐卷读书笔记九篇——原句引文、今式对照、个人联想并陈：方田、粟米、衰分、少广、商功、均输、盈不足、方程、勾股。">
+  <Header current="reading" />
+  <main class="jzs">
+    <header class="head">
+      <div class="crumb"><a href="/">CRURANIA</a> / 读书笔记</div>
+      <h1>九章算术 <span class="en">NINE CHAPTERS ON THE MATHEMATICAL ART</span></h1>
+      <p class="lede">
+        中国古代算学的正典，九章二百四十六问：起于田亩，终于勾股，覆盖了一个农业帝国全部的计算需求。
+        晋刘徽注之，直以刀尺勘误经典。此专题逐卷为读，每卷一篇，以<b>原句、今式、联想</b>并陈——
+        引文出原典，公式用今式，联想入个人的经验。九卷读罢，收在"先记着，往下读"。
+      </p>
+      <div class="stats">
+        <span><b>246</b> 问</span>
+        <span><b>九卷</b></span>
+        <span>底本 <b>刘徽注</b></span>
+        <span>并法 <b>原句 · 今式 · 联想</b></span>
+      </div>
+    </header>
+
+    <section class="grid-wrap" aria-label="九卷目录">
+      <div class="grid">
+        {chapters.map((c) => (
+          <a class="cell" href={`/reading/jiuzhang-${c.slug}/`}>
+            <span class="n">{c.n}</span>
+            <span class="t">{c.name}</span>
+            <span class="d">{c.gist}</span>
+          </a>
+        ))}
+      </div>
+      <div class="legend">
+        <span>三三相间 · 由地及天</span>
+        <span class="hint">方田 → 勾股 · 一卷一格</span>
+      </div>
+    </section>
+
+    <section class="his">
+      <h2>他的句子 <span class="en">FROM THE NOTES</span></h2>
+      <div class="quotes">
+        {his.map((h) => (
+          <a class="q" href={`/reading/jiuzhang-${h.ref}/`}>
+            <blockquote>{h.q}</blockquote>
+            <span class="ref">{refName[h.ref]} →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="rel">
+      <h2>相关专题</h2>
+      <a class="rel-row" href="/reading/daodejing/">
+        <span class="t">道德经 · 八十一章精读</span>
+        <span class="d">王弼本，好改惑并读 →</span>
+      </a>
+      <a class="rel-row" href="/reading/guiguzi/">
+        <span class="t">鬼谷子 · 纵横学知识图谱</span>
+        <span class="d">十五篇力导向图谱 →</span>
+      </a>
+      <a class="rel-row" href="/reading/">
+        <span class="t">全部读书笔记</span>
+        <span class="d">书架 →</span>
+      </a>
+    </section>
+  </main>
+  <Footer editUrl="https://github.com/bconnect/crurania/edit/main/src/pages/reading/jiuzhang.astro" />
+</Base>
+
+<style>
+  .jzs { max-width: 72rem; margin: 0 auto; padding: 3rem 1.5rem 5rem; }
+  .crumb { font-family: var(--mono); font-size: .72rem; letter-spacing: .12em; color: var(--gray); margin-bottom: 1.25rem; }
+  .crumb a { color: inherit; text-decoration: none; border-bottom: 1px solid var(--line); }
+  .crumb a:hover { color: var(--dawn); border-color: var(--dawn); }
+  .head h1 { font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; letter-spacing: .04em; }
+  .head .en { display: block; font-family: var(--mono); font-size: .78rem; font-weight: 400; letter-spacing: .3em; color: var(--dawn); margin-top: .6rem; }
+  .lede { max-width: 46rem; margin-top: 1.5rem; font-size: .95rem; line-height: 1.9; color: var(--ink); }
+  .lede b { color: var(--dawn); font-weight: 600; }
+  .stats { display: flex; flex-wrap: wrap; gap: .6rem 2.2rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: .78rem; color: var(--gray); letter-spacing: .08em; }
+  .stats b { color: var(--ink); font-weight: 600; }
+
+  .grid-wrap { margin-top: 3rem; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .cell {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem;
+    aspect-ratio: 16/9; border: 1px solid var(--line); background: var(--paper);
+    text-decoration: none; transition: background .15s, border-color .15s;
+  }
+  .cell .n { font-family: var(--mono); font-size: .66rem; letter-spacing: .22em; color: var(--gray); }
+  .cell .t { font-family: var(--serif); font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 700; color: var(--ink); }
+  .cell .d { font-size: .74rem; color: var(--gray); letter-spacing: .1em; }
+  .cell:hover { background: var(--ink); border-color: var(--ink); }
+  .cell:hover .n, .cell:hover .t, .cell:hover .d { color: var(--paper); }
+  .legend { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 1rem; font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--gray); }
+  .legend .hint { margin-left: auto; }
+
+  .his { margin-top: 4rem; }
+  .his h2, .rel h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.2rem; }
+  .his .en { font-family: var(--mono); font-size: .68rem; font-weight: 400; letter-spacing: .25em; color: var(--gray); margin-left: .8rem; }
+  .quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .q { display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; background: var(--paper); padding: 1.4rem 1.3rem; text-decoration: none; transition: background .15s; }
+  .q:hover { background: color-mix(in srgb, var(--dawn) 7%, var(--paper)); }
+  .q blockquote { font-family: var(--serif); font-size: 1.02rem; line-height: 1.8; color: var(--ink); }
+  .q .ref { font-family: var(--mono); font-size: .7rem; letter-spacing: .15em; color: var(--dawn); }
+
+  .rel { margin-top: 4rem; }
+  .rel-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem .2rem; border-top: 1px solid var(--line); text-decoration: none; transition: padding .15s; }
+  .rel-row:last-child { border-bottom: 1px solid var(--line); }
+  .rel-row:hover { padding-left: .7rem; }
+  .rel-row .t { font-family: var(--serif); font-weight: 600; color: var(--ink); }
+  .rel-row .d { font-family: var(--mono); font-size: .72rem; letter-spacing: .1em; color: var(--gray); }
+  .rel-row:hover .t { color: var(--dawn); }
+
+  @media (max-width: 34rem) {
+    .grid { gap: 3px; }
+    .cell { aspect-ratio: 1.4/1; }
+    .cell .d { display: none; }
+    .legend .hint { display: none; }
+  }
+</style>

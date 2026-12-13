@@ -3,15 +3,16 @@
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import { render } from 'astro:content';
-const { entry, section, zh } = Astro.props;
+const { entry, section, zh, nav, crumbs, editSection } = Astro.props;
+const crumbList = crumbs ?? [{ href: `/${section}`, zh }];
 const { Content } = await render(entry);
 const d = entry.data;
 const fmt = (date?: Date) => date ? `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, '0')}.${String(date.getDate()).padStart(2, '0')}` : '';
 ---
-<Header current={section} />
+<Header current={nav ?? section} />
 <article>
   <header class="art-head">
-    <div class="crumb"><a href="/">CRURANIA</a> / <a href={`/${section}`}>{zh}</a></div>
+    <div class="crumb"><a href="/">CRURANIA</a>{crumbList.map((c) => (<> / <a href={c.href}>{c.zh}</a></>))}</div>
     <h1>{d.title ?? d.book}</h1>
     <div class="meta">
       {d.date && <span>{fmt(d.date)}</span>}
@@ -27,7 +28,7 @@ const fmt = (date?: Date) => date ? `${date.getFullYear()}.${String(date.getMont
     <Content />
   </div>
 </article>
-<Footer editUrl={`https://github.com/bconnect/crurania/edit/main/src/content/${section}/${entry.id}.md`} />
+<Footer editUrl={`https://github.com/bconnect/crurania/edit/main/src/content/${editSection ?? section}/${entry.id}.md`} />
 
 <style>
   .art-head { padding: 72px 48px 40px; max-width: 40em; margin: 0 auto; }

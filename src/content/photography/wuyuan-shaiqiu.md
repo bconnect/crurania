@@ -104,4 +104,4 @@ tags: [婺源, 篁岭, 秋天, 徽州, 晒秋]
 
 ---
 
-同是徽州，见 [牛形的村子](/photography/hongcun-autumn/)（宏村）、[金色秋天](/photography/tachuan-autumn/)（塔川）、[土屋山乡](/photography/yangchan-tulou/)（阳产土楼）。婺源离它们不过百余里，算同乡。
+同是徽州，见 [牛形的村子](/travel/suzhou/photos/hongcun-autumn/)（宏村）、[金色秋天](/travel/suzhou/photos/tachuan-autumn/)（塔川）、[土屋山乡](/travel/suzhou/photos/yangchan-tulou/)（阳产土楼）。婺源离它们不过百余里，算同乡。

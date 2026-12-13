@@ -85,4 +85,4 @@ tags: [皖南, 土楼, 徽州, 晒秋]
 
 ---
 
-同是徽州晒秋，见 [牛形的村子](/photography/hongcun-autumn/)；同季的塔川稻田，见 [金色秋天](/photography/tachuan-autumn/)。
+同是徽州晒秋，见 [牛形的村子](/travel/suzhou/photos/hongcun-autumn/)；同季的塔川稻田，见 [金色秋天](/travel/suzhou/photos/tachuan-autumn/)。

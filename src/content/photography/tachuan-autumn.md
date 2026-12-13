@@ -106,4 +106,4 @@ tags: [皖南, 塔川, 秋天, 稻田]
 
 ---
 
-同季的宏村与阳产土楼，见 [牛形的村子](/photography/hongcun-autumn/)、[土屋山乡](/photography/yangchan-tulou/)。
+同季的宏村与阳产土楼，见 [牛形的村子](/travel/suzhou/photos/hongcun-autumn/)、[土屋山乡](/travel/suzhou/photos/yangchan-tulou/)。

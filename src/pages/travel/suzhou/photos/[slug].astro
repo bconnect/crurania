@@ -4,7 +4,7 @@ import Base from '../../../../layouts/Base.astro';
 import ArticlePage from '../../../../components/ArticlePage.astro';
 import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
-  const entries = (await getCollection('photography')).filter((e) => !e.data.draft);
+  const entries = (await getCollection('suzhou')).filter((e) => e.data.type === 'photo' && !e.data.draft);
   return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
@@ -15,7 +15,7 @@ const { entry } = Astro.props;
     section="photography"
     zh="摄 影"
     nav="travel"
-    editSection="photography"
+    editSection="suzhou"
     crumbs={[
       { href: '/travel/', zh: '旅游纪实' },
       { href: '/travel/suzhou/', zh: '苏州三日' },

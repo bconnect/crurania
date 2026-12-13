@@ -39,6 +39,12 @@
             "garden"
           ]
         },
+        "description": {
+          "type": "string"
+        },
+        "cover": {
+          "type": "string"
+        },
         "day": {
           "type": "integer"
         },

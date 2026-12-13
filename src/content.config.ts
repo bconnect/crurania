@@ -74,6 +74,8 @@ const suzhou = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/suzhou' }),
   schema: base({
     type: z.enum(['plan', 'note', 'photo', 'place', 'anecdote', 'figure', 'garden']),
+    description: z.string().optional(),    // photo 用：一句话描述
+    cover: z.string().optional(),          // photo 用：封面图
     day: z.number().int().optional(),      // note 用：第几天（1/2/3）
     garden: z.string().optional(),         // garden 用：园子 id（对应海报组件，如 zhuozhengyuan）
     location: z.string().optional(),       // place 用：所在区域，如 "东北街 · 古城"

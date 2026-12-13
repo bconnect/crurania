@@ -1,6 +1,7 @@
 ---
 title: 沧浪秋深
 date: 2026-12-01
+type: photo
 location: 苏州 · 沧浪亭
 description: 银杏正黄，枫叶正红，竹还是绿的。下午三点的光进了园子，就没打算走。
 tags: [苏州, 秋天, 园林, 光影]

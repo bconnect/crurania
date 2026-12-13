@@ -1,6 +1,7 @@
 ---
 title: 金色秋天
 date: 2026-12-01
+type: photo
 location: 皖南 · 黟县塔川
 description: 中国四大秋色里最小的一处——几十棵乌桕、一片稻田、一条穿村的路。小地方上榜，靠的是浓度。
 tags: [皖南, 塔川, 秋天, 稻田]
@@ -106,4 +107,4 @@ tags: [皖南, 塔川, 秋天, 稻田]
 
 ---
 
-同季的宏村与阳产土楼，见 [牛形的村子](/photography/hongcun-autumn/)、[土屋山乡](/photography/yangchan-tulou/)。
+同季的宏村与阳产土楼，见 [牛形的村子](/travel/suzhou/photos/photo-hongcun-autumn/)、[土屋山乡](/travel/suzhou/photos/photo-yangchan-tulou/)。

@@ -1,6 +1,7 @@
 ---
 title: 牛形的村子
 date: 2026-12-01
+type: photo
 location: 皖南 · 黟县宏村
 description: 山为牛头，水圳为牛肠，月沼是半只牛胃——怕盈则亏，所以只凿一半。全村九百年，按一头牛来建。
 tags: [皖南, 宏村, 秋天, 徽州, 水乡]
@@ -100,4 +101,4 @@ tags: [皖南, 宏村, 秋天, 徽州, 水乡]
 
 ---
 
-同是徽州晒秋，见 [土屋山乡](/photography/yangchan-tulou/)；同季的塔川稻田，见 [金色秋天](/photography/tachuan-autumn/)。
+同是徽州晒秋，见 [土屋山乡](/travel/suzhou/photos/photo-yangchan-tulou/)；同季的塔川稻田，见 [金色秋天](/travel/suzhou/photos/photo-tachuan-autumn/)。

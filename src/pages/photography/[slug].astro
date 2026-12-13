@@ -1,13 +1,20 @@
 ---
-import Base from '../../layouts/Base.astro';
-import ArticlePage from '../../components/ArticlePage.astro';
+/* 七组行程照片已迁入 苏州三日→照片；本路由为遗留链接跳转 */
 import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
-  const entries = (await getCollection('photography')).filter((e) => !e.data.draft);
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  const entries = (await getCollection('suzhou')).filter((e) => e.data.type === 'photo' && !e.data.draft);
+  return entries.map((e) => ({ params: { slug: e.id.replace(/^photo-/, '') } }));
 }
-const { entry } = Astro.props;
+const { slug } = Astro.params;
+const target = `/travel/suzhou/photos/photo-${slug}/`;
 ---
-<Base title={entry.data.title ?? '摄 影'}>
-  <ArticlePage entry={entry} section="photography" zh="摄 影" />
-</Base>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content={`0; url=${target}`}>
+<link rel="canonical" href={target}>
+<title>跳转中 · CRURANIA</title>
+</head>
+<body>本组照片已迁至 <a href={target}>苏州三日 · 照片</a>，正在跳转……</body>
+</html>

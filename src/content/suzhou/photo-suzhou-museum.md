@@ -1,6 +1,7 @@
 ---
 title: 贝聿铭苏州
 date: 2026-12-01
+type: photo
 location: 苏州 · 苏州博物馆
 description: 八十五岁的贝聿铭把粉墙黛瓦翻译成几何——白是底色，灰是骨架，光是笔墨。他称这座馆「我的小女儿」。
 tags: [苏州, 建筑, 贝聿铭, 博物馆]
@@ -76,4 +77,4 @@ tags: [苏州, 建筑, 贝聿铭, 博物馆]
 
 ---
 
-十一月也拍过沧浪亭的秋天，见 [沧浪秋深](/photography/canglang-autumn/)。
+十一月也拍过沧浪亭的秋天，见 [沧浪秋深](/travel/suzhou/photos/photo-canglang-autumn/)。

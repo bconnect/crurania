@@ -31,7 +31,7 @@ const isoByGarden: Record<string, any> = {
 };
 
 export async function getStaticPaths() {
-  const entries = (await getCollection('suzhou')).filter((e) => !e.data.draft);
+  const entries = (await getCollection('suzhou')).filter((e) => !e.data.draft && e.data.type !== 'photo');
   return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;

@@ -1,6 +1,7 @@
 ---
 title: 晒秋婺源
 date: 2026-12-02
+type: photo
 location: 江西婺源 · 篁岭
 description: 地无三尺平，村子挂在山崖上——秋收没处摊，就架在半空晒。辣椒先红，柿子后黄，秋天在篁岭是摊开来给大家看的。
 tags: [婺源, 篁岭, 秋天, 徽州, 晒秋]
@@ -104,4 +105,4 @@ tags: [婺源, 篁岭, 秋天, 徽州, 晒秋]
 
 ---
 
-同是徽州，见 [牛形的村子](/photography/hongcun-autumn/)（宏村）、[金色秋天](/photography/tachuan-autumn/)（塔川）、[土屋山乡](/photography/yangchan-tulou/)（阳产土楼）。婺源离它们不过百余里，算同乡。
+同是徽州，见 [牛形的村子](/travel/suzhou/photos/photo-hongcun-autumn/)（宏村）、[金色秋天](/travel/suzhou/photos/photo-tachuan-autumn/)（塔川）、[土屋山乡](/travel/suzhou/photos/photo-yangchan-tulou/)（阳产土楼）。婺源离它们不过百余里，算同乡。

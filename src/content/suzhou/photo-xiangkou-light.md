@@ -1,6 +1,7 @@
 ---
 title: 巷口光影
 date: 2026-10-20
+type: photo
 location: 上海 · 法租界
 description: 下午四点的斜光穿过梧桐叶，在墙上写字。
 tags: [街拍, 光影]

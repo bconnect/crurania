@@ -1,6 +1,7 @@
 ---
 title: 土屋山乡
 date: 2026-12-01
+type: photo
 location: 皖南 · 歙县阳产
 description: 郑姓族人四百年前迁进深山，就地取红壤夯土成墙——山是土，房也是土，一整座村子从地里长出来。
 tags: [皖南, 土楼, 徽州, 晒秋]
@@ -85,4 +86,4 @@ tags: [皖南, 土楼, 徽州, 晒秋]
 
 ---
 
-同是徽州晒秋，见 [牛形的村子](/photography/hongcun-autumn/)；同季的塔川稻田，见 [金色秋天](/photography/tachuan-autumn/)。
+同是徽州晒秋，见 [牛形的村子](/travel/suzhou/photos/photo-hongcun-autumn/)；同季的塔川稻田，见 [金色秋天](/travel/suzhou/photos/photo-tachuan-autumn/)。

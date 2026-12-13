@@ -57,7 +57,6 @@ tags: [皖南, 塔川, 秋天, 稻田]
 </figure>
 
 <figure>
-<img src="images-none" alt="占位" style="display:none">
 </figure>
 
 <figure>

@@ -1,20 +1,23 @@
 ---
-/* 七组行程照片已迁入 苏州三日→照片；本路由为遗留链接跳转 */
+/* 「摄影」板块文章页（真实帖子走 ArticlePage）+ 已迁苏州的七组旧址跳转 */
+import Base from '../../layouts/Base.astro';
+import ArticlePage from '../../components/ArticlePage.astro';
+import LegacyRedirect from '../travel/suzhou/photos/_LegacyRedirect.astro';
 import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
-  const entries = (await getCollection('suzhou')).filter((e) => e.data.type === 'photo' && !e.data.draft);
-  return entries.map((e) => ({ params: { slug: e.id.replace(/^photo-/, '') } }));
+  const posts = (await getCollection('photography')).filter((e) => !e.data.draft);
+  const moved = (await getCollection('suzhou')).filter((e) => e.data.type === 'photo' && !e.data.draft);
+  return [
+    ...posts.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
+    ...moved.map((e) => ({ params: { slug: e.id.replace(/^photo-/, '') }, props: { entry: null, target: `/travel/suzhou/photos/${e.id}/` } })),
+  ];
 }
-const { slug } = Astro.params;
-const target = `/travel/suzhou/photos/photo-${slug}/`;
+const { entry, target } = Astro.props;
 ---
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta http-equiv="refresh" content={`0; url=${target}`}>
-<link rel="canonical" href={target}>
-<title>跳转中 · CRURANIA</title>
-</head>
-<body>本组照片已迁至 <a href={target}>苏州三日 · 照片</a>，正在跳转……</body>
-</html>
+{entry ? (
+  <Base title={entry.data.title ?? '摄 影'}>
+    <ArticlePage entry={entry} section="photography" zh="摄 影" />
+  </Base>
+) : (
+  <LegacyRedirect target={target} />
+)}

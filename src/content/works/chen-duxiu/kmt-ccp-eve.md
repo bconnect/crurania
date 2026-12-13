@@ -1,7 +1,7 @@
 ---
 title: 「国共合作的前夜（1922—1924）」
 date: 2026-12-13
-medium: 陈独秀专题 · 创建两党
+medium: 陈独秀专题 · 与国民党
 year: 2026
 description: 1921年建党至1924年国民党一大之间的两年半：从"四·六信件"的抵制、西湖会议的服从，到中共三大的决定——陈独秀与国共合作体制的确立。
 tags: [历史, 陈独秀]
@@ -39,4 +39,4 @@ tags: [历史, 陈独秀]
 1924 年 1 月 20 日，国民党一大在广州开幕，国共合作体制正式确立（详见本专题《国民党一大》一篇）。回望这两年半：陈独秀并非党内合作的思想信徒，他是以组织纪律服从了国际的决断——这一"主权让渡"的隐患，三年后在武汉与上海的腥风血雨中总爆发。他晚年反思"接受国际领导"的得失，源头亦可追溯至此。
 
 <div style="margin:40px 0 0;padding:22px 26px;border:1px dashed var(--line);background:color-mix(in srgb, var(--dawn) 4%, var(--paper));display:flex;align-items:baseline;gap:14px;"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dawn);">视频解说</span><span style="font-family:var(--serif);font-size:14px;color:var(--gray);">制作中 · 上线后补入</span></div>
-<div style="display:flex;justify-content:space-between;gap:16px;margin:56px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;"><a href="/works/chen-duxiu/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">← 专题总览</a><span style="margin-left:auto;display:flex;gap:20px;"><a href="/works/chen-duxiu/kmt-reorg/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">陈独秀与国民党改组</a><a href="/works/chen-duxiu/kmt-first-congress/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">国民党一大</a></span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;margin:56px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;"><a href="/works/chen-duxiu/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">← 专题总览</a><span style="margin-left:auto;display:flex;gap:20px;"><a href="/works/chen-duxiu/with-kmt/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">与国民党</a><a href="/works/chen-duxiu/kmt-reorg/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">陈独秀与国民党改组</a><a href="/works/chen-duxiu/kmt-first-congress/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">国民党一大</a></span></div>

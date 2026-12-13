@@ -1,7 +1,7 @@
 ---
 title: 「陈独秀与国民党改组」
 date: 2026-12-13
-medium: 陈独秀专题 · 创建两党
+medium: 陈独秀专题 · 与国民党
 year: 2026
 description: 陈独秀深度参与国民党改组的制度设计：草拟《国民党改组计划》、对党章提出具体修改意见。
 tags: [历史, 陈独秀]
@@ -25,4 +25,4 @@ tags: [历史, 陈独秀]
 
 （注：关于《国民党党章》正式文本的具体起草人姓名，现有资料中未作专门交代，仅提到改组具体工作由1923年10月设立的国民党临时中央执行委员会负责推进。）
 <div style="margin:40px 0 0;padding:22px 26px;border:1px dashed var(--line);background:color-mix(in srgb, var(--dawn) 4%, var(--paper));display:flex;align-items:baseline;gap:14px;"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dawn);">视频解说</span><span style="font-family:var(--serif);font-size:14px;color:var(--gray);">制作中 · 上线后补入</span></div>
-<div style="display:flex;justify-content:space-between;gap:16px;margin:56px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;"><a href="/works/chen-duxiu/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">← 专题总览</a><span style="margin-left:auto;display:flex;gap:20px;"><a href="/works/chen-duxiu/kmt-first-congress/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">国民党一大</a></span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;margin:56px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;"><a href="/works/chen-duxiu/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">← 专题总览</a><span style="margin-left:auto;display:flex;gap:20px;"><a href="/works/chen-duxiu/with-kmt/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">与国民党</a><a href="/works/chen-duxiu/kmt-ccp-eve/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">国共合作的前夜</a><a href="/works/chen-duxiu/kmt-first-congress/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">国民党一大</a></span></div>

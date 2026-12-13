@@ -1,7 +1,7 @@
 ---
 title: 「国民党一大」
 date: 2026-12-13
-medium: 陈独秀专题 · 创建两党
+medium: 陈独秀专题 · 与国民党
 year: 2026
 description: 1924年国民党一大：陈独秀及中共中央在改组设计、舆论护航与人事布局上的核心推动作用。
 tags: [历史, 陈独秀]
@@ -62,4 +62,4 @@ tags: [历史, 陈独秀]
 国民党"一大"虽然确立了国共合作，但仅仅半年后（1924年6月）便因"党团"小册子曝光而爆发邓泽如、谢持、张继等人的弹劾案，甚至连孙中山也一度站在右派一边压制中共
 9,
 <div style="margin:40px 0 0;padding:22px 26px;border:1px dashed var(--line);background:color-mix(in srgb, var(--dawn) 4%, var(--paper));display:flex;align-items:baseline;gap:14px;"><span style="font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--dawn);">视频解说</span><span style="font-family:var(--serif);font-size:14px;color:var(--gray);">制作中 · 上线后补入</span></div>
-<div style="display:flex;justify-content:space-between;gap:16px;margin:56px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;"><a href="/works/chen-duxiu/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">← 专题总览</a><span style="margin-left:auto;display:flex;gap:20px;"><a href="/works/chen-duxiu/kmt-reorg/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">陈独秀与国民党改组</a></span></div>
+<div style="display:flex;justify-content:space-between;gap:16px;margin:56px 0 8px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;"><a href="/works/chen-duxiu/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">← 专题总览</a><span style="margin-left:auto;display:flex;gap:20px;"><a href="/works/chen-duxiu/with-kmt/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">与国民党</a><a href="/works/chen-duxiu/kmt-ccp-eve/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">国共合作的前夜</a><a href="/works/chen-duxiu/kmt-reorg/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">陈独秀与国民党改组</a></span></div>

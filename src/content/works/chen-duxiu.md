@@ -58,7 +58,7 @@ tags: [历史, 陈独秀, 新文化运动]
 
 ## 专项模块
 
-四组专论，陆续补入。
+三组专论，陆续补入。
 
 <div style="display:grid;gap:14px;margin:28px 0;">
   <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px solid var(--line);background:var(--paper);">
@@ -71,7 +71,12 @@ tags: [历史, 陈独秀, 新文化运动]
   </div>
   <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px solid var(--line);background:var(--paper);">
     <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">与国民党</b>
-    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">拒不入盟的友军 · 党内合作 · 决裂 · 不合作</span>
+    <span style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="/works/chen-duxiu/with-kmt/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《与国民党》</a>
+      <a href="/works/chen-duxiu/kmt-ccp-eve/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《国共合作的前夜》</a>
+      <a href="/works/chen-duxiu/kmt-reorg/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《陈独秀与国民党改组》</a>
+      <a href="/works/chen-duxiu/kmt-first-congress/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《国民党一大》</a>
+    </span>
     <a href="/works/chen-duxiu/with-kmt/" style="margin-left:auto;font-size:18px;color:#b03a2e;text-decoration:none;">→</a>
   </div>
   <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px solid var(--line);background:var(--paper);">
@@ -81,15 +86,6 @@ tags: [历史, 陈独秀, 新文化运动]
       <a href="/works/chen-duxiu/shanghai-choice/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《上海抉择》</a>
     </span>
     <a href="/works/chen-duxiu/shanghai-uprisings/" style="margin-left:auto;font-size:18px;color:#b03a2e;text-decoration:none;">→</a>
-  </div>
-  <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px solid var(--line);background:var(--paper);">
-    <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">创建两党</b>
-    <span style="font-family:var(--mono);font-size:11px;letter-spacing:.12em;display:flex;gap:16px;flex-wrap:wrap;">
-      <a href="/works/chen-duxiu/kmt-ccp-eve/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《国共合作的前夜》</a>
-      <a href="/works/chen-duxiu/kmt-reorg/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《陈独秀与国民党改组》</a>
-      <a href="/works/chen-duxiu/kmt-first-congress/" style="color:var(--gray);text-decoration:none;border-bottom:1px solid var(--line);">《国民党一大》</a>
-    </span>
-    <a href="/works/chen-duxiu/kmt-ccp-eve/" style="margin-left:auto;font-size:18px;color:#b03a2e;text-decoration:none;">→</a>
   </div>
 </div>
 

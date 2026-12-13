@@ -63,6 +63,23 @@ const refName: Record<string, string> = Object.fromEntries(chapters.map((c) => [
       </div>
     </section>
 
+    <section class="tis">
+      <h2>二百四十六问 · 今解 <span class="en">PROBLEM BY PROBLEM</span></h2>
+      <p class="note">原题照录、答术从原书，「解」为今式演算——底本四部丛刊影宋本。</p>
+      <a class="rel-row" href="/reading/jiuzhang-ch1-ti/">
+        <span class="t">卷一 · 方田 三十八题今解</span>
+        <span class="d">38/38 完成 →</span>
+      </a>
+      <a class="rel-row" href="/reading/jiuzhang-ch2-ti/">
+        <span class="t">卷二 · 粟米 四十六题今解</span>
+        <span class="d">46/46 完成 →</span>
+      </a>
+      <div class="rel-row pending">
+        <span class="t">卷三至卷九 · 一百六十二题今解</span>
+        <span class="d">撰写中</span>
+      </div>
+    </section>
+
     <section class="his">
       <h2>他的句子 <span class="en">FROM THE NOTES</span></h2>
       <div class="quotes">
@@ -122,6 +139,14 @@ const refName: Record<string, string> = Object.fromEntries(chapters.map((c) => [
   .legend .hint { margin-left: auto; }
 
   .his { margin-top: 4rem; }
+  .tis { margin-top: 4rem; }
+  .tis h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; margin-bottom: .5rem; }
+  .tis .en { font-family: var(--mono); font-size: .68rem; font-weight: 400; letter-spacing: .25em; color: var(--gray); margin-left: .8rem; }
+  .tis .note { font-size: .82rem; color: var(--gray); margin-bottom: 1.2rem; letter-spacing: .05em; }
+  .tis .rel-row { margin-top: 0; }
+  .tis .pending { cursor: default; }
+  .tis .pending:hover { padding-left: .2rem; }
+  .tis .pending .t { color: var(--gray); font-weight: 500; }
   .his h2, .rel h2 { font-family: var(--serif); font-size: 1.3rem; font-weight: 700; margin-bottom: 1.2rem; }
   .his .en { font-family: var(--mono); font-size: .68rem; font-weight: 400; letter-spacing: .25em; color: var(--gray); margin-left: .8rem; }
   .quotes { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }

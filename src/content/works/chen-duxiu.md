@@ -56,4 +56,27 @@ tags: [历史, 陈独秀, 新文化运动]
   </a>
 </div>
 
+## 专项模块
+
+四组专论，陆续补入。
+
+<div style="display:grid;gap:14px;margin:28px 0;">
+  <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px dashed var(--line);">
+    <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">与共产国际</b>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">《与列宁》 · 《与斯大林》 —— 整理中</span>
+  </div>
+  <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px dashed var(--line);">
+    <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">与国民党</b>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">整理中</span>
+  </div>
+  <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px dashed var(--line);">
+    <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">三次武装暴动</b>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">整理中</span>
+  </div>
+  <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px dashed var(--line);">
+    <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">创建两党</b>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">整理中</span>
+  </div>
+</div>
+
 <p style="font-family:var(--mono);font-size:11px;letter-spacing:.15em;color:var(--gray);margin-top:32px;">文 / 朱曦 · 每阶附视频解说（制作中） · 参考：唐宝林《陈独秀全传》《陈独秀年谱》（与林茂生合编）、贾兴权《陈独秀传》、朱文华《终身的反对派：陈独秀评传》、《陈独秀研究动态》（唐宝林主编，第 1–39 期）</p>

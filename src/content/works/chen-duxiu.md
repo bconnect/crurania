@@ -78,7 +78,7 @@ tags: [历史, 陈独秀, 新文化运动]
   </a>
   <a href="/works/chen-duxiu/kmt-reorg/" style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:inherit;">
     <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">创建两党</b>
-    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">《陈独秀与国民党改组》 · 《国民党一大》</span>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">《国共合作的前夜》 · 《陈独秀与国民党改组》 · 《国民党一大》</span>
     <span style="margin-left:auto;font-size:18px;color:#b03a2e;">→</span>
   </a>
 </div>

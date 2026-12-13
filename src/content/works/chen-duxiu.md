@@ -71,10 +71,11 @@ tags: [历史, 陈独秀, 新文化运动]
     <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">拒不入盟的友军 · 党内合作 · 决裂 · 不合作</span>
     <span style="margin-left:auto;font-size:18px;color:#b03a2e;">→</span>
   </a>
-  <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px dashed var(--line);">
+  <a href="/works/chen-duxiu/shanghai-uprisings/" style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px solid var(--line);background:var(--paper);text-decoration:none;color:inherit;">
     <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">三次武装暴动</b>
-    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">整理中</span>
-  </div>
+    <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">《上海三次暴动》 · 《上海抉择》</span>
+    <span style="margin-left:auto;font-size:18px;color:#b03a2e;">→</span>
+  </a>
   <div style="display:flex;align-items:baseline;gap:20px;padding:20px 24px;border:1px dashed var(--line);">
     <b style="font-family:var(--serif);font-size:18px;letter-spacing:.06em;flex:none;">创建两党</b>
     <span style="font-family:var(--mono);font-size:11px;color:var(--gray);letter-spacing:.12em;">整理中</span>

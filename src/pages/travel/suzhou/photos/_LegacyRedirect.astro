@@ -1,0 +1,13 @@
+---
+const { target } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="refresh" content={`0; url=${target}`}>
+<link rel="canonical" href={target}>
+<title>跳转中 · CRURANIA</title>
+</head>
+<body>本组照片现址 <a href={target}>苏州三日 · 照片</a>，正在跳转……</body>
+</html>

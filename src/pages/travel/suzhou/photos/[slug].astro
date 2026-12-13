@@ -1,25 +1,34 @@
 ---
-/* 苏州专题 · 照片 —— 行程照片在苏州三日墙内的一套路由（与「摄影」板块并存，双路由） */
+/* 苏州专题 · 照片文章页 —— 正式地址 /travel/suzhou/photos/photo-{slug}/；
+   另为遗留地址 /travel/suzhou/photos/{slug}/（双路由时期缓存页）生成跳转 */
 import Base from '../../../../layouts/Base.astro';
 import ArticlePage from '../../../../components/ArticlePage.astro';
+import LegacyRedirect from './_LegacyRedirect.astro';
 import { getCollection } from 'astro:content';
 export async function getStaticPaths() {
   const entries = (await getCollection('suzhou')).filter((e) => e.data.type === 'photo' && !e.data.draft);
-  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return [
+    ...entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } })),
+    ...entries.map((entry) => ({ params: { slug: entry.id.replace(/^photo-/, '') }, props: { entry: null, target: `/travel/suzhou/photos/${entry.id}/` } })),
+  ];
 }
-const { entry } = Astro.props;
+const { entry, target } = Astro.props;
 ---
-<Base title={entry.data.title ?? '照片'}>
-  <ArticlePage
-    entry={entry}
-    section="photography"
-    zh="摄 影"
-    nav="travel"
-    editSection="suzhou"
-    crumbs={[
-      { href: '/travel/', zh: '旅游纪实' },
-      { href: '/travel/suzhou/', zh: '苏州三日' },
-      { href: '/travel/suzhou/photos/', zh: '照片' },
-    ]}
-  />
-</Base>
+{entry ? (
+  <Base title={entry.data.title ?? '照片'}>
+    <ArticlePage
+      entry={entry}
+      section="photography"
+      zh="摄 影"
+      nav="travel"
+      editSection="suzhou"
+      crumbs={[
+        { href: '/travel/', zh: '旅游纪实' },
+        { href: '/travel/suzhou/', zh: '苏州三日' },
+        { href: '/travel/suzhou/photos/', zh: '照片' },
+      ]}
+    />
+  </Base>
+) : (
+  <LegacyRedirect target={target} />
+)}

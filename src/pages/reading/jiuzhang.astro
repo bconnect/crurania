@@ -5,15 +5,15 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 
 const chapters = [
-  { n: '卷一', slug: 'ch1', name: '方田',   gist: '面积与分数' },
-  { n: '卷二', slug: 'ch2', name: '粟米',   gist: '兑换与比例' },
-  { n: '卷三', slug: 'ch3', name: '衰分',   gist: '权重与分配' },
-  { n: '卷四', slug: 'ch4', name: '少广',   gist: '开方与极限' },
-  { n: '卷五', slug: 'ch5', name: '商功',   gist: '体积与工程' },
-  { n: '卷六', slug: 'ch6', name: '均输',   gist: '运输与优化' },
-  { n: '卷七', slug: 'ch7', name: '盈不足', gist: '假设与修正' },
-  { n: '卷八', slug: 'ch8', name: '方程',   gist: '消元与正负' },
-  { n: '卷九', slug: 'ch9', name: '勾股',   gist: '相似与测量' },
+  { n: '卷一', slug: 'ch1', name: '方田',   gist: '面积与分数', ti: '三十八' },
+  { n: '卷二', slug: 'ch2', name: '粟米',   gist: '兑换与比例', ti: '四十六' },
+  { n: '卷三', slug: 'ch3', name: '衰分',   gist: '权重与分配', ti: '二十' },
+  { n: '卷四', slug: 'ch4', name: '少广',   gist: '开方与极限', ti: '二十四' },
+  { n: '卷五', slug: 'ch5', name: '商功',   gist: '体积与工程', ti: '二十八' },
+  { n: '卷六', slug: 'ch6', name: '均输',   gist: '运输与优化', ti: '二十八' },
+  { n: '卷七', slug: 'ch7', name: '盈不足', gist: '假设与修正', ti: '二十' },
+  { n: '卷八', slug: 'ch8', name: '方程',   gist: '消元与正负', ti: '十八' },
+  { n: '卷九', slug: 'ch9', name: '勾股',   gist: '相似与测量', ti: '二十四' },
 ];
 const his = [
   { q: '连经典都是用来批改的，不是用来背诵的。', ref: 'ch1' },
@@ -66,18 +66,12 @@ const refName: Record<string, string> = Object.fromEntries(chapters.map((c) => [
     <section class="tis">
       <h2>二百四十六问 · 今解 <span class="en">PROBLEM BY PROBLEM</span></h2>
       <p class="note">原题照录、答术从原书，「解」为今式演算——底本四部丛刊影宋本。</p>
-      <a class="rel-row" href="/reading/jiuzhang-ch1-ti/">
-        <span class="t">卷一 · 方田 三十八题今解</span>
-        <span class="d">38/38 完成 →</span>
-      </a>
-      <a class="rel-row" href="/reading/jiuzhang-ch2-ti/">
-        <span class="t">卷二 · 粟米 四十六题今解</span>
-        <span class="d">46/46 完成 →</span>
-      </a>
-      <div class="rel-row pending">
-        <span class="t">卷三至卷九 · 一百六十二题今解</span>
-        <span class="d">撰写中</span>
-      </div>
+      {chapters.map((c) => (
+        <a class="rel-row" href={`/reading/jiuzhang-${c.slug}-ti/`}>
+          <span class="t">{c.n} · {c.name} {c.ti}题今解</span>
+          <span class="d">完成 →</span>
+        </a>
+      ))}
     </section>
 
     <section class="his">

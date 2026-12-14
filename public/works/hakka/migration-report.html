@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="broadsheet">
+  <title>“紫阳门第，沛国家声”——广东梅县隆文镇苏田村（旧传松口苏田）朱氏族群源流与迁徙考证长编</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,500..800;1,400..700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@400;600;700;900&family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces */
+      --background: #f7f3eb;
+      --surface-container-low: #efe8da;
+      --surface-container: #e6ddcc;
+      --surface-container-high: #ddd2be;
+
+      /* Ink */
+      --on-surface: #1a1817;
+      --on-surface-variant: #4d4845;
+
+      /* Rules */
+      --outline: #33302e;
+      --outline-variant: #cdc3b2;
+
+      /* Accents */
+      --primary: #990f3d;
+      --on-primary: #ffffff;
+      --primary-container: #f4dce2;
+      --on-primary-container: #6b0a2a;
+      --secondary: #0d7680;
+      --tertiary: #0f5499;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Map & chart surface tokens */
+      --map-ocean: #e4ebf0;
+      --map-land: #efe8da;
+      --map-land-active: #e6ddcc;
+      --map-border: #bfb5a4;
+      --primary-wash: #f9eef1;
+      --secondary-wash: #e5f1f2;
+      --tertiary-wash: #e7eef6;
+
+      /* Data series */
+      --data-1: #990f3d;
+      --data-2: #0d7680;
+      --data-3: #0f5499;
+      --data-4: #9a6312;
+      --data-context: #bfb5a4;
+
+      /* Semantic */
+      --positive: #0d7680;
+      --warning: #9a6312;
+      --focus: #990f3d;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif SC', 'Bitter', serif;
+      --font-body: 'Noto Serif SC', 'Source Serif 4', serif;
+      --font-label: 'Noto Sans SC', 'Source Sans 3', sans-serif;
+
+      /* Shape */
+      --rounded: 0;
+      --rounded-lg: 0;
+      --rounded-full: 0;
+
+      /* Style effects */
+      --rule-masthead: 3px double var(--on-surface);
+      --rule-ink: 1px solid var(--on-surface);
+      --rule-section: 2px solid var(--outline);
+      --rule-column: 1px solid var(--outline-variant);
+
+      /* Type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.38rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding: var(--space-lg) var(--space-xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      text-align: left;
+    }
+    h1 {
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.16;
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      margin-top: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    h3 {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.32;
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--rule-column);
+    }
+    h4 {
+      font-weight: 700;
+      font-size: 1.06rem;
+      line-height: 1.4;
+      margin-top: var(--space-lg);
+      margin-bottom: var(--space-xs);
+      color: var(--primary);
+    }
+    p {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 68ch;
+    }
+    .prose-wide p {
+      max-width: 72ch;
+    }
+    .lede {
+      font-size: clamp(1.1rem, 1.04rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 66ch;
+      margin-top: var(--space-md);
+      margin-bottom: 0;
+    }
+    strong { font-weight: 700; color: var(--on-surface); }
+    blockquote {
+      margin: var(--space-lg) 0;
+      padding: var(--space-md) var(--space-lg);
+      border-left: 3px solid var(--primary);
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      background-color: var(--surface-container-low);
+      max-width: 66ch;
+    }
+    blockquote p:last-child { margin-bottom: 0; }
+    .quote-cite {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+    ul, ol {
+      margin: 0 0 var(--space-md) 0;
+      padding-left: 1.4rem;
+      max-width: 66ch;
+    }
+    li { margin-bottom: var(--space-xs); }
+
+    /* Broadsheet Masthead */
+    .masthead-line {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-masthead);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .masthead-edition {
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .masthead {
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-sm);
+      display: inline-block;
+    }
+
+    /* Hairline columns */
+    .columns {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-md);
+    }
+    .columns > div {
+      border-left: var(--rule-column);
+      padding: var(--space-xs) var(--space-lg);
+      background: transparent;
+    }
+    .columns > div:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .columns > div:last-child {
+      padding-right: 0;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 1.2;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+    }
+
+    /* Navigation strip */
+    .toc-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-md);
+      padding-block: var(--space-sm);
+      border-bottom: var(--rule-column);
+      align-items: center;
+    }
+    .toc-title {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .toc-link {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-decoration: none;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .toc-link.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Sections */
+    .section-open {
+      border-top: var(--rule-section);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .section-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .tag {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--primary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .tag-teal {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: transparent;
+      padding: 0;
+      display: inline-block;
+    }
+    .tag-muted {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Editorial layout grid inside sections */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    .aside-column {
+      border-left: var(--rule-column);
+      padding-left: var(--space-lg);
+    }
+
+    /* Interactive panels */
+    .panel-box {
+      background-color: var(--surface-container-low);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding: var(--space-lg);
+      margin-block: var(--space-xl);
+    }
+    .panel-bare {
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      padding-block: var(--space-lg);
+      margin-block: var(--space-xl);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-column);
+    }
+    .panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .panel-sub {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0 0;
+      max-width: 65ch;
+    }
+
+    /* Controls & Forms */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      flex: 1 1 220px;
+    }
+    label.field-label {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    input[type="text"], select {
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      padding: 0.55rem 0.75rem;
+      min-height: 44px;
+      font-size: 0.95rem;
+      border-radius: var(--rounded);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select {
+      padding-right: 2rem;
+    }
+    input[type="text"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+    .btn {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background-color: var(--background);
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background-color: var(--surface-container);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-active {
+      background-color: var(--on-surface);
+      color: var(--background);
+      border-color: var(--on-surface);
+    }
+    .btn-active:hover {
+      background-color: var(--outline);
+    }
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-block: var(--space-md);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      vertical-align: bottom;
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--rule-column);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    tbody tr:last-child td {
+      border-bottom: var(--rule-ink);
+    }
+    tbody tr.highlight-row {
+      background-color: var(--primary-container);
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Village badge grid */
+    .village-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 1px;
+      background-color: var(--outline-variant);
+      border: 1px solid var(--outline-variant);
+      margin-top: var(--space-md);
+    }
+    .village-cell {
+      background-color: var(--background);
+      padding: 0.55rem 0.65rem;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2px;
+    }
+    .village-cell.is-target {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+    }
+    .village-cell.is-confusable {
+      background-color: var(--surface-container-low);
+      border-left: 3px solid var(--warning);
+    }
+    .village-note {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+    }
+    .village-cell.is-target .village-note {
+      color: var(--on-primary-container);
+    }
+
+    /* Map & Chart containers */
+    .map-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .map-frame {
+      width: 100%;
+      min-height: 440px;
+      background-color: var(--map-ocean);
+      border: 1px solid var(--outline);
+      position: relative;
+      overflow: hidden;
+    }
+    .map-frame svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .map-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      border-top: var(--rule-ink);
+    }
+    .stage-btn {
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: var(--rule-column);
+      padding: var(--space-sm) var(--space-sm);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-btn:hover {
+      background-color: var(--surface-container-low);
+    }
+    .stage-btn.active {
+      background-color: var(--primary-wash);
+      border-left: 3px solid var(--primary);
+      padding-left: calc(var(--space-sm) - 3px);
+    }
+    .stage-meta {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--primary);
+    }
+    .stage-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .stage-detail-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+    }
+
+    /* SVG Schematics & Stemma */
+    .schematic-box {
+      width: 100%;
+      min-height: 340px;
+      background-color: var(--background);
+      border: 1px solid var(--outline);
+      padding: var(--space-sm);
+      overflow-x: auto;
+    }
+    .chart-wrap {
+      width: 100%;
+      min-height: 360px;
+      position: relative;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-md);
+    }
+
+    /* Hypothesis & Checklist Cards (Hairline columns, not rounded boxes) */
+    .hypothesis-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      border-top: var(--rule-section);
+      border-bottom: var(--rule-ink);
+      margin-block: var(--space-lg);
+    }
+    .hypothesis-col {
+      padding: var(--space-md) var(--space-lg);
+      border-left: var(--rule-column);
+    }
+    .hypothesis-col:first-child {
+      border-left: 0;
+      padding-left: 0;
+    }
+    .hypothesis-col:last-child {
+      padding-right: 0;
+    }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm);
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 3px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+    .check-item-title {
+      font-weight: 700;
+      font-size: 0.94rem;
+      display: block;
+    }
+    .check-item-desc {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Couplet vertical / paired display */
+    .couplet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .couplet-card {
+      border-top: var(--rule-ink);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-md);
+      background-color: var(--background);
+    }
+    .couplet-lines {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .couplet-highlight {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    /* Collapsible details */
+    details.method-drawer {
+      border-top: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding-block: var(--space-sm);
+      margin-block: var(--space-md);
+    }
+    details.method-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+    details.method-drawer[open] summary {
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Callout notice */
+    .epistemic-note {
+      border-left: 4px solid var(--secondary);
+      background-color: var(--background);
+      border-top: var(--rule-column);
+      border-right: var(--rule-column);
+      border-bottom: var(--rule-column);
+      padding: var(--space-md);
+      margin-block: var(--space-md);
+    }
+
+    /* Reveal animation */
+    .reveal-block {
+      opacity: 1;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    /* Word-count & reading status ribbon */
+    .report-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding-block: var(--space-xs);
+      border-bottom: var(--rule-column);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Architectural plan frame */
+    .arch-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-md);
+    }
+    @media (max-width: 900px) {
+      .arch-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    footer {
+      border-top: var(--rule-masthead);
+      margin-top: var(--space-2xl);
+      padding-block: var(--space-xl);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    @media (max-width: 900px) {
+      .columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-md);
+      }
+      .columns > div {
+        border-left: 0;
+        padding: var(--space-xs) 0;
+        border-bottom: var(--rule-column);
+      }
+      .split-grid, .map-layout, .hypothesis-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .aside-column {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--rule-column);
+        padding-top: var(--space-md);
+      }
+      .hypothesis-col {
+        border-left: 0;
+        padding: var(--space-md) 0;
+        border-bottom: var(--rule-column);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+      }
+      .columns {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .panel-box {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header>
+      <div class="masthead-line">
+        <span>广东梅县客家朱氏宗支谱牒与迁徙历史考证长编</span>
+        <span class="masthead-edition">考源专号 · 依据笔记本十四宗实证资料编校 · 2026年12月</span>
+      </div>
+      <div class="masthead">
+        <span class="kicker">专题研究报告 · 地名沿革 / 世系溯源 / 郡望堂号 / 粤桂双向迁徙</span>
+        <h1>“紫阳门第，沛国家声”：广东梅县“松口镇苏田村”朱家大院（隆文镇苏溪村）朱氏族群历史与迁徙线路考证</h1>
+        <p class="lede">
+          系统梳理民间口传“梅县松口镇苏田村”与现行行政区划“梅县区隆文镇苏溪村（古苏田村）”的对应关系，打通“古徽州婺源紫阳朱熹—福建建阳与宁化—梅县松源葵坑—隆文苏田千四郎公”的跨省谱牒脉络，阐释“宗沛国公”与“出自江西婺源”的并行宗法传统，并严密考辨家谱中“朱九公”与“从广西入”所折射的粤东—赣南—广西双向回迁与合宗机制。
+        </p>
+      </div>
+
+      <!-- KEY FIGURES STRIP -->
+      <div class="columns" aria-label="核心考证坐标">
+        <div>
+          <div class="stat-label">地名区划核实</div>
+          <div class="stat-value">隆文镇苏溪村</div>
+          <div class="stat-delta">古称苏田村（今留苏田坪）；松口镇46辖区无苏田</div>
+        </div>
+        <div>
+          <div class="stat-label">核心谱系链条</div>
+          <div class="stat-value">4 省接力南迁</div>
+          <div class="stat-delta">徽州婺源 → 闽建阳/宁化 → 梅县松源 → 隆文苏田</div>
+        </div>
+        <div>
+          <div class="stat-label">二重宗支架构</div>
+          <div class="stat-value">沛国 × 紫阳</div>
+          <div class="stat-delta">远祖东周沛国公朱秺 ＋ 宋代先祖婺源朱熹</div>
+        </div>
+        <div>
+          <div class="stat-label">粤桂线索指向</div>
+          <div class="stat-value">回迁或同宗合宗</div>
+          <div class="stat-delta">千四郎后裔外迁桂省 ＋ 九公/茂九公支脉互证</div>
+        </div>
+      </div>
+
+      <!-- NAVIGATION STRIP -->
+      <nav class="toc-strip" aria-label="报告章节导航">
+        <span class="toc-title">全编目次：</span>
+        <a class="toc-link" href="#chap-1">一、地名与区划考</a>
+        <a class="toc-link" href="#chap-2">二、婺源南迁谱系</a>
+        <a class="toc-link" href="#chap-3">三、沛国公与堂号</a>
+        <a class="toc-link" href="#chap-4">四、朱九公与从广西入</a>
+        <a class="toc-link" href="#chap-5">五、大宅形制与家风</a>
+        <a class="toc-link" href="#chap-6">六、考证方法与文献录</a>
+      </nav>
+    </header>
+
+    <!-- EXECUTIVE PRELUDE -->
+    <section aria-labelledby="prelude-title" class="prose-wide">
+      <span class="section-label">引言与问题缘起</span>
+      <h2 id="prelude-title">一纸家谱背后的四重历史提问</h2>
+      <p>
+        在粤东梅州客家人的家族口传与纸本家谱记忆中，往往凝结着数百年甚至上千年的跨省迁徙轨迹，但也常因历代行政区划调整、方言同音转写、避讳更名与分支回流，形成看似矛盾、实则严丝合缝的“历史叠影”。本次考证所围绕的核心对象——族人记忆中的广东梅县“松口镇苏田村”朱家大院（祖屋），同时伴随四条高度具体却又各自指向不同时空维度的家族谱系线索：其一为“位于松口镇苏田村”；其二为“客家人出自江西婺源”；其三为家谱中赫然书写的宗“沛国公”；其四为谱载中带有“朱九公”及“从广西入”字样。
+      </p>
+      <p>
+        对于初次翻阅旧谱的后裔而言，这四条线索极易引发困惑：翻检今日广东省梅州市梅县区松口镇的行政村名录，遍寻不获“苏田村”之名；既然家族世居岭南粤东梅县，“江西婺源”之说是否属于泛泛攀附；若奉江西婺源朱熹为先祖，为何家谱又写作宗“沛国公”（发源于江苏沛县）；而梅州向来是向广西、四川、南洋输出人口的客家祖地，家谱中何以出现“从广西入”与“朱九公”这样看似逆向的迁徙记载？
+      </p>
+      <p>
+        依据笔记本中已经汇集的十四宗方志建制、谱牒目录、地方文史报道、客家宗祠楹联集及粤桂朱氏源流资料，本报告逐层剥离地名、世系、郡望与迁徙四个维度的历史层积。考证表明，上述四条线索并非互相抵牾，而是共同指向一座清晰可辨的历史坐标：<strong>今日广东省梅州市梅县区隆文镇苏溪村（历史上长期称“苏田村”）之千四郎公朱氏支脉，及其清代以来在粤东、赣南与广西之间双向往返的宗族网络。</strong>
+      </p>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section id="chap-1" class="section-open prose-wide">
+      <span class="section-label">第一章 · 空间与建制实证</span>
+      <h2>地名迷雾与区划沿革：从“松口镇苏田村”到“隆文镇苏溪村”</h2>
+
+      <div class="split-grid">
+        <div>
+          <h3>一、松口镇现行辖区排查与“苏田村”之消极排除</h3>
+          <p>
+            在史学与地理考证中，判断一条民间口传地名的真实归属，首要步骤是进行“消极证据排除”，即核查所指称行政区划的现行及历史建制全表。根据维基百科《松口镇》条目及博雅地名网《梅县区松口镇行政村名录》提供的完整建制清单，松口镇地处梅州市梅县区东北部（地理坐标为北纬 24°30′11″、东经 116°24′17″），自历史上的松口、松东、松南三镇合并后，成为梅县区地域最为辽阔的第一大镇，总面积达 328.6 平方公里，常住居民人口 6.9 万人，同时也是国家文物局公布的中国历史文化名镇之一。
+          </p>
+          <p>
+            然而，逐一核对松口镇下辖的 46 个村级区划单位——包括 5 个居民社区（繁荣社区、光明社区、爱群社区、松南圩镇社区、松东圩镇社区）以及 41 个行政村（镇郊村、大塘村、大力村、石盘村、寺坑村、下坪村、到车村、梅教村、盘龙村、洋坑村、山口村、泰东村、车田村、大涧村、官坪村、铜琶村、松郊村、蓬下村、南下村、南上村、圳头村、大黄村、小黄村、横东村、横西村、梓育村、德化村、四社村、径寨村、蓬上村、桃宝村、介溪村、中江村、涧田村、富坑村、下井村、中井村、上井村、三塔村、上畲村、中畲村）——可以得出完全确定的事实：<strong>松口镇现行建制村及已合并的松东、松南旧辖区中，均不存在名为“苏田村”的行政村。</strong>
+          </p>
+
+          <h3>二、毗邻隆文镇（旧称龙牙堡）的精准定位：苏溪村即古苏田村</h3>
+          <p>
+            将检索半径从松口镇向东北方向推展至紧邻乡镇，地名谜团随即迎刃而解。紧贴松口镇东北侧的<strong>梅县区隆文镇</strong>，历史上旧称“龙牙堡”，位于梅县区东北 70 多公里处，全镇总面积 114.3 平方公里，常住居民人口约 2.4 万人（2006 年全镇工农业总产值 2.3 亿元）。隆文镇现辖 1 个居民委员会（隆文居民委员会）及 14 个行政村，依次为：木寨村、江上村、横坑村、三坑村、<strong>苏溪村</strong>、文普村、卢溪村、檀江村、梅州村、村东村、横庄村、联坑村、岩前村、坑美村。
+          </p>
+          <p>
+            经《广东朱氏概况》《梅州市朱氏》《1998年版〈梅县朱氏族谱〉目录》以及赖氏网《广东各市县区赖氏宗亲居住地名表》多重文献交叉印证，隆文镇辖下的<strong>苏溪村，正是历史上的“苏田村”</strong>。赖氏网 2022 年提供的梅州市梅县区地名表即明确括注作“隆文镇：1. 苏溪村（苏田）孝庄公祠”；而当地至今依然保留“苏田坪”这一历史自然地名，证明“苏田”之称并未随着现代行政建制更名为“苏溪村”而消亡，而是继续沉淀在自然村落片区名与宗族记忆之中。
+          </p>
+        </div>
+
+        <aside class="aside-column">
+          <h4>为何民间常将隆文苏田称作“松口苏田”？</h4>
+          <p>
+            综合历史地理与方言口传机制，这一地名偏移源于三重叠加因素：
+          </p>
+          <ul>
+            <li><strong>区域中心镇的地理代指效应：</strong>松口镇作为梅江下游千年水路门户与梅县区东北部面积第一大镇，在海外华侨及外迁广西、南洋后裔的地理认知中，长期扮演着梅县东北部山区的“总地标”。邻近规模较小的隆文镇（龙牙堡）聚落，对外表述籍贯时往往直接泛称“松口一带”。</li>
+            <li><strong>同一客语核心片区的连片相邻：</strong>隆文镇与松口镇山水相连，均属梅县北部传统客语核心片区，历史上乡民赶墟、水陆出洋及宗族联姻高度重叠。</li>
+            <li><strong>方言口传中需兼顾排疑的近音村名：</strong>松口镇本境确有“涧田村”与“车田村”。若后代在毫无文字依据、仅凭口音转述的情况下，存在“田”字尾村名混记的极微可能；但结合“朱姓”与“江西婺源”线索，<strong>隆文镇苏溪村（古苏田村）</strong>是目前唯一同时坐实朱氏祖地与“苏田”原名的精确对应点。</li>
+          </ul>
+          <div class="epistemic-note">
+            <span class="tag">考证旁证</span>
+            <p style="margin-top:0.4rem; margin-bottom:0; font-size:0.92rem;">
+              蕉岭县朱氏紫阳堂、沛国堂祠堂联明确镌刻“勋业着明朝，<strong>当年地辟苏田</strong>，看庙貌重新……”，足见“苏田”作为明代开基立业的朱氏大村之名，在梅州北部客家朱氏宗族文献中具有极高的历史知名度。
+            </p>
+          </div>
+        </aside>
+      </div>
+
+      <h3>三、苏田村内的多姓共居结构与排他性验证</h3>
+      <p>
+        在客家山区村落中，一村多姓聚居乃常态。据赖氏网《广东各市县区赖氏宗亲居住地名表》（梅州市梅县区 2022 年最新名录）记载，隆文镇苏溪村（苏田）内同样聚居有赖氏宗亲，建有“孝庄公祠”；此外隆文镇的芦溪村（新田）建有余庆堂，村东村、文普村亦有赖氏聚居。这一信息具有极高的对比考证价值：客家赖氏的典型迁徙路线为“浙江松阳 → 江西宁都 → 福建宁化 → 广东梅县”，并不具备“出自江西婺源”的典型谱系传承。换言之，苏田村虽有朱、赖等多姓并居，但唯有<strong>苏田朱氏</strong>在族谱源流上严密对应“江西婺源”这一先祖原籍坐标。
+      </p>
+
+      <!-- INTERACTIVE COMPONENT 1: VILLAGE REGISTRY & SCHEMATIC -->
+      <div class="panel-box" id="widget-village-verifier">
+        <div class="panel-header">
+          <div>
+            <span class="tag">交互查验工具 ① · 行政建制与地名核对</span>
+            <h3 class="panel-title" style="border:0; margin:0; padding:0;">梅县区松口镇（46辖区）与隆文镇（15辖区）村落建制实时比对</h3>
+            <p class="panel-sub">输入村名关键词（如“苏田”“苏溪”“涧田”“车田”）或切换乡镇视图，直观核验“松口镇无苏田、隆文镇苏溪即古苏田”的区划实证。</p>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <div class="field-group">
+            <label class="field-label" for="village-search">按村名或特征检索（支持“苏田”“苏溪”“田”等关键词）</label>
+            <input type="text" id="village-search" placeholder="输入村名，例如：苏田 / 苏溪 / 涧田" oninput="filterVillages()">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="town-filter">筛选所属镇域建制</label>
+            <select id="town-filter" onchange="filterVillages()">
+              <option value="all">全部展示（隆文镇 15 单位 ＋ 松口镇 46 单位）</option>
+              <option value="longwen">仅看梅县区隆文镇（旧称龙牙堡，含苏溪/苏田）</option>
+              <option value="songkou">仅看梅县区松口镇（含41行政村与5社区）</option>
+              <option value="key">仅看核心关联与易混淆村落</option>
+            </select>
+          </div>
+          <button type="button" class="btn" onclick="resetVillageFilter()">重置筛选</button>
+        </div>
+
+        <div id="village-summary" style="font-family:var(--font-label); font-size:0.85rem; color:var(--on-surface-variant); margin-bottom:0.5rem;"></div>
+        <div id="village-results" class="village-grid" aria-live="polite"></div>
+
+        <!-- Schematic Map (Pattern 8 style in SVG for Meixian local adjacency) -->
+        <div style="margin-top: var(--space-lg);">
+          <div class="stat-label" style="margin-bottom:var(--space-xs);">梅县区东北部相关镇村相对方位拓扑示意图（非实测街道比例尺，据行政区划与水源地缘绘制）</div>
+          <div class="schematic-box" style="min-height: 290px;">
+            <svg viewBox="0 0 840 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="梅县区北部松源、隆文苏田、松口、雁洋桥溪、城北玉水方位拓扑图" style="width:100%; height:auto; display:block;">
+              <defs>
+                <pattern id="grid-pattern" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M 24 0 L 0 0 0 24" fill="none" stroke="var(--outline-variant)" stroke-width="0.6"/>
+                </pattern>
+                <marker id="arrow-claret" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"/>
+                </marker>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--secondary)"/>
+                </marker>
+              </defs>
+              <rect width="840" height="270" fill="url(#grid-pattern)"/>
+              <!-- Directional compass -->
+              <g transform="translate(780, 42)" aria-hidden="true">
+                <circle cx="0" cy="0" r="18" fill="var(--background)" stroke="var(--outline)" stroke-width="1"/>
+                <path d="M 0 -13 L 4 2 L 0 -1 L -4 2 Z" fill="var(--primary)"/>
+                <text x="0" y="-21" text-anchor="middle" font-size="10" font-family="var(--font-label)" font-weight="700" fill="var(--on-surface)">北</text>
+              </g>
+              <!-- Migration arrows -->
+              <path d="M 485 52 L 590 78" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#arrow-claret)"/>
+              <text x="545" y="48" font-size="11" font-family="var(--font-label)" font-weight="700" fill="var(--primary)">五世孙千四郎公南迁开基</text>
+              <path d="M 595 115 L 430 175" stroke="var(--secondary)" stroke-width="1.8" stroke-dasharray="4 4" marker-end="url(#arrow-teal)"/>
+              <text x="530" y="160" font-size="11" font-family="var(--font-label)" font-weight="700" fill="var(--secondary)">地缘紧邻 · 民间常泛称“松口一带”</text>
+
+              <!-- Nodes -->
+              <!-- 1. Songyuan -->
+              <rect x="290" y="24" width="195" height="52" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="302" y="45" font-size="13" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">梅县区 · 松源镇（葵坑）</text>
+              <text x="302" y="64" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">元中后期肇成公自福建宁化迁入</text>
+
+              <!-- 2. Longwen Sutian -->
+              <rect x="595" y="58" width="215" height="62" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+              <text x="607" y="80" font-size="14" font-family="var(--font-headline)" font-weight="800" fill="var(--on-primary-container)">隆文镇 · 苏溪村（古苏田）</text>
+              <text x="607" y="98" font-size="11" font-family="var(--font-label)" font-weight="700" fill="var(--on-primary-container)">旧称龙牙堡 · 今存苏田坪 / 赖氏孝庄公祠</text>
+              <text x="607" y="112" font-size="10.5" font-family="var(--font-label)" fill="var(--on-primary-container)">千四郎公朱氏开基祖地</text>
+
+              <!-- 3. Songkou -->
+              <rect x="255" y="165" width="235" height="68" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"/>
+              <text x="267" y="187" font-size="13" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">梅县区 · 松口镇（328.6 km²）</text>
+              <text x="267" y="205" font-size="11" font-family="var(--font-label)" fill="var(--on-surface-variant)">坐标 24°30′11″N 116°24′17″E · 46辖区</text>
+              <text x="267" y="222" font-size="11" font-family="var(--font-label)" fill="var(--warning)">无苏田村；注意排除“涧田村”“车田村”</text>
+
+              <!-- 4. Yanyang Qiaoxi -->
+              <rect x="45" y="195" width="180" height="54" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <text x="56" y="216" font-size="12.5" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">雁洋镇 · 桥溪村</text>
+              <text x="56" y="235" font-size="10.5" font-family="var(--font-label)" fill="var(--on-surface-variant)">继善楼 / 守庆公祠“紫阳门第，沛国家声”</text>
+
+              <!-- 5. Chengbei Yushui -->
+              <rect x="35" y="40" width="195" height="64" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <text x="46" y="61" font-size="12.5" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">城北 · 玉水村 / 西阳镇</text>
+              <text x="46" y="79" font-size="10.5" font-family="var(--font-label)" fill="var(--on-surface-variant)">竹园堂 · 念九郎/茂九公世系</text>
+              <text x="46" y="94" font-size="10.5" font-family="var(--font-label)" fill="var(--on-surface-variant)">同称“亦系沛国公后裔”</text>
+
+              <!-- 6. Jiaoling -->
+              <rect x="615" y="185" width="185" height="56" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.2"/>
+              <text x="626" y="206" font-size="12.5" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">蕉岭县（毗邻支脉）</text>
+              <text x="626" y="225" font-size="10.5" font-family="var(--font-label)" fill="var(--on-surface-variant)">肇成公后裔居此 · 祠联载“当年地辟苏田”</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="chap-2" class="section-open prose-wide">
+      <span class="section-label">第二章 · 跨省迁徙链条实证</span>
+      <h2>“客家人出自江西婺源”在苏田朱氏中的谱牒依据</h2>
+
+      <p>
+        在普通民众对客家源流的模糊认知中，常常只记得一个遥远的“江西祖籍地”或“福建宁化石壁”。然而，如果脱离具体姓氏与房支来泛谈“客家人出自江西婺源”，在史学上是不成立的——因为客家民系由中原南迁，绝大多数姓氏的近祖中转地在赣南宁都、石城、会昌或闽西宁化，位于赣东北皖赣交界古徽州的“婺源”并非客家各姓的普遍发源地。恰恰因为这一点，“出自江西婺源”成为锁定本次考证家族系属的最强特异性坐标：<strong>在隆文镇苏田村（苏溪村）的各姓居民中，朱氏正是通过南宋理学家朱熹这一桥梁，将祖源精准锚定在古徽州婺源（今江西婺源）。</strong>
+      </p>
+
+      <h3>一、古徽州婺源与“紫阳朱氏”的地理历史定位</h3>
+      <p>
+        据维基百科《朱熹》条目及《朱子文集大全类編》卷一《支派源流》所载，南宋理学集大成者朱熹（1130—1200年）的原籍，在宋代行政区划上属于<strong>江南东路徽州婺源县</strong>——该县历史上长期隶属徽州（安徽），直至 1952 年方改隶<strong>江西省上饶市婺源县</strong>。这一近现代省界划归的变动，解释了为何早期古谱多书“徽州婺源”或“新安（徽州古称）”，而当代族人口传则一致称为“江西婺源”。
+      </p>
+      <blockquote>
+        <p>“一世茶院公讳瓌，字古僚，号舜臣，其先吴郡人。唐广明间，黄巢作乱，避地歙之黄墩。天祐中，以刺史陶雅命，总卒三千，戍婺源而督其征赋，巡辖浮梁、德兴、祁门四县，民赖以安，因家婺源，是为婺源朱氏始祖。”</p>
+        <span class="quote-cite">—— 引自《朱子文集大全类編》卷一《支派源流》（维基百科《朱熹》条目注引）</span>
+      </blockquote>
+      <p>
+        由此可见，朱熹系唐末五代时期婺源茶院府君<strong>朱瓌</strong>（音同“归”，亦作朱瑰）的九世孙，且与凤阳朱氏同宗，皆追认为唐太宗时期大臣兼史学家<strong>朱敬则</strong>之后裔。至朱熹之父<strong>朱松</strong>（1097—1143年，宋徽宗政和八年中进士），曾于母亲故里歙县城南的<strong>紫阳山</strong>老子祠读书；后朱松入闽出任政和县尉、尤溪县尉及晋江县石井镇监，因怀念故乡山水，自署居室为“紫阳书堂”。朱熹继承父志，亦题其书房为“紫阳书房”，故天下学者尊称朱熹为“紫阳先生”，其学派称“紫阳学派”，其宗族谱系亦普遍以<strong>“紫阳朱氏”</strong>或“徽国/考亭”为标志。
+      </p>
+
+      <h3>二、由闽入粤与千四郎公定居苏田的完整接力链</h3>
+      <p>
+        历史地理考证必须严格区分“祖先原籍”与“迁徙路径”。苏田朱氏在历史上<strong>并非由江西婺源一步直接迁入广东梅县</strong>，而是经历了宋、元、明数百年间的多级接力迁徙。结合《广东朱氏概况（含梅县隆文苏田村朱氏谱载）》《梅州市朱氏（千四郎迁隆文镇苏田村世系）》以及历史仓库藏 1998 年版《梅县朱氏族谱》目录，这条迁徙链条由五个清晰衔接的环节构成：
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>迁徙阶段</th>
+              <th>历史时期</th>
+              <th>核心先祖 / 代表人物</th>
+              <th>迁出地 → 落居地</th>
+              <th>谱牒与史料依据</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>第一阶：立基婺源</strong></td>
+              <td>唐末天祐年间</td>
+              <td>婺源茶院府君 朱瓌</td>
+              <td>吴郡 → 歙之黄墩 → 徽州婺源（今江西上饶婺源）</td>
+              <td>《朱子文集大全类編》卷一《支派源流》</td>
+            </tr>
+            <tr>
+              <td><strong>第二阶：由徽入闽</strong></td>
+              <td>两宋之交</td>
+              <td>朱松 → 朱熹（紫阳先生）</td>
+              <td>徽州婺源 → 福建尤溪、政和、建阳（考亭/建安）、崇安</td>
+              <td>维基百科《朱熹》；《新安朱氏世谱序》（转自《紫阳朱氏建安谱》）</td>
+            </tr>
+            <tr>
+              <td><strong>第三阶：转徙宁化</strong></td>
+              <td>南宋中后期至元初</td>
+              <td>朱熹之子朱埜（在公）→ 朱铚 → 六世孙朱念二郎（谥肇成）</td>
+              <td>福建建阳/建安 → 福建汀州宁化</td>
+              <td>《梅县隆文苏田村朱氏谱》；朱氏寻根网《广东朱氏概况》</td>
+            </tr>
+            <tr>
+              <td><strong>第四阶：宁化入梅</strong></td>
+              <td>元朝中后期</td>
+              <td>朱念二郎（谥肇成公）</td>
+              <td>福建宁化 → 广东嘉应州梅县松源葵坑</td>
+              <td>朱氏寻根网《广东朱氏概况》；《梅县朱氏族谱》</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><strong>第五阶：开基苏田</strong></td>
+              <td>元末明初之际（肇成公五世）</td>
+              <td>肇成公五世孙 千四郎公</td>
+              <td>梅县松源葵坑 → 梅县隆文镇苏田村（今苏溪村）</td>
+              <td>1998年版《梅县朱氏族谱》专章《重修朱氏苏田谱序》《千四郎公在隆文苏田村世系》</td>
+            </tr>
+            <tr>
+              <td><strong>第六阶：外迁与回流</strong></td>
+              <td>清代以来</td>
+              <td>千四郎公各房后裔</td>
+              <td>梅县隆文苏田 → 广西容县、岑溪、防城港等（及后续回迁或合宗）</td>
+              <td>《广东朱氏概况》；笔记本考源笔记及《研究报告》</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        尤为重要的是，1998 年编纂出版的《梅县朱氏族谱》在全书首卷即赫然收录朱熹亲撰的《新安朱氏世谱序》（转载自《紫阳朱氏建安谱》），继而在正文分支谱章中专列《重修朱氏苏田谱序》与《千四郎公在隆文苏田村世系》。这种编纂体例，本身就是梅县朱氏宗族将“徽州婺源新安紫阳谱”与“隆文苏田千四郎公谱”无缝焊接为同一条大宗血脉的权威文献铁证。
+      </p>
+
+      <!-- INTERACTIVE COMPONENT 2: D3 VECTOR MIGRATION MAP -->
+      <div class="panel-box" id="widget-migration-map">
+        <div class="panel-header">
+          <div>
+            <span class="tag">交互历史地理图志 ② · 矢量迁徙航路图</span>
+            <h3 class="panel-title" style="border:0; margin:0; padding:0;">苏田朱氏“古沛邑—徽州婺源—闽西宁化—梅县苏田—广西八桂”跨省迁徙路线图</h3>
+            <p class="panel-sub">基于 Natural Earth 50m 公共领域矢量地理边界绘制。点击右侧六个历史阶段，追踪朱氏从东周远源、宋元南迁到清代粤桂双向互动的地理轨迹。</p>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div>
+            <div id="migration-map-container" class="map-frame" style="min-height:460px;"></div>
+            <div class="map-caption">
+              地理边界数据源：Natural Earth 50m（Public Domain），无栅格瓦片叠加；点位依据《梅县朱氏族谱》《朱熹》及《朱氏家谱考源》所载古今县域坐标标注。
+            </div>
+          </div>
+
+          <div>
+            <div class="stage-list" id="migration-stages"></div>
+            <div id="stage-detail-panel" class="stage-detail-box" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="chap-3" class="section-open prose-wide">
+      <span class="section-label">第三章 · 郡望堂号与宗支传统</span>
+      <h2>宗“沛国公”的法统逻辑：为何“沛国”与“婺源”并行不悖？</h2>
+
+      <p>
+        在核对家谱时，后裔常常会对“宗沛国公”与“出自江西婺源”产生疑窦：既然近世远祖朱熹原籍在安徽/江西婺源，为什么家谱开宗明义却要写宗“沛国公”？“沛国”远在今江苏沛县与安徽交界一带，两者是否存在张冠李戴？答案是否定的。在中国传统姓氏学与客家宗谱体例中，“郡望堂号”与“近世祖籍”分属两个不同层级的宗法坐标，而梅州客家朱氏恰恰以将这两者熔铸于一炉而著称。
+      </p>
+
+      <h3>一、“沛国公”考源：东周朱秺公与汉代沛郡望族</h3>
+      <p>
+        据世界朱氏网《始祖黄帝到沛国郡朱熹族谱宗支世系表》以及《梅县朱氏族谱》记载，朱姓可追溯至上古帝颛顼之后（周封曹挟于邾，后失国去邑为朱）。传至朱姓第 72 世祖<strong>朱秺</strong>（字世秘，又名仲穗公，系邾成公朱夷鸿之子），于东周时期隐居并迁徙至鲁国沛邑、相县一带。该地至汉代置为沛郡、东汉改置沛国（即今江苏沛县及皖苏交界地带）。朱姓在沛国繁衍成为显赫望族，后世朱氏宗谱遂尊奉朱秺为<strong>“朱氏沛国公”</strong>开基始祖。
+      </p>
+      <p>
+        正如《客家通》“朱姓客家祠堂楹联”篇首的分布史略所总结：战国时期朱姓主要分布于山东、江苏、河南、安徽、湖北一带，其中皖苏交界的<strong>沛国朱氏</strong>与吴郡朱氏正是在这一时期定型；两汉时期保持相对稳定，至三国、两晋南北朝“永嘉之乱”后，中原朱氏才大规模向东南吴越及江右迁徙。因此，“沛国郡”成为全国朱姓最为尊崇的第一大郡望，后裔祠堂普遍以<strong>“沛国堂”</strong>为总堂号（此外尚有凤阳堂、紫阳堂、考亭堂、竹园堂、继善堂、统泗堂、福星堂、白鹿堂、明忍堂、体善堂、余庆堂、敦本堂等分支堂号）。
+      </p>
+
+      <h3>二、“紫阳门第，沛国家声”：梅州朱氏的二重宗支结构</h3>
+      <p>
+        若从时间轴上拉直，梅县朱氏的宗支认同实为一个<strong>“远古郡望大宗 ＋ 宋代近世先贤”</strong>的双层叠加模型：上层以东周<strong>沛国公朱秺（沛国郡/沛国堂）</strong>标示得姓受郡之古远流长，下层以南宋<strong>紫阳先生朱熹（徽州婺源/考亭/白鹿洞/鹅湖）</strong>标示理学传家之近世正脉。两者在时空上相隔一千五百余年，彼此构成纵向承接关系，绝无冲突。
+      </p>
+      <p>
+        这一双重认同在梅州各村落的实际田野遗存中屡见不鲜：
+      </p>
+      <ul>
+        <li><strong>梅县雁洋桥溪村《梅县朱氏族谱》与守庆公祠：</strong>《羊城晚报》2014 年实地报道明确指出，“根据《梅县朱氏族谱》记载，朱氏家族源头可追溯至古帝颛顼之后，当时，朱姓在江苏沛国（今沛县）发迹成为望族，分支迁徙到梅州。梅州地区的朱氏之后，大多把沛国作为发源地，并自认为是朱熹后裔。桥溪村里的朱氏守庆公祠门口，一副<strong>‘紫阳门第，沛国家声’</strong>的堂联，体现了先贤的显赫与千年文脉的传承。”</li>
+        <li><strong>梅州城北玉水村《朱氏族谱》明代救族传说：</strong>玉水村谱载记述其先祖由河南经苏、皖、闽于元朝迁居梅县西阳，明代人口近二百人时遭“密告”株连九族，朝廷派来的监斩官因查明同宗身份，在族谱叙事中被记录为<strong>“亦系沛国公后裔”</strong>，遂生恻隐之心连夜劝年轻族人远逃避祸（留在西阳改白姓等小姓者，至今仍称“亦系沛国堂同宗后裔”，清末民初梅城“朱氏宗祠”春秋二祭时亦来认祖归宗）。这证明“沛国公后裔”正是梅州朱氏跨支系确认同宗身份的最高公约数。</li>
+        <li><strong>广东蕉岭朱氏紫阳堂、沛国堂与梅县各地宗祠：</strong>蕉岭朱氏宗祠联更将“沛国”“苏田”与“明朝开基”直接写入同一副楹联之中——“勋业着明朝，当年地辟苏田，看庙貌重新，礼乐冠裳犹昨日；建功成沛国，际此座升菊月，卜祖灵远荫，注书编鉴有来人”。</li>
+      </ul>
+
+      <h3>三、宋后世系断代异文辨析：朱埜（野）与“次房/四房”之别</h3>
+      <p>
+        在比对笔记本中收录的两份梅州朱氏文献时，研究者必须以严谨的态度指出一处细微的文本差异：据朱氏寻根网《广东朱氏概况（含梅县隆文苏田村朱氏谱载）》记载，苏田村谱作“南宋朱熹<strong>四子</strong>朱埜（在公）之四子铚公后裔、六世孙朱念二郎（谥肇成）”；而族谱录所载《梅州城北玉水古村族谱》世系表则作“朱熹——<strong>次房</strong>朱野（2世孙）——4房朱铚（3世孙）”。
+      </p>
+      <p>
+        对此，谱牒学上的客观解释是：其一，“埜”乃“野”的古体异体字，实为同一先祖名讳；其二，宋代史料及各地民间谱牒在历代手抄转述中，对朱熹诸子长幼房份排行的记忆偶有出入（如“次房”与“四子”之异，实则两者均明确指向下一代“4房朱铚”）。此种微小的文字异文在各地民间老谱中十分常见，恰恰证明两支均在独立传抄中保留了同一远源世系框架，而非抄自同一份现代印刷底本；在考证时应据实并陈异文，待核对家族原谱手抄本后再作确认。
+      </p>
+
+      <!-- INTERACTIVE COMPONENT 3: STEMMA & COUPLET MATRIX -->
+      <div class="panel-box" id="widget-stemma-couplets">
+        <div class="panel-header">
+          <div>
+            <span class="tag">交互谱图与楹联对勘 ③ · 宗支世系实证</span>
+            <h3 class="panel-title" style="border:0; margin:0; padding:0;">梅州及广西朱氏并行世系图谱与“沛国—紫阳”祠堂楹联对勘台</h3>
+            <p class="panel-sub">切换查看苏田千四郎公支系、城北玉水村支系及广西博白茂山村支系的世系衔接，并按地区筛选《客家通》收录的朱氏祠堂楹联实录。</p>
+          </div>
+        </div>
+
+        <div class="btn-group" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-active" id="stemma-btn-all" onclick="setStemmaView('all')">全景双层总谱（沛国公至粤桂分支）</button>
+          <button type="button" class="btn" id="stemma-btn-sutian" onclick="setStemmaView('sutian')">聚焦：隆文苏田千四郎公脉</button>
+          <button type="button" class="btn" id="stemma-btn-yushui" onclick="setStemmaView('yushui')">比对：玉水—博白茂九公脉</button>
+        </div>
+
+        <div class="schematic-box" id="stemma-svg-container" style="min-height: 360px;"></div>
+
+        <div style="margin-top: var(--space-xl);">
+          <div class="control-row">
+            <div class="field-group">
+              <label class="field-label" for="couplet-region">按地域筛选客家朱氏祠堂楹联（来源：客家通《朱姓客家祠堂楹联》及《羊城晚报》）</label>
+              <select id="couplet-region" onchange="renderCouplets()">
+                <option value="all">全部典型楹联（通用 / 梅州 / 粤东 / 广西 / 赣闽川台）</option>
+                <option value="meizhou">梅州本境（含桥溪继善楼、守庆公祠、玉水、蕉岭苏田、西阳）</option>
+                <option value="guangxi">广西支系（博白城、松旺永茂祠、柳江、鹿寨、合浦）</option>
+                <option value="general">通用门联与堂联（沛国与紫阳并称范式）</option>
+                <option value="other">广东其他及赣闽台川支系</option>
+              </select>
+            </div>
+          </div>
+          <div id="couplet-grid" class="couplet-grid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="chap-4" class="section-open prose-wide">
+      <span class="section-label">第四章 · 核心疑点深层考辨</span>
+      <h2>“朱九公”与“从广西入”考辨：粤东、赣南与广西的双向迁徙脉络</h2>
+
+      <p>
+        在前三章确认“苏田村即隆文苏溪村”“出自江西婺源即朱熹世系”“宗沛国公即东周朱秺郡望”之后，整份家谱中最具悬念、也最考验史学穿透力的线索，便是字里行间出现的<strong>“朱九公”</strong>与<strong>“从广西入”</strong>。在常规认知里，客家人多是从粤东梅州向西迁入广西、四川，为何梅县苏田朱家祖屋相关的谱系中会反过来记载“从广西入”？公开的隆文苏田村《千四郎公世系》目录中为何又未直接出现“朱九公”其人？
+      </p>
+
+      <h3>一、为何“朱九公”未见于公开的苏田千四郎公目录？</h3>
+      <p>
+        必须首先坦诚交代史料的边界：在目前可公开检索的 1998 年版《梅县朱氏族谱》目录及《广东朱氏概况》简略世系摘录中，仅能看到上层主干节点（肇成公→五世孙千四郎公），并无“朱九公”之直接条目。这种“上层谱录缺载某位近世房祖”的现象在地方宗谱考证中极为普遍，原因通常有三：其一，网络公开目录多仅列至开基始祖或前五世，清代中后期的各房分派祖讳（如“某九公”）往往只存于该房支私藏的手抄房谱之中；其二，该祖先可能是清代外迁他省后再行迁返，未能录入早年留居原乡的旧谱主支；其三，该支本系异地同宗“沛国堂”分支后来迁入隆文一带并“合宗”附谱。
+      </p>
+
+      <h3>二、“九”字辈与“九公”祖讳在粤东—赣南—广西谱系中的密集分布</h3>
+      <p>
+        虽未在苏田村公开简目中直接见到“朱九公”，但将视野放大至粤东、赣南与广西交界的朱熹后裔谱系时，带“九”字的祖先名讳却呈现出高度规律性的集群出现。
+      </p>
+      <p>
+        在族谱录收录的《梅州城北玉水古村族谱》世系中，清楚可见一段承前启后的宋元明代世系序列：<strong>“朱熹 → 次房朱野（2世孙） → 4房朱铚（3世孙） → 朱涛（4世孙） → 癸七（5世孙） → 朱濂（6世孙） → 朱棐（7世孙） → 彦炳（8世孙） → 万四郎（9世孙） → 念九郎（10世孙） → 茂九公 → 德旻公 → 允贞公 → 伯宽公 → 友通公（通宝公） → 景鉴公”</strong>。其后玉水村的辈分字辈诗为：“茂德允伯，友景朱祥正珠化福，嘉兴名世上先承赋，彝伦起，崇礼重义禀厥修”。
+      </p>
+      <p>
+        与此同时，世界朱氏网于 2020 年 4 月 18 日刊发的《朱熹后裔——广西博白茂山村朱氏百年兴盛》一文，提供了一条极其关键的跨省迁徙链条：朱熹九世孙（或承念九郎一脉）<strong>茂九公</strong>，早期曾由<strong>广东梅州</strong>迁居<strong>江西安远</strong>，其后茂九公的四代孙朱洪珍等人再由江西安远迁入<strong>广西博白县</strong>开基立业。这一史实与玉水村谱载、博白城朱氏宗祠堂联<strong>“守沛国家声，睦族敦宗，门第溯来安远；绍紫阳世泽，悬规植矩，衣冠蔚起白州”</strong>（罗源汉撰）完全咬合！
+      </p>
+
+      <h3>三、“从广西入”的三大历史可能与综合研判</h3>
+      <p>
+        在常规的“闽→粤→桂”单向移民叙事之外，历史上的粤桂客家迁徙其实存在着显著的<strong>回流、返乡置业与跨支重组</strong>通道。结合《广东朱氏概况》所载“苏田朱氏后裔清代亦大量外迁广西<strong>容县、岑溪、防城港</strong>等地”的明确事实，以及桂平（徽国公第 15 代子孙朱天龙，谱诗“成立天中，奕世英雄，富贵远聚堂，豪杰荣华长”）、博白、柳江、鹿寨、合浦等地朱氏均同奉“沛国/紫阳”的背景，关于家谱中“朱九公”与“从广西入”的关系，可归纳为以下三大严谨假说：
+      </p>
+
+      <div class="hypothesis-grid">
+        <div class="hypothesis-col">
+          <span class="tag">假说甲 · 高度可能</span>
+          <h4 style="margin-top:0.4rem;">清代苏田裔孙外迁广西后的“回迁归宗”</h4>
+          <p>
+            清代乾嘉至晚清时期，隆文苏田千四郎公后裔大量西迁广西容县、岑溪、防城港等州县垦殖经商。部分在广西出生的裔孙，后来因避乱（如清末兵燹）、返乡守业或携资回籍置产，携广西所立房祖名讳（即“朱九公”，或以行九尊称的支祖）返回梅县隆文苏田原乡祖屋附近居住。在编写这支小房谱时，遂按实记录最近一代迁徙来源为“从广西入”，而在远祖法统上依然标举本宗“沛国公”与“婺源朱熹”。
+          </p>
+        </div>
+        <div class="hypothesis-col">
+          <span class="tag">假说乙 · 高度可能</span>
+          <h4 style="margin-top:0.4rem;">广西同宗“沛国堂”九公支系迁入梅县并合宗</h4>
+          <p>
+            梅州客家朱氏历来有“凡沛国堂朱氏皆为一宗、认祖归宗合祭”的深厚传统（如玉水谱载清代梅城建朱氏宗祠，连避祸改白姓者亦来春秋二祭）。若贵支先祖原系广西其他州县（如博白茂九公/念九郎后裔，或其他同奉沛国堂、紫阳世泽之朱氏“九公”房支）因仕宦、经商、姻亲或战乱由广西东迁进入梅县隆文一带定居，随后与隆文苏田村当地本已鼎盛的千四郎公“沛国堂”朱氏联合修谱、合宗并祠，便会同时出现“宗沛国公”“江西婺源源流”与“从广西入、祖朱九公”的复合记载。
+          </p>
+        </div>
+        <div class="hypothesis-col">
+          <span class="tag">假说丙 · 辅助排查</span>
+          <h4 style="margin-top:0.4rem;">清代口传转录简化或“倒迁/母系”附注</h4>
+          <p>
+            需在核验家谱原件时同步排查：是否存在“先由梅县迁广西、再由广西返梅或迁居他处（如南洋/珠三角）”后代倒记祖地时将中转地与出发地混书；或者家谱原文“从广西入”实指某代祖母来自广西、或某房过继自广西同宗；抑或将宋元之际“九郎/茂九公”等远世名讳误作近祖“朱九公”抄录于“从广西入”之前。此类细节唯有对照原件断代世代与配偶姓氏方可定谳。
+          </p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE COMPONENT 4: HYPOTHESIS & GENEALOGY CHECKER -->
+      <div class="panel-box" id="widget-hypothesis-checker">
+        <div class="panel-header">
+          <div>
+            <span class="tag">交互式谱牒核查推演台 ④ · 线索自我匹配</span>
+            <h3 class="panel-title" style="border:0; margin:0; padding:0;">家谱原件线索自检与“朱九公 / 从广西入”假说匹配器</h3>
+            <p class="panel-sub">请根据您手中掌握的家族纸本家谱或老人口述特征勾选下列线索，系统将基于现有文献依据，实时输出最契合的宗支归属研判与精确核对建议。</p>
+          </div>
+        </div>
+
+        <div class="checklist-grid" id="clue-checklist">
+          <label class="check-item">
+            <input type="checkbox" id="clue-peiguo" checked onchange="evaluateClues()">
+            <span>
+              <span class="check-item-title">明确写有“宗沛国公”或“沛国堂”</span>
+              <span class="check-item-desc">符合梅县朱氏尊远祖朱秺公的最高宗法公约数</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="clue-wuyuan" checked onchange="evaluateClues()">
+            <span>
+              <span class="check-item-title">传称“出自江西婺源”或“紫阳朱熹后裔”</span>
+              <span class="check-item-desc">锁定宋代南迁枢纽及隆文苏田朱氏核心脉络</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="clue-qiansilang" onchange="evaluateClues()">
+            <span>
+              <span class="check-item-title">谱中出现“千四郎”或“肇成公 / 念二郎”</span>
+              <span class="check-item-desc">直接指向元末明初松源葵坑→隆文苏田开基祖</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="clue-jiugong" checked onchange="evaluateClues()">
+            <span>
+              <span class="check-item-title">记载“朱九公”且带有“从广西入”字样</span>
+              <span class="check-item-desc">触发回迁归宗或广西沛国堂同宗合宗辨析</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="clue-gxplace" onchange="evaluateClues()">
+            <span>
+              <span class="check-item-title">提及“容县 / 岑溪 / 防城港”等苏田外迁地</span>
+              <span class="check-item-desc">强烈支持苏田千四郎公后裔清代外迁后再回迁</span>
+            </span>
+          </label>
+          <label class="check-item">
+            <input type="checkbox" id="clue-maojiu" onchange="evaluateClues()">
+            <span>
+              <span class="check-item-title">字辈见“茂德允伯友景…”或提及博白/安远/茂九公</span>
+              <span class="check-item-desc">指向梅州玉水—江西安远—广西博白茂九公支</span>
+            </span>
+          </label>
+        </div>
+
+        <div id="clue-diagnosis" class="stage-detail-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="chap-5" class="section-open prose-wide">
+      <span class="section-label">第五章 · 家族文化与聚落参照</span>
+      <h2>梅州朱氏大宅形制、侨乡经济与“和气生财”宗族伦理</h2>
+
+      <div class="epistemic-note">
+        <span class="tag">证据边界声明</span>
+        <p style="margin-top:0.4rem; margin-bottom:0; font-size:0.95rem;">
+          客观起见，本笔记本现存资料中，对梅县朱氏祖屋内部建筑尺度、雕饰匾额与合建契约保存最详尽的田野实证，来自同属《梅县朱氏族谱》体系的<strong>雁洋镇桥溪村</strong>与<strong>城北玉水村</strong>（两地与隆文镇同在梅县东北至城北片区）；而隆文镇苏溪村（古苏田村）“朱家大院/朱家祖屋”本身的具体平面尺度、房份题名与留存现状，尚待后裔实地踏勘测绘。以下内容严格作为<strong>梅县同宗朱氏“大院祖屋”的文化形制与伦理参照坐标</strong>予以呈现，不将桥溪建筑张冠李戴为苏田实物。
+        </p>
+      </div>
+
+      <h3>一、从“世德楼”到“继善楼”：梅县朱氏大宅的建筑形制光谱</h3>
+      <p>
+        梅县区博物馆原馆长朱迪光在 1998 年前后主持编撰《梅县朱氏族谱》田野调查时，于五指峰下发掘出拥有 400 年历史的侨乡古村——梅县雁洋镇桥溪村（古称“叩头溪”），并促成村内 16 座明清古民居越过县级、直接“破格”申报为梅州首个古民居“广东省文物保护单位”。这座方圆仅 1.5 平方公里的小山村，在现今户籍人口仅 235 人、常住人口仅 50 多人的体量背后，竟然联系着旅居海外及港澳台的 <strong>6000 多名侨胞</strong>，堪称梅县朱氏“翻山出洋创业、致富返乡置业”的立体缩影。
+      </p>
+      <p>
+        据《羊城晚报》2014 年的深度田野采风报道，梅县客家传统民居在同一宗族村落内罕见地汇聚了五类典型建筑形制：
+      </p>
+      <ul>
+        <li><strong>传统围龙屋：</strong>呈弧形或方形于堂屋后方内包，筑台傍水、依山就势。</li>
+        <li><strong>反围龙（如明万历年间陈氏仕德堂）：</strong>“围龙”反建于堂屋庭前，在客家建筑中别具一格。</li>
+        <li><strong>单堂屋与双轴线组合（如清代朱氏慎安居）：</strong>在立面上将“合杠楼”与“围龙”有机结合，依循山川地形设计。</li>
+        <li><strong>合杠楼 / 走马楼（如朱氏世德楼）：</strong>即“二堂二横合杠楼”，二楼四面走廊巡回相通。桥溪世德楼由朱氏十五世祖朱朝轩（寿 106 岁，左门匾额“上寿椿围”）、朱朝进（妻黎氏寿 105 岁，右门匾额“百龄萱室”）与十六世祖朱瑞廷叔侄合建；楼名中“德”字有意少写一横，意在告诫后世子孙心存善念、切莫“横心”。</li>
+        <li><strong>七杠楼（如朱氏继善楼）：</strong>即“二堂六合杠走马楼”，系粤东客家民居规模最大的建筑形制。由南粤商界巨子、十七世祖朱维乾（在广州、香港、印尼开设多家商号，并独资在家乡创办凌云馆、宝善家塾、宝园三所学校）的五个儿子——次子朱琪源、三子朱澄源、四子朱湘源、五子朱照源、六子朱莹源合建。该楼于清光绪二十八年（1902 年）动工，历时 12 年建成，占地 2450 平方米、主体建筑面积 1710 平方米，共设房间 64 间、大小厅堂 32 个、天井 5 个。左侧门楼步级台阶挖有左“圆”右“方”两口水井，象征“天圆地方”；二楼墙体绘有两幅旧“羊城八景”西洋风壁画；正堂两侧屏风更镶有 1914 年樟木阴刻的魏碑体《朱子家训》（惜右侧六面屏风在破“四旧”时被铲毁）。</li>
+      </ul>
+
+      <h3>二、水客侨银、医药商帮与玉水古村的家族传奇</h3>
+      <p>
+        梅县朱氏祖屋之所以能够营造出如此恢弘的“大院”气象，与清末民国时期梅县客家先贤的海外拼搏密不可分。据继善楼第四代传人朱新果所述，当年桥溪朱氏兄弟从在印尼充当“水客”起步，往返家乡与南洋之间递送侨批侨银，积攒第一桶金后创办商号。其中朱芷秀在梅州创办的<strong>“致安堂”大药房</strong>更在民国时期名震南北，与北京同仁堂、杭州余庆堂、广州杏仁堂并称<strong>“北有同仁堂，南有余庆堂，广有杏仁堂，梅有致安堂”</strong>。
+      </p>
+      <p>
+        无独有偶，城北玉水村的朱氏发展史亦呈现了类似的轨迹：二世祖孤苦逃难至玉水村后，受刘姓长者收留牧鸭；刘姓举家外迁独留鸭群后，二世祖以卖鸭蛋积蓄安葬父骸、营建开基祖屋<strong>“下富版堂”</strong>，并传万一郎公（竹园下）、万二郎公（彩毬堂）、万三郎公（凌角塘）三大房派。因山川地理被风水中人评为“孩儿坐栏”而“五马中四马外跑”，村人深信“玉水子孙一定要往外才有发展”，遂大批远赴印尼、东南亚、加拿大、美国、南非、澳洲谋生，粗估传下男女人口近万人。而每逢岁时佳节如农历“过秋节”（处暑“做秋”），留守族人与归乡子孙依旧蒸新米粄、味酵粄，外嫁女儿“转妹家”，在古宅大院中维系着“一堂长幼立纲常”的宗族秩序。
+      </p>
+
+      <h3>三、“和气生财”规约与邻里守望：客家大院合建的制度智慧</h3>
+      <p>
+        在人多地少的粤东山区，多名叔侄兄弟共同出资出地合建一座大屋（即所谓的“朱家大院”共用一堂），极易引发产权分配争议。梅县客家先人在这方面展现出了高度成熟的契约智慧：在动工合建前必先立书面“规约”（如桥溪宝庆居至今保存的清光绪二十九年陈昌达、陈万儒叔侄“和气合同”，明载出地者分四间、出资者分六间，并在正文后附四条“批明”，规定<strong>“搭匀阄定，不得私坐”</strong>，通过抽签杜绝强占）。这种契约精神与桥溪陈氏在仕德堂正厅长期为已绝嗣的徐姓老邻居供奉牌位的“邻里相助”美德，以及朱家老屋“祖德居”在 1947 年冬作为中共粤东地委驻地并油印《群众报》创刊号的红色记忆，共同构成了梅州朱氏大院深厚的文化底蕴。
+      </p>
+
+      <!-- INTERACTIVE COMPONENT 5: POPULATION & ARCHITECTURE DATA CHART -->
+      <div class="panel-box" id="widget-charts">
+        <div class="panel-header">
+          <div>
+            <span class="tag">统计图志与形制对比 ⑤ · 量化事实视图</span>
+            <h3 class="panel-title" style="border:0; margin:0; padding:0;">朱姓全国及客家分布概况与桥溪朱氏侨乡规模数据实录</h3>
+            <p class="panel-sub">数据严格采自《中国姓氏·三百大姓》（客家通转引）及《羊城晚报》桥溪村田野统计；图右附梅县朱氏民居核心参数对照。</p>
+          </div>
+        </div>
+
+        <div class="split-grid" style="margin-top:0;">
+          <div>
+            <div class="btn-group" style="margin-bottom: var(--space-sm);">
+              <button type="button" class="btn btn-active" id="chart-btn-pop" onclick="switchChartMode('pop')">全国朱姓省区占比（总1500万+）</button>
+              <button type="button" class="btn" id="chart-btn-qiaoxi" onclick="switchChartMode('qiaoxi')">梅县桥溪村常住与侨胞体量对比</button>
+            </div>
+            <div class="chart-wrap" style="min-height: 360px;">
+              <canvas id="zhu-data-chart"></canvas>
+            </div>
+            <div class="map-caption" id="chart-source-note">
+              来源：客家通《朱姓客家祠堂楹联》引《中国姓氏·三百大姓》（朱姓居全国第13常见姓，占全国约1.2%，客家人以广东最多）。
+            </div>
+          </div>
+
+          <div class="aside-column">
+            <h4 style="margin-top:0;">梅县典型朱氏民居形制参数（参照实录）</h4>
+            <div class="table-wrap" style="margin-top:var(--space-xs);">
+              <table>
+                <thead>
+                  <tr>
+                    <th>代表建筑</th>
+                    <th>建筑形制</th>
+                    <th>核心尺度与文化特征</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>继善楼</strong><br><span class="tag-muted">清光绪廿八年</span></td>
+                    <td>七杠楼（二堂六合杠走马楼）</td>
+                    <td>占地 2450㎡、主建 1710㎡；64 间房、32 厅堂、5 天井；1914 樟木《朱子家训》、天圆地方双井</td>
+                  </tr>
+                  <tr>
+                    <td><strong>世德楼</strong><br><span class="tag-muted">15-16世祖建</span></td>
+                    <td>合杠楼（走马楼）</td>
+                    <td>叔侄合建；朱朝轩 106 岁“上寿椿围”、黎氏 105 岁“百龄萱室”；“德”字少一横</td>
+                  </tr>
+                  <tr>
+                    <td><strong>宝善楼</strong><br><span class="tag-muted">17世朱维乾</span></td>
+                    <td>客家合建大宅</td>
+                    <td>穗港印尼商号资助；独资兴建凌云馆、宝善家塾、宝园三校</td>
+                  </tr>
+                  <tr>
+                    <td><strong>慎安居 / 祖德居</strong></td>
+                    <td>双轴线合杠＋围龙 / 老屋</td>
+                    <td>慎安居融“合杠楼”与“围龙”；祖德居为 1947 年粤东地委驻地与《群众报》油印处</td>
+                  </tr>
+                  <tr>
+                    <td><strong>下富版堂</strong><br><span class="tag-muted">城北玉水村</span></td>
+                    <td>开基祖屋</td>
+                    <td>玉水二世祖立基；后衍生竹园下、彩毬堂、凌角塘三大房派</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section id="chap-6" class="section-open prose-wide">
+      <span class="section-label">第六章 · 史学方法与档案总录</span>
+      <h2>客观严谨的史学与谱牒考证方法说明及待核田野清单</h2>
+
+      <h3>一、本报告恪守的五项史学与谱牒考证准则</h3>
+      <p>
+        民间家谱修撰历来面临“上世多附会、中世多缺环、口传多错讹”的方法论陷阱。本考证报告在整合十四宗资料时，严格遵循以下五项学术原则，力求每一句推论均有据可查、不作无据之臆断：
+      </p>
+      <ol>
+        <li><strong>行政区划与地名变迁的“消极排除＋邻域比对”原则：</strong>不轻信字面上的“松口镇”，而是逐村排查松口镇全数 46 个建制单位，先证伪松口镇内存在“苏田村”，再依紧邻地理关系在隆文镇锁定古称“苏田村”的“苏溪村”，同时坦诚保留对“涧田村”“车田村”的同音口传排查警示。</li>
+        <li><strong>历史地理迁徙的“多级接力”还原原则：</strong>拒绝将家族口传的“出自江西婺源”简单理解为由赣北直接飞跃至粤东梅县，而是依据《朱熹》生平与《梅县朱氏族谱》目录，还原出“徽州婺源 → 福建尤溪/建阳/宁化 → 梅县松源葵坑 → 隆文苏田”的百年四步阶梯路线。</li>
+        <li><strong>“远古郡望”与“近世祖籍”的分层互证原则：</strong>通过《始祖黄帝到沛国郡朱熹族谱宗支世系表》与《客家通》楹联集，厘清“沛国公（朱秺）”属于周汉得郡法统、“婺源紫阳（朱熹）”属于宋代近宗源流，破除“宗沛国则非婺源”的表面悖论。</li>
+        <li><strong>史实文献与民间传说的严格区隔原则：</strong>对源流资料中缺乏史实支撑的附会予以明确甄别——例如《羊城晚报》明确指出地方文史专家已认定“明末太子朱慈烺在老师李士淳带领下避难梅县叩头溪（桥溪）并受官员三步一叩首参拜”纯属民间杜撰、并无史实凭据；同样，玉水村谱载中提及朱德元帅年少随长辈来梅祭祖之记忆，亦标明属于地方口述传闻性质，与硬性谱牒世系区分对待。</li>
+        <li><strong>证据边界的“有限推论”原则：</strong>由于“朱九公”尚未见于公开网络谱目，本报告不擅自为其捏造世系代数或生卒年号，而是基于苏田后裔清代外迁广西容县/岑溪/防城港、以及梅州—安远—博白茂九公迁徙两项确凿史实，提出“回迁归宗”与“同宗合宗”两大可证伪假说，将最终定谳权留给对家谱原件的比对核验。</li>
+      </ol>
+
+      <h3>二、笔记本现存十四宗核心文献证据权重总表</h3>
+      <p>
+        本报告所有论断均严格立足于笔记本汇集之既有文献，按研究专题归类索引如下（可点击上方筛选按钮按研究板块查看）：
+      </p>
+
+      <div class="panel-bare" id="widget-source-ledger">
+        <div class="control-row">
+          <div class="field-group">
+            <label class="field-label" for="source-topic-filter">按考证议题筛选原始文献</label>
+            <select id="source-topic-filter" onchange="renderSourceLedger()">
+              <option value="all">全部核心资料（14宗原始依据）</option>
+              <option value="geo">专题一：松口与隆文苏田村区划及多姓地名</option>
+              <option value="wuyuan">专题二：江西婺源紫阳朱熹与苏田千四郎公世系</option>
+              <option value="peiguo">专题三：沛国公朱秺、郡望堂号与祠堂楹联</option>
+              <option value="guangxi">专题四：朱九公、茂九公与粤桂双向迁徙线索</option>
+              <option value="culture">专题五：梅县朱氏民居、侨史与宗族文化参照</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:48px;">编号</th>
+                <th>文献题名 / 资料载体</th>
+                <th>来源机构 / 出版年份</th>
+                <th>归属专题</th>
+                <th>核心实证贡献</th>
+              </tr>
+            </thead>
+            <tbody id="source-ledger-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3>三、给家族后裔的下一步实体家谱核查行动清单</h3>
+      <p>
+        当家族成员回到广东梅州市梅县区隆文镇苏溪村（苏田坪）实地寻访，或重新打开家中珍藏的旧谱抄本时，建议重点核查以下五项具体信息，即可在“回迁归宗”与“同宗合宗”之间作出最终裁断：
+      </p>
+      <ul>
+        <li><strong>核对开基世系衔接点：</strong>检视旧谱“朱九公”上溯数代，是否出现<strong>“千四郎公”“肇成公（念二郎）”</strong>，或出现与玉水村谱相似的<strong>“万四郎—念九郎—茂九公”</strong>节点。</li>
+        <li><strong>核对字辈排行诗：</strong>比对家谱所载字辈诗是否与梅州玉水村字辈（“茂德允伯，友景朱祥正珠化福，嘉兴名世上先承赋，彝伦起，崇礼重义禀厥修”）或广西桂平朱氏字辈（“成立天中，奕世英雄……”）存在重合。</li>
+        <li><strong>核对“从广西入”具体州县：</strong>确认谱内是否记载广西容县、岑溪、防城港（苏田千四郎支清代主要外迁地），抑或博白、安远、桂平等地。</li>
+        <li><strong>核对苏田朱家祖屋房份与堂号匾额：</strong>前往梅县区隆文镇苏溪村（苏田坪）查访朱氏祖屋，记录门额堂号是否悬“沛国堂”或分堂号，对照赖氏“孝庄公祠”确认村落空间分布。</li>
+        <li><strong>调阅 1998 年版《梅县朱氏族谱》全本：</strong>对照该谱所收《重修朱氏苏田谱序》及《千四郎公在隆文苏田村世系》各房支详目，查核“朱九公”是否列于清代外迁回流房支之中。</li>
+      </ul>
+    </section>
+
+    <footer>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-md);">
+        <div>
+          <strong>考证报告编校说明</strong> · 本文全部地名、人名、世系节点、楹联文句及建筑数据均严格依据笔记本既定参考资料汇编考辨，未作无据增衍。
+        </div>
+        <div style="font-family:var(--font-label);">
+          梅县隆文苏田（苏溪）朱氏族群历史与迁徙考证长编 · 2026年12月
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DATA DEFINITIONS (Strictly grounded in source context, backtick strings)
+    // =========================================================================
+
+    const SONGKOU_COMMUNITIES = [
+      `繁荣社区`, `光明社区`, `爱群社区`, `松南圩镇社区`, `松东圩镇社区`
+    ];
+
+    const SONGKOU_VILLAGES = [
+      `镇郊村`, `大塘村`, `大力村`, `石盘村`, `寺坑村`, `下坪村`, `到车村`, `梅教村`,
+      `盘龙村`, `洋坑村`, `山口村`, `泰东村`, `车田村`, `大涧村`, `官坪村`, `铜琶村`,
+      `松郊村`, `蓬下村`, `南下村`, `南上村`, `圳头村`, `大黄村`, `小黄村`, `横东村`,
+      `横西村`, `梓育村`, `德化村`, `四社村`, `径寨村`, `蓬上村`, `桃宝村`, `介溪村`,
+      `中江村`, `涧田村`, `富坑村`, `下井村`, `中井村`, `上井村`, `三塔村`, `上畲村`,
+      `中畲村`
+    ];
+
+    const LONGWEN_COMMITTEES = [`隆文居民委员会`];
+
+    const LONGWEN_VILLAGES = [
+      `木寨村`, `江上村`, `横坑村`, `三坑村`, `苏溪村`, `文普村`, `卢溪村`,
+      `檀江村`, `梅州村`, `村东村`, `横庄村`, `联坑村`, `岩前村`, `坑美村`
+    ];
+
+    const VILLAGE_RECORDS = [
+      ...LONGWEN_COMMITTEES.map(name => ({
+        name, town: `longwen`, townLabel: `隆文镇（旧称龙牙堡）`, type: `居民委员会`,
+        role: `normal`, note: `隆文镇驻地居委`
+      })),
+      ...LONGWEN_VILLAGES.map(name => {
+        if (name === `苏溪村`) {
+          return {
+            name: `苏溪村（古称苏田村）`,
+            town: `longwen`,
+            townLabel: `隆文镇（旧称龙牙堡）`,
+            type: `行政村`,
+            role: `target`,
+            note: `核心定位：千四郎公朱氏开基祖地，今仍存“苏田坪”；另有赖氏孝庄公祠`
+          };
+        }
+        if (name === `卢溪村` || name === `文普村` || name === `村东村`) {
+          return {
+            name,
+            town: `longwen`,
+            townLabel: `隆文镇（旧称龙牙堡）`,
+            type: `行政村`,
+            role: `normal`,
+            note: `赖氏网亦载有赖氏聚居（芦溪村新田余庆堂等）`
+          };
+        }
+        return {
+          name,
+          town: `longwen`,
+          townLabel: `隆文镇（旧称龙牙堡）`,
+          type: `行政村`,
+          role: `normal`,
+          note: `隆文镇现辖14行政村之一`
+        };
+      }),
+      ...SONGKOU_COMMUNITIES.map(name => ({
+        name, town: `songkou`, townLabel: `松口镇`, type: `居民社区`,
+        role: `normal`, note: `松口镇5个社区之一（非苏田）`
+      })),
+      ...SONGKOU_VILLAGES.map(name => {
+        if (name === `涧田村` || name === `车田村`) {
+          return {
+            name,
+            town: `songkou`,
+            townLabel: `松口镇`,
+            type: `行政村`,
+            role: `confusable`,
+            note: `近音排查提示：“田”字尾村落，须防方言口传误记，但无苏田朱氏谱载`
+          };
+        }
+        if (name === `铜琶村` || name === `蓬下村` || name === `南下村` || name === `大黄村` || name === `到车村`) {
+          return {
+            name,
+            town: `songkou`,
+            townLabel: `松口镇`,
+            type: `行政村`,
+            role: `normal`,
+            note: `松口镇行政村（据赖氏网载有西川堂/颍川堂等赖氏宗祠）`
+          };
+        }
+        return {
+          name,
+          town: `songkou`,
+          townLabel: `松口镇`,
+          type: `行政村`,
+          role: `normal`,
+          note: `松口镇41个行政村之一（无苏田村建制）`
+        };
+      })
+    ];
+
+    const MIGRATION_STAGES = [
+      {
+        id: 0,
+        era: `阶段一 · 东周至两汉`,
+        title: `鲁国沛邑立郡望：72世祖沛国公朱秺`,
+        coords: [116.93, 34.73],
+        from: null,
+        summary: `据世界朱氏网《始祖黄帝到沛国郡朱熹族谱宗支世系表》，朱姓第72世祖朱秺（字世秘，又名仲穗公，邾成公朱夷鸿之子）于东周时期隐居、迁居沛邑、相县，后成为汉代沛郡、东汉沛国（今江苏沛县一带）的由来。朱氏遂尊其为“沛国公”，以“沛国”为第一郡望、“沛国堂”为总堂号。`
+      },
+      {
+        id: 1,
+        era: `阶段二 · 唐末五代至两宋`,
+        title: `吴郡避乱入徽州婺源：朱瓌至朱熹（紫阳先生）`,
+        coords: [117.86, 29.25],
+        from: [116.93, 34.73],
+        summary: `唐广明间，茶院府君朱瓌因黄巢之乱由吴郡避地歙之黄墩，天祐中奉命戍婺源而家焉，为婺源朱氏始祖。九世孙朱熹（1130—1200）祖籍江南东路徽州婺源县（1952年改隶江西省上饶市）。因父朱松曾在歙县紫阳山读书并自署“紫阳书堂”，朱熹亦称“紫阳先生”，奠定苏田朱氏“出自江西婺源（紫阳）”之祖源。`
+      },
+      {
+        id: 2,
+        era: `阶段三 · 宋元之际`,
+        title: `由徽入闽及西徙汀州：尤溪、建阳与宁化`,
+        coords: [116.65, 26.26],
+        from: [117.86, 29.25],
+        waypoints: [[118.12, 27.33], [118.19, 26.17]],
+        summary: `朱熹随父朱松入闽，先后活动于尤溪、政和、建阳（考亭/建安）等地。其子朱埜（谱或作朱野）、孙朱铚之后裔，于南宋末至元代转徙至闽西客家大本营福建宁化，形成由江南婺源向闽粤客家区过渡的关键中继站。`
+      },
+      {
+        id: 3,
+        era: `阶段四 · 元朝中后期至明初`,
+        title: `宁化入粤开基松源葵坑，再迁隆文苏田`,
+        coords: [116.48, 24.56],
+        from: [116.65, 26.26],
+        waypoints: [[116.42, 24.68]],
+        summary: `据《广东朱氏概况》与《梅县朱氏族谱》，朱熹六世孙朱念二郎（谥肇成）于元朝中后期自福建宁化迁入广东嘉应州梅县松源葵坑定居。肇成公五世孙千四郎公随后南下迁至毗邻松口镇的隆文镇苏田村（今苏溪村）开基立业，成为苏田朱氏开基祖。`
+      },
+      {
+        id: 4,
+        era: `阶段五 · 明清跨省外迁`,
+        title: `苏田与玉水后裔西迁赣南、广西（容县、岑溪、防城港、博白）`,
+        coords: [110.55, 22.86],
+        from: [116.48, 24.56],
+        waypoints: [[115.39, 25.13], [109.98, 22.27], [110.99, 22.92], [108.35, 21.68]],
+        summary: `清代以后，隆文苏田千四郎公后裔大量外迁广西容县、岑溪、防城港等地；同时梅州玉水村念九郎/茂九公一脉亦由梅州经江西安远迁入广西博白茂山村开基，广西桂平、合浦、柳江等地亦有“沛国堂/紫阳门第”朱氏分布。`
+      },
+      {
+        id: 5,
+        era: `阶段六 · 粤桂双向回流`,
+        title: `“从广西入”与“朱九公”的回迁或合宗路径`,
+        coords: [116.48, 24.56],
+        from: [110.55, 22.86],
+        isReturn: true,
+        summary: `结合家谱中宗“沛国公”及“朱九公”“从广西入”字样，构成双向迁徙闭环：或系清代外迁广西（容县、岑溪、防城港）的苏田千四郎公后裔后来由桂回迁梅县；或系广西另一支同宗“沛国堂”朱氏（如带有“九公”祖讳的房支）迁入隆文一带并合宗共谱。`
+      }
+    ];
+
+    const COUPLETS_DATA = [
+      {
+        region: `meizhou`,
+        regionLabel: `梅县雁洋桥溪村`,
+        hall: `朱氏守庆公祠门联`,
+        source: `《羊城晚报》/《梅县朱氏族谱》`,
+        lines: `紫阳门第 / 沛国家声`,
+        keywords: [`紫阳`, `沛国`],
+        note: `最直接体现梅县朱氏“宋代近宗婺源朱熹（紫阳）＋远古郡望沛国公（沛国）”双重并列结构的核心范式。`
+      },
+      {
+        region: `meizhou`,
+        regionLabel: `广东蕉岭朱氏`,
+        hall: `紫阳堂、沛国堂联`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `勋业着明朝，当年地辟苏田，看庙貌重新，礼乐冠裳犹昨日；建功成沛国，际此座升菊月，卜祖灵远荫，注书编鉴有来人`,
+        keywords: [`苏田`, `沛国`, `紫阳堂`],
+        note: `明确将“当年地辟苏田”与“沛国”“紫阳堂”写入同一副宗祠楹联，印证梅北—蕉岭苏田朱氏开基史实。`
+      },
+      {
+        region: `meizhou`,
+        regionLabel: `梅县雁洋桥溪村`,
+        hall: `继善楼堂联（陈树棠撰）`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `一门鼎盛，两姓同居，三代展鸿图，四海名扬，五指峰峦钟沛国；六朵金花，七堂楼式，八方来庆贺，九如诗颂，十分春色壮桥溪`,
+        keywords: [`沛国`, `两姓同居`, `七堂楼式`],
+        note: `高度浓缩桥溪村朱陈两姓同居、七杠楼（继善楼）规制与“五指峰峦钟沛国”的宗族地理认同。`
+      },
+      {
+        region: `meizhou`,
+        regionLabel: `广东梅州城北玉水村`,
+        hall: `朱氏竹园堂祠联`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `仰祖德之流芳，春禴夏禘，秋尝冬蒸，肃肃雍雍，千载礼仪绵事业；序天伦之乐事，父慈子孝，兄友弟恭，亲亲睦睦，一堂长幼立纲常`,
+        keywords: [`竹园堂`, `礼仪`],
+        note: `玉水村万一郎公居竹园下，立“竹园堂”，同称“亦系沛国公后裔”并有念九郎/茂九公世系。`
+      },
+      {
+        region: `meizhou`,
+        regionLabel: `广东梅州西阳镇`,
+        hall: `西阳朱氏祠堂联`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `存心地，植善根，愿儿曹须秉考亭家训；种福田，培世泽，课孙枝必遵沛国遗风`,
+        keywords: [`考亭家训`, `沛国遗风`],
+        note: `西阳乃玉水村始祖迁入梅县首站；“考亭”即朱熹晚年福建建阳居所，与“沛国”对仗工整。`
+      },
+      {
+        region: `meizhou`,
+        regionLabel: `广东梅州（总祠及南门）`,
+        hall: `梅州朱氏宗祠 & 南门朱文公宗祠`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `礼乐诒孙谋，沛国衣冠瞻鹊起；诗书绵祖德，紫阳科第看蝉联`,
+        keywords: [`沛国`, `紫阳`],
+        note: `另有南门朱文公宗祠联：“锦露南临，想家学渊源有身；凌风西拱，看宗楼门路腾龙”。`
+      },
+      {
+        region: `guangxi`,
+        regionLabel: `广西玉林博白城`,
+        hall: `博白城朱氏宗祠堂联（罗源汉撰）`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `守沛国家声，睦族敦宗，门第溯来安远；绍紫阳世泽，悬规植矩，衣冠蔚起白州`,
+        keywords: [`沛国`, `安远`, `紫阳`],
+        note: `“门第溯来安远”与世界朱氏网载“茂九公由梅州迁江西安远、四代孙朱洪珍迁广西博白”完全吻合。`
+      },
+      {
+        region: `guangxi`,
+        regionLabel: `广西玉林博白县 & 松旺镇`,
+        hall: `博白朱氏宗祠 & 永茂祠`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `追思祖德，承前启后，敦宗睦族，沛国家声远；怀念宗功，继往开来，笃庆锡光，紫阳世泽长`,
+        keywords: [`沛国`, `紫阳`],
+        note: `松旺镇永茂祠门联亦作“永扬敦笃德，茂育济世才”；桂海柳州、鹿寨等地亦有“家声由沛国，桂海同源”联语。`
+      },
+      {
+        region: `general`,
+        regionLabel: `客家朱氏通用`,
+        hall: `通用门联与堂联集粹`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `紫阳世德，沛国家风 / 先贤世德，沛国家声 / 考亭世泽，沛国家声`,
+        keywords: [`沛国`, `紫阳`, `考亭`],
+        note: `堂联亦常见“汉宦忠臣旌折槛，理学心源忆考亭”，折槛指汉代朱云，理学指朱熹。`
+      },
+      {
+        region: `other`,
+        regionLabel: `广东陆河 / 平远 / 紫金 & 四川仪陇`,
+        hall: `各支宗祠代表联`,
+        source: `客家通《朱姓客家祠堂楹联》`,
+        lines: `陆河东坑：“紫阳世泽，沛国家声”；紫金朱熹总祠：“溯沛国以流徽……迁神江而发迹”；仪陇大湾：“一粥一饭，当思来之不易；半丝半缕，恒念物力维艰”`,
+        keywords: [`沛国`, `紫阳`, `朱子家训`],
+        note: `粤东、桂海、川蜀客家朱氏宗祠跨越千里而同宗沛国、同尊紫阳《朱子家训》。`
+      }
+    ];
+
+    const SOURCE_LEDGER = [
+      { id: `01`, title: `《松口镇》条目`, source: `维基百科`, date: `2026-04修订`, topic: `geo`, contrib: `确认松口镇面积328.6km²、5社区41行政村名录，实证其辖内无“苏田村”，并给出24°30′11″N 116°24′17″E坐标` },
+      { id: `02`, title: `《隆文镇》条目`, source: `维基百科`, date: `2024-05修订`, topic: `geo`, contrib: `确认隆文镇位于梅县东北70余公里、114.3km²，辖1居委14行政村，含“苏溪村”（古苏田村）` },
+      { id: `03`, title: `《梅县区松口镇行政村名录》`, source: `博雅地名网`, date: `—`, topic: `geo`, contrib: `核对松口镇各行政村建制沿革与地名由来，排除“苏田村”隶属松口镇的可能` },
+      { id: `04`, title: `《广东各市县区赖氏宗亲居住地名表》`, source: `赖氏网（梅州市梅县区2022名录）`, date: `2024-08-26`, topic: `geo`, contrib: `实证隆文镇“苏溪村（苏田）”并聚赖氏孝庄公祠；对比赖氏松阳—宁都—宁化路径，反衬朱氏之婺源独特性` },
+      { id: `05`, title: `《广东朱氏概况（含梅县隆文苏田村朱氏谱载）》`, source: `朱氏寻根网`, date: `—`, topic: `wuyuan`, contrib: `载明朱熹四子朱埜（在公）—朱铚—六世孙念二郎（肇成公）由宁化迁松源葵坑，后裔居隆文苏田，清代大量外迁广西容县、岑溪、防城港` },
+      { id: `06`, title: `《梅州市朱氏（千四郎迁隆文镇苏田村世系）》`, source: `朱氏寻根网`, date: `—`, topic: `wuyuan`, contrib: `明确指出肇成公五世孙“千四郎公”由梅县松源葵坑迁隆文镇苏田村开基立业` },
+      { id: `07`, title: `1998年版《梅县朱氏族谱》目录`, source: `历史仓库`, date: `1998`, topic: `wuyuan`, contrib: `首卷录朱熹《新安朱氏世谱序》（自《紫阳朱氏建安谱》），并设专章录《重修朱氏苏田谱序》及《千四郎公在隆文苏田村世系》` },
+      { id: `08`, title: `《朱熹》条目（家世与婺源籍贯）`, source: `维基百科`, date: `—`, topic: `wuyuan`, contrib: `实证朱熹（1130—1200）为婺源茶院府君朱瓌九世孙，原籍徽州婺源（1952年改隶江西），随父朱松迁闽并号“紫阳”` },
+      { id: `09`, title: `《始祖黄帝到沛国郡朱熹族谱宗支世系表》`, source: `世界朱氏网`, date: `—`, topic: `peiguo`, contrib: `载明第72世祖朱秺（字世秘/仲穗公）东周居沛邑、相县，尊称“沛国公”，为沛国郡望及“沛国堂”由来` },
+      { id: `10`, title: `《朱姓客家祠堂楹联》`, source: `客家通`, date: `2021-12-30`, topic: `peiguo`, contrib: `载全国朱姓1500万人口分布与客家人广东居首统计，并录梅州、蕉岭“地辟苏田”联、玉水竹园堂及广西博白等宗祠楹联` },
+      { id: `11`, title: `《寻根问祖_朱氏社区（含玉水古村族谱）》`, source: `族谱录`, date: `2008—2010`, topic: `guangxi`, contrib: `载玉水村“次房朱野—4房朱铚…万四郎—念九郎—茂九公”世系、西阳“亦系沛国公后裔”避难救族史实及桂平朱氏谱诗` },
+      { id: `12`, title: `《朱熹后裔——广西博白茂山村朱氏百年兴盛》`, source: `世界朱氏网`, date: `2020-04-18`, topic: `guangxi`, contrib: `详述茂九公由梅州迁江西安远、四代孙朱洪珍迁广西博白脉络，印证粤桂梅朱氏跨省往返迁徙规律` },
+      { id: `13`, title: `《“客家民居博物馆”桥溪村去来》`, source: `凤凰网 / 羊城晚报`, date: `2014-08-23`, topic: `culture`, contrib: `引述朱迪光《梅县朱氏族谱》田野调查，记桥溪守庆公祠“紫阳门第，沛国家声”、继善楼七杠楼尺度、和气合同及致安堂侨商史` },
+      { id: `14`, title: `《朱氏家谱考源》笔记与两份前期研究报告`, source: `笔记本实证汇总`, date: `2026-12-13`, topic: `guangxi`, contrib: `确立“宗沛国公”“朱九公”“从广西入”指向清代外迁广西后回迁或同宗沛国堂九公支系迁入合宗的核心研判框架` }
+    ];
+
+    // =========================================================================
+    // 2. WIDGET 1: VILLAGE REGISTRY FILTER
+    // =========================================================================
+    function filterVillages() {
+      const searchEl = document.getElementById('village-search');
+      const townEl = document.getElementById('town-filter');
+      const resultsEl = document.getElementById('village-results');
+      const summaryEl = document.getElementById('village-summary');
+      if (!searchEl || !townEl || !resultsEl || !summaryEl) return;
+
+      const q = searchEl.value.trim();
+      const town = townEl.value;
+
+      const filtered = VILLAGE_RECORDS.filter(item => {
+        if (town === 'longwen' && item.town !== 'longwen') return false;
+        if (town === 'songkou' && item.town !== 'songkou') return false;
+        if (town === 'key' && item.role === 'normal') return false;
+        if (q) {
+          const hay = `${item.name} ${item.townLabel} ${item.note}`;
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const hasSutianInSongkou = filtered.some(i => i.town === 'songkou' && i.name.includes('苏田'));
+      summaryEl.textContent = `当前匹配 ${filtered.length} 个村级单位（共收录 61 个建制单位：隆文镇 15 ＋ 松口镇 46）。松口镇内“苏田村”检索结果：${hasSutianInSongkou ? '存在' : '0 项（已排除）'}。`;
+
+      if (filtered.length === 0) {
+        resultsEl.innerHTML = `<div class="village-cell" style="grid-column: 1 / -1; padding: 1rem;">未在松口镇（46单位）或隆文镇（15单位）名录中检索到“${escapeHtml(q)}”。提示：可尝试检索“苏田”“苏溪”“田”或点击“重置筛选”。</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = filtered.map(item => {
+        let cls = 'village-cell';
+        if (item.role === 'target') cls += ' is-target';
+        else if (item.role === 'confusable') cls += ' is-confusable';
+        return `
+          <div class="${cls}">
+            <div>
+              <strong>${escapeHtml(item.name)}</strong>
+              <span class="village-note" style="display:block;">${escapeHtml(item.townLabel)} · ${escapeHtml(item.type)}</span>
+            </div>
+            <span class="village-note">${escapeHtml(item.note)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetVillageFilter() {
+      const searchEl = document.getElementById('village-search');
+      const townEl = document.getElementById('town-filter');
+      if (searchEl) searchEl.value = '';
+      if (townEl) townEl.value = 'all';
+      filterVillages();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // =========================================================================
+    // 3. WIDGET 2: D3 VECTOR MIGRATION MAP (Natural Earth 50m, no raster tiles)
+    // =========================================================================
+    let activeStageIndex = 0;
+    let mapSvg = null;
+    let mapProjection = null;
+    let mapRouteLayer = null;
+    let mapPointLayer = null;
+
+    function initMigrationMap() {
+      const container = document.getElementById('migration-map-container');
+      const stagesEl = document.getElementById('migration-stages');
+      if (!container || !stagesEl) return;
+
+      // Render stage selector buttons
+      stagesEl.innerHTML = MIGRATION_STAGES.map((st, idx) => `
+        <button type="button" class="stage-btn ${idx === 0 ? 'active' : ''}" id="stage-btn-${idx}" onclick="selectMigrationStage(${idx})">
+          <span class="stage-meta">${escapeHtml(st.era)}</span>
+          <span class="stage-name">${escapeHtml(st.title)}</span>
+        </button>
+      `).join('');
+
+      updateStageDetail(0);
+
+      if (typeof d3 === 'undefined' || typeof topojson === 'undefined') {
+        renderFallbackMapNotice(container);
+        return;
+      }
+
+      const width = 680;
+      const height = 460;
+
+      mapSvg = d3.select(container)
+        .append('svg')
+        .attr('viewBox', `0 0 ${width} ${height}`)
+        .attr('role', 'img')
+        .attr('aria-label', '朱氏沛国、婺源、宁化、梅县苏田与广西跨省迁徙矢量地图');
+
+      const styles = getComputedStyle(document.documentElement);
+      const colLand = styles.getPropertyValue('--map-land').trim();
+      const colLandChina = styles.getPropertyValue('--map-land-active').trim();
+      const colBorder = styles.getPropertyValue('--map-border').trim();
+      const colRule = styles.getPropertyValue('--outline-variant').trim();
+
+      mapProjection = d3.geoMercator()
+        .center([114.2, 28.0])
+        .scale(1550)
+        .translate([width * 0.52, height * 0.50]);
+
+      const pathGen = d3.geoPath(mapProjection);
+
+      // Subtle graticule
+      const graticule = d3.geoGraticule().step([5, 5]);
+      mapSvg.append('path')
+        .datum(graticule())
+        .attr('d', pathGen)
+        .attr('fill', 'none')
+        .attr('stroke', colRule)
+        .attr('stroke-width', 0.5)
+        .attr('stroke-dasharray', '2 3');
+
+      const baseLayer = mapSvg.append('g');
+      mapRouteLayer = mapSvg.append('g');
+      mapPointLayer = mapSvg.append('g');
+
+      fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json')
+        .then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then(topo => {
+          const countries = topojson.feature(topo, topo.objects.countries);
+          baseLayer.selectAll('path')
+            .data(countries.features)
+            .join('path')
+            .attr('d', pathGen)
+            .attr('fill', d => (d.properties && (d.properties.name === 'China' || d.properties.name === 'Taiwan')) ? colLandChina : colLand)
+            .attr('stroke', colBorder)
+            .attr('stroke-width', 0.9);
+
+          drawMapRoutesAndPoints(activeStageIndex);
+        })
+        .catch(() => {
+          // Pure vector schematic fallback if offline environment blocks fetch
+          baseLayer.append('text')
+            .attr('x', 16)
+            .attr('y', 28)
+            .attr('font-size', 11)
+            .attr('font-family', 'var(--font-label)')
+            .attr('fill', 'var(--on-surface-variant)')
+            .text(`提示：当前离线环境未载入 Natural Earth 外部边界，已自动切换为经纬坐标矢量图。`);
+          drawMapRoutesAndPoints(activeStageIndex);
+        });
+    }
+
+    function renderFallbackMapNotice(container) {
+      container.innerHTML = `<div style="padding:1.5rem; font-family:var(--font-label);">正在初始化经纬坐标迁徙路线图…</div>`;
+    }
+
+    function drawMapRoutesAndPoints(stageIdx) {
+      if (!mapSvg || !mapProjection || !mapRouteLayer || !mapPointLayer) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colPrimary = styles.getPropertyValue('--primary').trim();
+      const colSecondary = styles.getPropertyValue('--secondary').trim();
+      const colTertiary = styles.getPropertyValue('--tertiary').trim();
+      const colInk = styles.getPropertyValue('--on-surface').trim();
+      const colBg = styles.getPropertyValue('--background').trim();
+      const colContext = styles.getPropertyValue('--data-context').trim();
+
+      mapRouteLayer.selectAll('*').remove();
+      mapPointLayer.selectAll('*').remove();
+
+      // Context anchors (historical places mentioned in sources)
+      const anchors = [
+        { name: `沛邑/沛县（沛国公）`, coords: [116.93, 34.73], stage: 0 },
+        { name: `徽州婺源（朱熹祖籍）`, coords: [117.86, 29.25], stage: 1 },
+        { name: `建阳/考亭`, coords: [118.12, 27.33], stage: 2 },
+        { name: `福建宁化`, coords: [116.65, 26.26], stage: 2 },
+        { name: `梅县松源/隆文苏田`, coords: [116.48, 24.56], stage: 3 },
+        { name: `江西安远`, coords: [115.39, 25.13], stage: 4 },
+        { name: `广西容县/岑溪`, coords: [110.55, 22.86], stage: 4 },
+        { name: `广西博白`, coords: [109.98, 22.27], stage: 4 },
+        { name: `广西防城港`, coords: [108.35, 21.68], stage: 4 }
+      ];
+
+      // Draw historical migration arcs up to current stage
+      const routeDefs = [
+        { s: 1, pts: [[116.93, 34.73], [117.86, 29.25]], color: colContext, dash: '4 4' },
+        { s: 2, pts: [[117.86, 29.25], [118.12, 27.33], [116.65, 26.26]], color: colPrimary, dash: 'none' },
+        { s: 3, pts: [[116.65, 26.26], [116.42, 24.68], [116.48, 24.56]], color: colPrimary, dash: 'none' },
+        { s: 4, pts: [[116.48, 24.56], [110.55, 22.86]], color: colSecondary, dash: 'none' },
+        { s: 4, pts: [[116.48, 24.56], [115.39, 25.13], [109.98, 22.27]], color: colSecondary, dash: '5 3' },
+        { s: 4, pts: [[110.55, 22.86], [108.35, 21.68]], color: colSecondary, dash: '3 3' },
+        { s: 5, pts: [[110.55, 22.86], [116.48, 24.56]], color: colTertiary, dash: '6 3', curved: true }
+      ];
+
+      routeDefs.forEach(r => {
+        const isCurrent = r.s === stageIdx;
+        const isPast = r.s < stageIdx;
+        if (!isCurrent && !isPast && stageIdx > 0) return;
+
+        const projected = r.pts.map(p => mapProjection(p));
+        let dStr = '';
+        if (r.curved && projected.length === 2) {
+          const p0 = projected[0];
+          const p1 = projected[1];
+          const mx = (p0[0] + p1[0]) / 2;
+          const my = (p0[1] + p1[1]) / 2 - 42;
+          dStr = `M ${p0[0]} ${p0[1]} Q ${mx} ${my} ${p1[0]} ${p1[1]}`;
+        } else {
+          dStr = projected.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p[0]} ${p[1]}`).join(' ');
+        }
+
+        mapRouteLayer.append('path')
+          .attr('d', dStr)
+          .attr('fill', 'none')
+          .attr('stroke', isCurrent ? r.color : (stageIdx === 0 ? colContext : r.color))
+          .attr('stroke-width', isCurrent ? 3 : 1.6)
+          .attr('stroke-opacity', isCurrent ? 1 : 0.45)
+          .attr('stroke-dasharray', r.dash);
+      });
+
+      // Draw anchor markers
+      anchors.forEach(a => {
+        const pt = mapProjection(a.coords);
+        if (!pt) return;
+        const isFocus = (a.stage === stageIdx) || (stageIdx === 5 && (a.name.includes('苏田') || a.name.includes('容县') || a.name.includes('博白')));
+        const fillCol = isFocus ? (stageIdx === 5 ? colTertiary : (stageIdx === 4 ? colSecondary : colPrimary)) : colBg;
+        const strokeCol = isFocus ? colInk : colContext;
+
+        mapPointLayer.append('circle')
+          .attr('cx', pt[0])
+          .attr('cy', pt[1])
+          .attr('r', isFocus ? 6.5 : 4)
+          .attr('fill', fillCol)
+          .attr('stroke', strokeCol)
+          .attr('stroke-width', isFocus ? 2 : 1.2);
+
+        // Offset labels carefully to prevent collision around Meixian/Fujian
+        let dx = 9;
+        let dy = 4;
+        if (a.name.includes('安远')) { dx = -62; dy = -8; }
+        if (a.name.includes('松源')) { dx = 10; dy = 12; }
+        if (a.name.includes('建阳')) { dx = 10; dy = -4; }
+        if (a.name.includes('防城港')) { dx = -24; dy = 18; }
+        if (a.name.includes('容县')) { dx = -42; dy = -12; }
+        if (a.name.includes('博白')) { dx = -56; dy = 14; }
+
+        mapPointLayer.append('text')
+          .attr('x', pt[0] + dx)
+          .attr('y', pt[1] + dy)
+          .attr('font-size', isFocus ? 11.5 : 9.5)
+          .attr('font-weight', isFocus ? 700 : 400)
+          .attr('font-family', 'var(--font-label)')
+          .attr('fill', isFocus ? colInk : styles.getPropertyValue('--on-surface-variant').trim())
+          .text(a.name);
+      });
+    }
+
+    function selectMigrationStage(idx) {
+      activeStageIndex = idx;
+      for (let i = 0; i < MIGRATION_STAGES.length; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (btn) {
+          if (i === idx) btn.classList.add('active');
+          else btn.classList.remove('active');
+        }
+      }
+      updateStageDetail(idx);
+      drawMapRoutesAndPoints(idx);
+    }
+
+    function updateStageDetail(idx) {
+      const panel = document.getElementById('stage-detail-panel');
+      const st = MIGRATION_STAGES[idx];
+      if (!panel || !st) return;
+      panel.innerHTML = `
+        <div class="stat-label">${escapeHtml(st.era)}</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.1rem; margin-bottom:0.4rem;">${escapeHtml(st.title)}</div>
+        <p style="margin:0; font-size:0.94rem; line-height:1.65;">${escapeHtml(st.summary)}</p>
+      `;
+    }
+
+    // =========================================================================
+    // 4. WIDGET 3: STEMMA SVG & COUPLET MATRIX
+    // =========================================================================
+    function setStemmaView(mode) {
+      ['all', 'sutian', 'yushui'].forEach(k => {
+        const b = document.getElementById(`stemma-btn-${k}`);
+        if (b) {
+          if (k === mode) b.classList.add('btn-active');
+          else b.classList.remove('btn-active');
+        }
+      });
+      renderStemmaSvg(mode);
+    }
+
+    function renderStemmaSvg(mode) {
+      const container = document.getElementById('stemma-svg-container');
+      if (!container) return;
+
+      const hiSutian = mode === 'all' || mode === 'sutian';
+      const hiYushui = mode === 'all' || mode === 'yushui';
+      const opSutian = hiSutian ? '1' : '0.32';
+      const opYushui = hiYushui ? '1' : '0.32';
+
+      container.innerHTML = `
+        <svg viewBox="0 0 880 355" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="朱氏双层宗支世系图：沛国公至婺源朱熹及粤桂分支" style="width:100%; height:auto; display:block;">
+          <!-- Layer bands -->
+          <rect x="10" y="10" width="860" height="72" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="22" y="29" font-size="11" font-family="var(--font-label)" font-weight="700" fill="var(--primary)">第一层：远古郡望大宗（周—唐）</text>
+
+          <rect x="10" y="94" width="860" height="82" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="22" y="113" font-size="11" font-family="var(--font-label)" font-weight="700" fill="var(--secondary)">第二层：宋代近宗法统（徽州婺源紫阳朱氏）</text>
+
+          <rect x="10" y="188" width="860" height="156" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <text x="22" y="207" font-size="11" font-family="var(--font-label)" font-weight="700" fill="var(--on-surface)">第三层：元明清粤东梅县与广西分支平行实证对照</text>
+
+          <!-- Connectors Layer 1 to 2 -->
+          <line x1="250" y1="54" x2="365" y2="54" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="515" y1="54" x2="625" y2="54" stroke="var(--outline)" stroke-width="1.5"/>
+          <path d="M 710 72 L 710 84 L 220 84 L 220 120" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="315" y1="142" x2="405" y2="142" stroke="var(--outline)" stroke-width="1.5"/>
+          <line x1="545" y1="142" x2="635" y2="142" stroke="var(--outline)" stroke-width="1.5"/>
+
+          <!-- Connectors Layer 2 to 3 -->
+          <path d="M 715 166 L 715 180 L 235 180 L 235 218" fill="none" stroke="var(--primary)" stroke-width="1.8" opacity="${opSutian}"/>
+          <path d="M 715 180 L 660 180 L 660 218" fill="none" stroke="var(--secondary)" stroke-width="1.8" opacity="${opYushui}"/>
+          <line x1="235" y1="264" x2="235" y2="282" stroke="var(--primary)" stroke-width="1.8" opacity="${opSutian}"/>
+          <line x1="660" y1="264" x2="660" y2="282" stroke="var(--secondary)" stroke-width="1.8" opacity="${opYushui}"/>
+
+          <!-- Layer 1 Nodes -->
+          <rect x="85" y="34" width="165" height="38" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="167" y="51" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">72世 沛国公 朱秺</text>
+          <text x="167" y="65" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">字世秘 · 东周居沛邑 · 沛国堂</text>
+
+          <rect x="365" y="34" width="150" height="38" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="440" y="51" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">唐 · 朱敬则</text>
+          <text x="440" y="65" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">太宗大臣兼史学家</text>
+
+          <rect x="625" y="34" width="175" height="38" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="712" y="51" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">五代茶院府君 朱瓌</text>
+          <text x="712" y="65" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">吴郡→黄墩→戍婺源始祖</text>
+
+          <!-- Layer 2 Nodes -->
+          <rect x="130" y="120" width="185" height="44" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.6"/>
+          <text x="222" y="139" text-anchor="middle" font-size="12.5" font-family="var(--font-headline)" font-weight="800" fill="var(--on-primary-container)">9世 朱熹（紫阳先生）</text>
+          <text x="222" y="156" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-primary-container)">1130-1200 · 徽州婺源（今江西）</text>
+
+          <rect x="405" y="120" width="140" height="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="475" y="139" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">朱埜（亦作朱野）</text>
+          <text x="475" y="156" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">异文：次房 / 四子（在公）</text>
+
+          <rect x="635" y="120" width="160" height="44" fill="var(--surface-container-low)" stroke="var(--outline)" stroke-width="1.2"/>
+          <text x="715" y="139" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">3世 四房 朱铚</text>
+          <text x="715" y="156" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">入闽及梅州多支共尊枢纽</text>
+
+          <!-- Layer 3 Left: Sutian Branch -->
+          <g opacity="${opSutian}">
+            <rect x="45" y="218" width="380" height="46" fill="var(--background)" stroke="var(--primary)" stroke-width="1.6"/>
+            <text x="235" y="237" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--primary)">【苏田脉】6世孙 朱念二郎（谥肇成公）</text>
+            <text x="235" y="254" text-anchor="middle" font-size="10.5" font-family="var(--font-label)" fill="var(--on-surface)">元朝中后期由福建宁化迁梅县松源葵坑</text>
+
+            <rect x="45" y="282" width="380" height="50" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="235" y="302" text-anchor="middle" font-size="12.5" font-family="var(--font-headline)" font-weight="800" fill="var(--on-primary-container)">肇成五世孙 千四郎公 → 隆文镇苏田村（今苏溪村）</text>
+            <text x="235" y="320" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-primary-container)">清代大量外迁广西容县、岑溪、防城港（及回迁/合宗线索）</text>
+          </g>
+
+          <!-- Layer 3 Right: Yushui & Bobai Branch -->
+          <g opacity="${opYushui}">
+            <rect x="470" y="218" width="380" height="46" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.6"/>
+            <text x="660" y="237" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--secondary)">【玉水—博白脉】涛→癸七→濂→棐→彦炳→万四郎→念九郎</text>
+            <text x="660" y="254" text-anchor="middle" font-size="10.5" font-family="var(--font-label)" fill="var(--on-surface)">梅州城北玉水竹园堂（万一/万二/万三郎）与“九”字辈原型</text>
+
+            <rect x="470" y="282" width="380" height="50" fill="var(--secondary-wash)" stroke="var(--secondary)" stroke-width="1.6"/>
+            <text x="660" y="302" text-anchor="middle" font-size="12" font-family="var(--font-headline)" font-weight="700" fill="var(--on-surface)">茂九公（由梅州迁江西安远）→ 四代孙朱洪珍迁广西博白</text>
+            <text x="660" y="320" text-anchor="middle" font-size="10" font-family="var(--font-label)" fill="var(--on-surface-variant)">实证粤东—赣南—广西同宗沛国/紫阳与“九公”房号传统</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    function renderCouplets() {
+      const selectEl = document.getElementById('couplet-region');
+      const gridEl = document.getElementById('couplet-grid');
+      if (!selectEl || !gridEl) return;
+
+      const region = selectEl.value;
+      const list = region === 'all' ? COUPLETS_DATA : COUPLETS_DATA.filter(c => c.region === region);
+
+      gridEl.innerHTML = list.map(item => {
+        let highlighted = escapeHtml(item.lines);
+        item.keywords.forEach(kw => {
+          const escKw = escapeHtml(kw);
+          highlighted = highlighted.replace(new RegExp(escKw, 'g'), `<span class="couplet-highlight">${escKw}</span>`);
+        });
+        return `
+          <div class="couplet-card">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem;">
+              <span class="tag">${escapeHtml(item.regionLabel)}</span>
+              <span class="tag-muted">${escapeHtml(item.source)}</span>
+            </div>
+            <div style="font-family:var(--font-label); font-weight:700; font-size:0.88rem; margin-top:0.25rem; color:var(--on-surface-variant);">
+              ${escapeHtml(item.hall)}
+            </div>
+            <div class="couplet-lines">${highlighted}</div>
+            <p style="margin:0; font-size:0.88rem; color:var(--on-surface-variant);">${escapeHtml(item.note)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. WIDGET 4: HYPOTHESIS & CLUE CHECKER
+    // =========================================================================
+    function evaluateClues() {
+      const box = document.getElementById('clue-diagnosis');
+      if (!box) return;
+
+      const peiguo = Boolean(document.getElementById('clue-peiguo') && document.getElementById('clue-peiguo').checked);
+      const wuyuan = Boolean(document.getElementById('clue-wuyuan') && document.getElementById('clue-wuyuan').checked);
+      const qiansilang = Boolean(document.getElementById('clue-qiansilang') && document.getElementById('clue-qiansilang').checked);
+      const jiugong = Boolean(document.getElementById('clue-jiugong') && document.getElementById('clue-jiugong').checked);
+      const gxplace = Boolean(document.getElementById('clue-gxplace') && document.getElementById('clue-gxplace').checked);
+      const maojiu = Boolean(document.getElementById('clue-maojiu') && document.getElementById('clue-maojiu').checked);
+
+      let verdictTitle = '';
+      let verdictBody = '';
+      let nextAction = '';
+
+      if (qiansilang && gxplace && jiugong) {
+        verdictTitle = `高度指向【假说甲】：隆文苏田千四郎公后裔清代外迁广西后的“回迁归宗”`;
+        verdictBody = `因谱中同时出现苏田开基祖（千四郎/肇成公）与苏田外迁桂省高发地（容县/岑溪/防城港），“朱九公”当系迁桂后确立的近世房祖，“从广西入”系其后裔返归梅县隆文祖地的真实回迁记录，且仍尊沛国公与婺源朱熹为共祖。`;
+        nextAction = `优先核对1998年版《梅县朱氏族谱》中《千四郎公在隆文苏田村世系》的清代外迁分支列表。`;
+      } else if (maojiu && jiugong) {
+        verdictTitle = `高度指向【假说乙 / 玉水茂九公关联支】：粤桂同宗“沛国堂”跨支迁入与合宗`;
+        verdictBody = `“茂德允伯…”字辈或博白/安远/茂九公线索，直接呼应《梅州玉水古村族谱》与广西博白茂山村谱载，证实其属于与苏田同尊“沛国公”和“朱熹”的另一支梅州—广西往返房派，在隆文一带与苏田朱氏联宗合谱。`;
+        nextAction = `重点核对玉水村竹园堂、广西博白茂山村朱氏世系，比对“念九郎—茂九公”至“九公”之间的世代衔接。`;
+      } else if (peiguo && wuyuan && jiugong) {
+        verdictTitle = `典型复合特征：同时符合“回迁归宗（假说甲）”与“同宗合宗（假说乙）”双重候选路径`;
+        verdictBody = `家谱写宗“沛国公”且传“出自江西婺源”，已完全确认属于梅县正统朱氏宗支体系（即隆文镇苏溪/古苏田村朱氏大宗圈）。由于公开网络目录未直接列出“朱九公”，现阶段两类解释均具有高度历史合理性。`;
+        nextAction = `打开纸本家谱，重点查找两项分水岭信息：（1）“朱九公”之上是否见“千四郎/肇成”；（2）“从广西入”前是否明载具体广西州县名（如容县、岑溪、防城港或博白）。`;
+      } else if (peiguo || wuyuan) {
+        verdictTitle = `宗支总纲确认：确属“紫阳门第，沛国家声”梅州朱氏正统谱系`;
+        verdictBody = `虽部分近世分支线索尚未勾选，但“沛国公（朱秺）”与“江西婺源（朱熹）”已确立无疑，建议结合隆文镇苏溪村（古苏田坪）田野查访继续补全近五代世系。`;
+        nextAction = `核实祖屋堂号匾额及高曾祖父辈字辈诗，排除同村赖氏孝庄公祠或松口涧田/车田地名混称干扰。`;
+      } else {
+        verdictTitle = `待输入更多谱牒核心特征以生成匹配研判`;
+        verdictBody = `当前未勾选核心祖讳或地名特征。若家族实系松口/隆文一带非朱姓家族，或全无相关谱记，建议先核实母系、祖母来源或本姓堂号。`;
+        nextAction = `请尝试勾选上方已知线索，或查阅第六章实地核查清单。`;
+      }
+
+      box.innerHTML = `
+        <div class="stat-label" style="color:var(--primary);">实时研判输出（严格基于所勾选特征与既有文献逻辑）</div>
+        <div style="font-family:var(--font-headline); font-weight:700; font-size:1.12rem; margin-bottom:0.4rem;">${escapeHtml(verdictTitle)}</div>
+        <p style="margin-bottom:0.5rem; font-size:0.94rem;">${escapeHtml(verdictBody)}</p>
+        <div style="font-family:var(--font-label); font-size:0.85rem; color:var(--secondary); font-weight:700;">
+          建议下一步动作：${escapeHtml(nextAction)}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. WIDGET 5: CHART.JS DATA VISUALIZATIONS
+    // =========================================================================
+    let zhuChartInstance = null;
+
+    function initZhuChart() {
+      switchChartMode('pop');
+    }
+
+    function switchChartMode(mode) {
+      const btnPop = document.getElementById('chart-btn-pop');
+      const btnQiaoxi = document.getElementById('chart-btn-qiaoxi');
+      const noteEl = document.getElementById('chart-source-note');
+      const canvas = document.getElementById('zhu-data-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      if (btnPop && btnQiaoxi) {
+        if (mode === 'pop') {
+          btnPop.classList.add('btn-active');
+          btnQiaoxi.classList.remove('btn-active');
+        } else {
+          btnQiaoxi.classList.add('btn-active');
+          btnPop.classList.remove('btn-active');
+        }
+      }
+
+      const styles = getComputedStyle(document.documentElement);
+      const col1 = styles.getPropertyValue('--data-1').trim();
+      const col2 = styles.getPropertyValue('--data-2').trim();
+      const col3 = styles.getPropertyValue('--data-3').trim();
+      const colContext = styles.getPropertyValue('--data-context').trim();
+      const colText = styles.getPropertyValue('--on-surface').trim();
+      const colMuted = styles.getPropertyValue('--on-surface-variant').trim();
+      const colGrid = styles.getPropertyValue('--outline-variant').trim();
+
+      if (zhuChartInstance) {
+        zhuChartInstance.destroy();
+        zhuChartInstance = null;
+      }
+
+      if (mode === 'pop') {
+        if (noteEl) {
+          noteEl.textContent = `来源：客家通《朱姓客家祠堂楹联》引《中国姓氏·三百大姓》（全国朱姓约1500多万人，苏豫皖浙粤占约44%，湘鲁鄂川赣冀沪占约34%，其余省区约22%；客家人中广东最多）。`;
+        }
+        zhuChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: [
+              `苏·豫·皖·浙·粤（核心5省，含江苏约15%）`,
+              `湘·鲁·鄂·川·赣·云·冀·沪（次高8省市）`,
+              `全国其他省区（含广西、福建等）`
+            ],
+            datasets: [{
+              label: `占全国朱姓总人口（1500万+）比例 (%)`,
+              data: [44, 34, 22],
+              backgroundColor: [col1, col2, colContext],
+              borderWidth: 0,
+              borderRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: 'y',
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: `全国朱姓人口省区集中度分布（中国第13常见姓，总人口1500万+）`,
+                align: 'start',
+                color: colText,
+                font: { size: 14, weight: '700' }
+              }
+            },
+            scales: {
+              x: {
+                max: 50,
+                ticks: { color: colMuted, callback: v => `${v}%` },
+                grid: { color: colGrid }
+              },
+              y: {
+                ticks: { color: colText, font: { size: 12, weight: '600' } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      } else {
+        if (noteEl) {
+          noteEl.textContent = `来源：《羊城晚报》2014年《“客家民居博物馆”桥溪村去来》（全村现有户籍235人、常住50余人，而旅居海外及港澳台侨胞高达6000余人，直观反映梅县朱氏侨乡特征）。`;
+        }
+        zhuChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: [
+              `村内常住人口（约50+人）`,
+              `村内户籍人口（235人）`,
+              `海外及港澳台侨胞（6000+人）`
+            ],
+            datasets: [{
+              label: `梅县雁洋桥溪村人口结构实录（人）`,
+              data: [55, 235, 6000],
+              backgroundColor: [colContext, col2, col1],
+              borderWidth: 0,
+              borderRadius: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              title: {
+                display: true,
+                text: `梅县朱氏典型侨乡（桥溪村）留守与海外侨胞数量对比（单位：人）`,
+                align: 'start',
+                color: colText,
+                font: { size: 14, weight: '700' }
+              }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { color: colMuted },
+                grid: { color: colGrid }
+              },
+              x: {
+                ticks: { color: colText, font: { size: 12, weight: '600' } },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 7. WIDGET 6: SOURCE LEDGER FILTER
+    // =========================================================================
+    function renderSourceLedger() {
+      const sel = document.getElementById('source-topic-filter');
+      const tbody = document.getElementById('source-ledger-body');
+      if (!sel || !tbody) return;
+
+      const topic = sel.value;
+      const rows = topic === 'all' ? SOURCE_LEDGER : SOURCE_LEDGER.filter(r => r.topic === topic);
+
+      const topicLabels = {
+        geo: `地名区划`,
+        wuyuan: `婺源与苏田世系`,
+        peiguo: `沛国公与楹联`,
+        guangxi: `朱九公与粤桂迁徙`,
+        culture: `民居与宗族文化`
+      };
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td class="num-col"><strong>${escapeHtml(r.id)}</strong></td>
+          <td><strong>${escapeHtml(r.title)}</strong></td>
+          <td>${escapeHtml(r.source)}<br><span class="tag-muted">${escapeHtml(r.date)}</span></td>
+          <td><span class="tag">${escapeHtml(topicLabels[r.topic] || r.topic)}</span></td>
+          <td>${escapeHtml(r.contrib)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', function() {
+      filterVillages();
+      initMigrationMap();
+      renderStemmaSvg('all');
+      renderCouplets();
+      evaluateClues();
+      initZhuChart();
+      renderSourceLedger();
+    });
+  </script>
+</body>
+</html>

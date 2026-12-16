@@ -5,7 +5,7 @@ type: article
 location: 苏州 · 沧浪亭
 description: 五百九十四位吴地名贤，从泰伯让王到顾炎武——一部刻在墙上的苏州通史。游此祠，等于读了一遍吴地三千年。
 tags: [苏州, 园林, 沧浪亭, 五百名贤祠, 泰伯, 范仲淹, 顾炎武, 周苏宁]
-series: canglinting-report
+series: canglangting-report
 part: 3
 chapter: 16
 ---

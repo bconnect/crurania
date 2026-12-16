@@ -1,0 +1,237 @@
+---
+/* 沧浪亭志 · 七万字旗舰专文
+   独立页面——三篇17章全卷渲染
+   数据源：src/content/suzhou/canglangting-report/part*.md */
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import IsoCanglangting from '../../../components/suzhou/garden-maps/IsoCanglangting.astro';
+
+// 按篇-章排序导入全部17章（独立目录，不走 suzhou collection）
+const modules = import.meta.glob('../../../content/canglangting-report/part?-??-chapter*.md', { eager: true });
+
+interface Chapter {
+  id: string;
+  part: number;
+  chapter: number;
+  title: string;
+  description: string;
+  Content: any;
+}
+
+const chapters: Chapter[] = Object.entries(modules)
+  .map(([path, mod]: [string, any]) => {
+    const fname = path.split('/').pop()!.replace('.md', '');
+    const part = parseInt(fname.split('-')[0].replace('part', ''));
+    const chapter = parseInt(fname.split('-')[1]);
+    return {
+      id: fname,
+      part,
+      chapter,
+      title: mod.frontmatter?.title ?? fname,
+      description: mod.frontmatter?.description ?? '',
+      Content: mod.default,
+    };
+  })
+  .sort((a, b) => a.part - b.part || a.chapter - b.chapter);
+
+const parts = [
+  { num: 1, title: '上篇 · 历史', subtitle: '沧浪之水——九百年的兴废与文脉', range: '第1—5章' },
+  { num: 2, title: '中篇 · 园林志', subtitle: '一部空间的诗学', range: '第6—11章' },
+  { num: 3, title: '下篇 · 人文', subtitle: '藏在石头里的人心', range: '第12—17章' },
+];
+---
+
+<Base title="沧浪亭志 · 九百年园林史" description="三篇十七章，三万五千言。从五代吴越到世界遗产，从苏舜钦到颜文樑——中国园林史上最重要的一座园子，一部可以走进去读的哲学书。">
+  <Header current="travel" />
+
+  <!-- ════════ 卷首 ════════ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-kicker">CRURANIA · 苏州专题 · 旗舰长文</p>
+      <h1 class="hero-title">沧浪亭志</h1>
+      <p class="hero-sub">九百年园林史 · 三篇十七章</p>
+      <div class="hero-rule"></div>
+      <p class="hero-lede">
+        凡一代文化之兴衰，观其园林而可知。园林非土木之事，乃一代士夫精神之所寄。
+        园之废兴，即人之出处；人之出处，即国之治乱。
+      </p>
+      <p class="hero-lede">
+        此园九百年，实与赵宋以降江南文运相终始。本志三篇——上篇考其兴废，
+        中篇志其营造，下篇发其人文——庶几读园者兼可读史焉。
+      </p>
+      <div class="iso-wrap">
+        <IsoCanglangting />
+        <p class="iso-note">轴测手绘游览图 · 手绘示意，非实测</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ 目录 ════════ -->
+  <section class="toc" id="toc">
+    <div class="toc-inner">
+      <h2 class="toc-title">目 录</h2>
+      {parts.map((p) => (
+        <div class="toc-part">
+          <div class="toc-part-head">
+            <span class="toc-part-label">{p.title}</span>
+            <span class="toc-part-range">{p.range}</span>
+          </div>
+          <p class="toc-part-sub">{p.subtitle}</p>
+          <ol class="toc-list">
+            {chapters.filter((c) => c.part === p.num).map((c) => (
+              <li>
+                <a href={`#ch-${c.part}-${c.chapter}`}>
+                  <span class="toc-ch-num">{c.chapter}</span>
+                  <span class="toc-ch-title">{c.title.split('·').pop()!.trim()}</span>
+                  {c.description && <span class="toc-ch-desc">{c.description}</span>}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ════════ 正文 ════════ -->
+  <article class="body">
+    {chapters.map((ch, i) => {
+      const prev = chapters[i - 1];
+      const next = chapters[i + 1];
+      const isFirstOfPart = !prev || prev.part !== ch.part;
+      const part = parts.find((p) => p.num === ch.part)!;
+      return (
+        <>
+          {isFirstOfPart && (
+            <div class="part-divider" id={`part-${ch.part}`}>
+              <div class="part-divider-inner">
+                <span class="part-label">{part.title}</span>
+                <span class="part-sub">{part.subtitle}</span>
+                <span class="part-range">{part.range}</span>
+              </div>
+            </div>
+          )}
+          <section class="chapter" id={`ch-${ch.part}-${ch.chapter}`}>
+            <div class="chapter-inner">
+              <ch.Content />
+              <nav class="chapter-nav">
+                {prev ? (
+                  <a href={`#ch-${prev.part}-${prev.chapter}`} class="nav-prev">
+                    <span class="nav-arrow">←</span>
+                    <span class="nav-label">{prev.title.split('·').pop()!.trim()}</span>
+                  </a>
+                ) : <span />}
+                {next ? (
+                  <a href={`#ch-${next.part}-${next.chapter}`} class="nav-next">
+                    <span class="nav-label">{next.title.split('·').pop()!.trim()}</span>
+                    <span class="nav-arrow">→</span>
+                  </a>
+                ) : <span />}
+              </nav>
+            </div>
+          </section>
+        </>
+      );
+    })}
+  </article>
+
+  <!-- ════════ 卷尾 ════════ -->
+  <section class="colophon">
+    <div class="colophon-inner">
+      <p class="colophon-sig">全文完</p>
+      <p class="colophon-text">
+        本志主要参考：周苏宁《沧浪亭》（古吴轩出版社，1998年）；陈从周《说园》；
+        曹林娣《凝固的诗》《静读园林》；刘敦桢《苏州古典园林》；朱良志《中国美学十五讲》。
+      </p>
+      <p class="colophon-text">
+        引用随文标注，存疑处两说并存。考据如有疏漏，敬请方家指正。
+      </p>
+      <div class="colophon-links">
+        <a href="/travel/suzhou/">← 返回苏州专题</a>
+        <a href="/travel/suzhou/garden-canglangting/">沧浪亭 · 名园小传 →</a>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</Base>
+
+<style>
+  /* ─── 卷首 ─── */
+  .hero { padding: 100px 24px 0; background: linear-gradient(180deg, #fdf9ee 0%, var(--paper) 100%); }
+  .hero-inner { max-width: 44em; margin: 0 auto; text-align: center; }
+  .hero-kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .3em; color: var(--dawn); margin-bottom: 28px; }
+  .hero-title { font-family: var(--serif); font-size: clamp(48px, 10vw, 84px); font-weight: 900; letter-spacing: .08em; line-height: 1.1; color: var(--ink); }
+  .hero-sub { font-family: var(--serif); font-size: clamp(15px, 2.5vw, 20px); letter-spacing: .4em; color: var(--gray); margin-top: 16px; }
+  .hero-rule { width: 60px; height: 3px; background: var(--dawn); margin: 36px auto; }
+  .hero-lede { font-family: var(--serif); font-size: 16px; line-height: 2; color: var(--ink); text-align: justify; margin-bottom: 1em; }
+  .iso-wrap { max-width: 640px; margin: 48px auto 0; }
+  .iso-note { text-align: center; font-family: var(--mono); font-size: 11px; color: var(--gray); letter-spacing: .1em; margin-top: 10px; }
+
+  /* ─── 目录 ─── */
+  .toc { padding: 64px 24px; }
+  .toc-inner { max-width: 44em; margin: 0 auto; }
+  .toc-title { font-family: var(--serif); font-size: 28px; letter-spacing: .5em; text-align: center; color: var(--ink); margin-bottom: 48px; }
+  .toc-part { margin-bottom: 40px; }
+  .toc-part-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; margin-bottom: 4px; }
+  .toc-part-label { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); }
+  .toc-part-range { font-family: var(--mono); font-size: 11px; color: var(--gray); letter-spacing: .1em; }
+  .toc-part-sub { font-size: 13px; color: var(--gray); margin: 6px 0 14px; font-family: var(--serif); letter-spacing: .05em; }
+  .toc-list { list-style: none; padding: 0; }
+  .toc-list li { border-bottom: 1px solid var(--line); }
+  .toc-list a { display: flex; align-items: baseline; gap: 14px; padding: 12px 4px; text-decoration: none; color: var(--ink); transition: background .15s; }
+  .toc-list a:hover { background: #fdf9ee; }
+  .toc-ch-num { font-family: var(--mono); font-size: 12px; color: var(--dawn); min-width: 24px; }
+  .toc-ch-title { font-family: var(--serif); font-size: 16px; font-weight: 500; }
+  .toc-ch-desc { font-size: 12.5px; color: var(--gray); margin-left: auto; text-align: right; max-width: 50%; }
+
+  /* ─── 篇分隔 ─── */
+  .part-divider { padding: 80px 24px 40px; text-align: center; }
+  .part-divider-inner { max-width: 44em; margin: 0 auto; }
+  .part-label { display: block; font-family: var(--serif); font-size: clamp(26px, 5vw, 38px); font-weight: 700; letter-spacing: .15em; color: var(--ink); }
+  .part-sub { display: block; font-family: var(--serif); font-size: 15px; color: var(--gray); margin-top: 10px; letter-spacing: .1em; }
+  .part-range { display: block; font-family: var(--mono); font-size: 11px; color: var(--dawn); letter-spacing: .2em; margin-top: 8px; }
+
+  /* ─── 正文 ─── */
+  .chapter { padding: 0 24px; }
+  .chapter-inner { max-width: 40em; margin: 0 auto; }
+  .chapter-inner :global(h2) { font-family: var(--serif); font-size: clamp(24px, 4vw, 32px); font-weight: 700; margin: 48px 0 8px; letter-spacing: .05em; scroll-margin-top: 80px; }
+  .chapter-inner :global(h3) { font-family: var(--serif); font-size: 19px; font-weight: 600; margin: 36px 0 10px; color: var(--ink); }
+  .chapter-inner :global(p) { font-size: 16px; line-height: 1.9; margin-bottom: 1.2em; text-align: justify; }
+  .chapter-inner :global(blockquote) { margin: 28px 0; padding: 20px 28px; border-left: 3px solid var(--dawn); background: #fdf9ee; font-family: var(--serif); font-size: 15px; line-height: 1.9; color: var(--ink); }
+  .chapter-inner :global(blockquote p) { margin-bottom: .6em; }
+  .chapter-inner :global(figure) { margin: 32px 0; }
+  .chapter-inner :global(figure img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .chapter-inner :global(figcaption) { font-size: 12.5px; color: var(--gray); font-family: var(--mono); letter-spacing: .05em; margin-top: 10px; text-align: center; }
+  .chapter-inner :global(.bleed) { margin: 36px calc(50% - 50vw + 24px); }
+  .chapter-inner :global(.bleed figure img) { border: none; }
+  .chapter-inner :global(ol), .chapter-inner :global(ul) { padding-left: 1.5em; margin-bottom: 1.2em; }
+  .chapter-inner :global(li) { font-size: 15.5px; line-height: 1.8; margin-bottom: .5em; }
+  .chapter-inner :global(table) { width: 100%; border-collapse: collapse; margin: 28px 0; font-size: 14px; }
+  .chapter-inner :global(th) { font-family: var(--serif); font-weight: 600; border-bottom: 2px solid var(--ink); padding: 10px 8px; text-align: left; }
+  .chapter-inner :global(td) { border-bottom: 1px solid var(--line); padding: 10px 8px; }
+  .chapter-inner :global(hr) { border: none; border-top: 1px solid var(--line); margin: 36px 0; }
+
+  /* ─── 章节导航 ─── */
+  .chapter-nav { display: flex; justify-content: space-between; align-items: center; margin: 40px 0 64px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .chapter-nav a { display: flex; align-items: center; gap: 8px; font-family: var(--serif); font-size: 14px; color: var(--gray); text-decoration: none; transition: color .15s; max-width: 45%; }
+  .chapter-nav a:hover { color: var(--dawn); }
+  .nav-arrow { font-size: 18px; }
+  .nav-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ─── 卷尾 ─── */
+  .colophon { padding: 64px 24px 80px; border-top: 2px solid var(--ink); margin-top: 40px; }
+  .colophon-inner { max-width: 40em; margin: 0 auto; text-align: center; }
+  .colophon-sig { font-family: var(--serif); font-size: 22px; letter-spacing: .5em; color: var(--ink); margin-bottom: 24px; }
+  .colophon-text { font-size: 13.5px; line-height: 1.8; color: var(--gray); margin-bottom: 1em; }
+  .colophon-links { display: flex; justify-content: center; gap: 32px; margin-top: 32px; }
+  .colophon-links a { font-family: var(--mono); font-size: 12px; color: var(--dawn); letter-spacing: .08em; }
+
+  /* ─── 响应式 ─── */
+  @media (max-width: 700px) {
+    .toc-ch-desc { display: none; }
+    .chapter-inner :global(.bleed) { margin: 28px 0; }
+    .colophon-links { flex-direction: column; gap: 12px; }
+  }
+</style>

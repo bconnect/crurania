@@ -5,7 +5,6 @@
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
-import IsoCanglangting from '../../../components/suzhou/garden-maps/IsoCanglangting.astro';
 
 // 按篇-章排序导入全部17章（独立目录，不走 suzhou collection）
 const modules = import.meta.glob('../../../content/canglangting-report/part?-??-chapter*.md', { eager: true });
@@ -61,8 +60,8 @@ const parts = [
         中篇志其营造，下篇发其人文——庶几读园者兼可读史焉。
       </p>
       <div class="iso-wrap">
-        <IsoCanglangting />
-        <p class="iso-note">轴测手绘游览图 · 手绘示意，非实测</p>
+        <img src="/images/suzhou/canglangting-guide-map.webp" alt="沧浪亭游览导览地图 · 水山借景" width="1600" height="900" loading="eager" />
+        <p class="iso-note">沧浪亭游览导览地图 · 手绘示意，非实测</p>
       </div>
     </div>
   </section>

@@ -1,7 +1,7 @@
 ---
 /* 沧浪亭手绘导览地图 · 建筑标注覆盖层
-   底图：用户自制导览地图（裁切地图插画区）
-   标注位置：按原图 1180×1060 的百分比坐标 */
+   底图：用户自制完整导览地图（1600×900 webp）
+   标注位置：按完整 webp 的百分比坐标（由裁切版坐标换算） */
 
 interface Marker {
   n: number;        // 编号
@@ -13,31 +13,31 @@ interface Marker {
 }
 
 const markers: Marker[] = [
-  { n: 1,  name: '沧浪亭',       x: 53.4, y: 34.9, side: 'left',  note: '山巅主亭' },
-  { n: 2,  name: '面水轩',       x: 65.3, y: 15.6, side: 'left',  note: '临水画舫' },
-  { n: 3,  name: '观鱼处',       x: 15.7, y: 22.6, side: 'right', note: '临岸戏鳞' },
-  { n: 4,  name: '藕花水榭',     x: 39.8, y: 18.9, side: 'left',  note: '赏荷观水' },
-  { n: 5,  name: '明道堂',       x: 74.6, y: 67.9, side: 'left',  note: '园中主体建筑' },
-  { n: 6,  name: '五百名贤祠',   x: 91.5, y: 76.4, side: 'left',  note: '594尊石刻画像' },
-  { n: 7,  name: '仰止亭',       x: 72.9, y: 84.9, side: 'left',  note: '高山仰止' },
-  { n: 8,  name: '翠玲珑',       x: 10.2, y: 61.3, side: 'right', note: '竹馆' },
-  { n: 9,  name: '复廊·东段',    x: 83.1, y: 45.3, side: 'left',  note: '108式漏窗' },
-  { n: 10, name: '复廊·南段',    x: 46.6, y: 80.2, side: 'left',  note: '' },
-  { n: 11, name: '闻妙香室',     x: 5.1,  y: 55.0, side: 'right', note: '植梅' },
-  { n: 12, name: '锄月轩',       x: 8.0,  y: 73.0, side: 'right', note: '' },
-  { n: 13, name: '御碑亭',       x: 37.0, y: 88.5, side: 'right', note: '康熙·乾隆御碑' },
-  { n: 14, name: '看山楼',       x: 3.0,  y: 66.0, side: 'right', note: '远眺天平灵岩' },
-  { n: 15, name: '瑶华境界',     x: 94.0, y: 61.0, side: 'left',  note: '印心石屋·看山楼' },
+  { n: 1,  name: '沧浪亭',       x: 49.6, y: 46.4, side: 'left',  note: '山巅主亭' },
+  { n: 2,  name: '面水轩',       x: 54.8, y: 33.0, side: 'left',  note: '临水画舫' },
+  { n: 3,  name: '观鱼处',       x: 33.3, y: 37.9, side: 'right', note: '临岸戏鳞' },
+  { n: 4,  name: '藕花水榭',     x: 43.7, y: 35.3, side: 'left',  note: '赏荷观水' },
+  { n: 5,  name: '明道堂',       x: 58.8, y: 69.3, side: 'left',  note: '园中主体建筑' },
+  { n: 6,  name: '五百名贤祠',   x: 66.2, y: 75.2, side: 'left',  note: '594尊石刻画像' },
+  { n: 7,  name: '仰止亭',       x: 58.1, y: 81.0, side: 'left',  note: '高山仰止' },
+  { n: 8,  name: '翠玲珑',       x: 30.9, y: 64.7, side: 'right', note: '竹馆' },
+  { n: 9,  name: '复廊·东段',    x: 62.5, y: 53.6, side: 'left',  note: '108式漏窗' },
+  { n: 10, name: '复廊·南段',    x: 46.7, y: 77.8, side: 'left',  note: '' },
+  { n: 11, name: '闻妙香室',     x: 28.7, y: 60.3, side: 'right', note: '植梅' },
+  { n: 12, name: '锄月轩',       x: 29.9, y: 72.8, side: 'right', note: '' },
+  { n: 13, name: '御碑亭',       x: 42.5, y: 83.5, side: 'right', note: '康熙·乾隆御碑' },
+  { n: 14, name: '看山楼',       x: 27.8, y: 67.9, side: 'right', note: '远眺天平灵岩' },
+  { n: 15, name: '瑶华境界',     x: 67.3, y: 64.5, side: 'left',  note: '印心石屋·看山楼' },
 ];
 ---
 
 <div class="annotated-map">
   <div class="map-container">
     <img
-      src="/images/suzhou/canglangting-map-annotated.webp"
+      src="/images/suzhou/canglangting-guide-map.webp"
       alt="沧浪亭手绘导览地图（建筑标注版）"
-      width="1180"
-      height="1060"
+      width="1600"
+      height="900"
       loading="lazy"
     />
     {markers.map((m) => (

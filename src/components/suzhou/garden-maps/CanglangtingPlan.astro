@@ -1,0 +1,201 @@
+---
+/* 沧浪亭 · 全园建筑文物导览平面图
+   数据依据：周苏宁《沧浪亭》+ 现场测绘公开资料 + OSM
+   比例示意，非实测 */
+---
+
+<svg viewBox="0 0 900 720" role="img" aria-label="沧浪亭全园导览平面图" class="canglangting-plan">
+  <defs>
+    <style>
+      .bg { fill: #f5f0e1; }
+      .water { fill: #b8d4e3; }
+      .water-line { stroke: #7fa8c0; stroke-width: .8; fill: none; opacity: .5; }
+      .wall { stroke: #8a7d63; stroke-width: 2.5; fill: none; }
+      .wall-thin { stroke: #8a7d63; stroke-width: 1.2; fill: none; }
+      .building { fill: #d4c4a8; stroke: #6b5e4a; stroke-width: 1.2; }
+      .building-label { font-family: 'Noto Serif SC','Songti SC',serif; font-size: 12px; font-weight: 700; fill: #2c3531; }
+      .relic { fill: #c9a84c; stroke: #8a6d1f; stroke-width: 1; }
+      .relic-label { font-family: 'Noto Serif SC','Songti SC',serif; font-size: 10px; fill: #7a651f; }
+      .path { stroke: #a89878; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+      .hill { fill: #c8be9e; stroke: #a89878; stroke-width: .8; }
+      .garden { fill: #b8cca0; opacity: .4; }
+      .bamboo { fill: #8faa78; opacity: .3; }
+      .plum { fill: #d4a0a0; opacity: .25; }
+      .arrow { fill: none; stroke: #A94442; stroke-width: 1.2; marker-end: url(#arr); }
+      .zone-label { font-family: 'Noto Serif SC','Songti SC',serif; font-size: 11px; font-weight: 600; fill: #A94442; letter-spacing: .15em; }
+      .compass { font-size: 14px; fill: #2c3531; }
+      .num-badge { fill: #A94442; }
+      .num-text { font-family: 'Noto Serif SC',serif; font-size: 9px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .callout { font-family: 'Noto Serif SC','Songti SC',serif; font-size: 10.5px; fill: #2c3531; }
+    </style>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#A94442"/>
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="900" height="720" class="bg"/>
+
+  <!-- ═══ 葑溪（园外水系·北面+西面）═══ -->
+  <path class="water" d="M 0,80 L 900,80 L 900,0 L 0,0 Z"/>
+  <path class="water" d="M 0,0 L 80,0 L 80,720 L 0,720 Z"/>
+  <text x="450" y="55" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="14" fill="#4a7a9a" font-weight="600">葑 溪（园外 · 借景水系）</text>
+  <path class="water-line" d="M 100,35 q 50,-8 100,0 q 50,8 100,0"/>
+  <path class="water-line" d="M 350,40 q 50,-6 100,0 q 50,6 100,0"/>
+  <path class="water-line" d="M 600,32 q 50,-8 100,0 q 50,8 100,0"/>
+  <text x="40" y="400" text-anchor="middle" font-family="'Noto Serif SC',serif" font-size="12" fill="#4a7a9a" transform="rotate(-90 40 400)">葑溪故道</text>
+
+  <!-- ═══ 园墙 ═══ -->
+  <!-- 主园轮廓（不规则矩形，南北长，东西窄） -->
+  <path class="wall" d="M 80,80 L 880,80 L 880,680 L 80,680 Z"/>
+  <!-- 内部分隔墙 -->
+  <path class="wall-thin" d="M 480,80 L 480,680"/>
+
+  <!-- ═══ 西北区：竹林（翠玲珑）═══ -->
+  <rect x="90" y="90" width="180" height="280" class="bamboo"/>
+  <text x="180" y="115" text-anchor="middle" class="zone-label">竹林区</text>
+
+  <!-- 翠玲珑（竹馆） -->
+  <rect x="130" y="140" width="70" height="45" class="building"/>
+  <text x="165" y="205" text-anchor="middle" class="building-label">翠玲珑</text>
+  <text x="165" y="220" text-anchor="middle" class="relic-label">竹馆 · 苏舜钦诗意</text>
+
+  <!-- 看山楼 -->
+  <rect x="230" y="230" width="55" height="40" class="building"/>
+  <text x="257" y="288" text-anchor="middle" class="building-label">看山楼</text>
+  <text x="257" y="303" text-anchor="middle" class="relic-label">远眺天平灵岩</text>
+
+  <!-- 闻妙香室（梅） -->
+  <rect x="110" y="290" width="55" height="40" class="building"/>
+  <circle cx="137" cy="350" r="25" class="plum"/>
+  <text x="137" y="390" text-anchor="middle" class="building-label">闻妙香室</text>
+  <text x="137" y="405" text-anchor="middle" class="relic-label">植梅 · 冬日冷香</text>
+
+  <!-- 锄月轩 -->
+  <rect x="220" y="340" width="50" height="38" class="building"/>
+  <text x="245" y="398" text-anchor="middle" class="building-label">锄月轩</text>
+
+  <!-- ═══ 中央：假山 + 沧浪亭 ═══ -->
+  <!-- 土山（不规则椭圆） -->
+  <ellipse cx="350" cy="280" rx="120" ry="90" class="hill"/>
+  <text x="350" y="200" text-anchor="middle" class="zone-label" font-size="10">土山 · 全园主脊</text>
+
+  <!-- 沧浪亭（山顶石亭） -->
+  <rect x="325" y="245" width="50" height="50" class="building" rx="3"/>
+  <rect x="330" y="250" width="40" height="40" fill="#e8dfc8" stroke="#6b5e4a" stroke-width=".8" rx="2"/>
+  <text x="350" y="235" text-anchor="middle" class="building-label" font-size="13">沧浪亭</text>
+  <text x="350" y="315" text-anchor="middle" class="relic-label">石柱石梁 · 山之巅</text>
+
+  <!-- 御碑亭（康熙乾隆御碑） -->
+  <rect x="260" y="165" width="35" height="28" class="relic" rx="2"/>
+  <text x="277" y="155" text-anchor="middle" class="relic-label">御碑亭</text>
+  <text x="277" y="212" text-anchor="middle" class="relic-label">康熙·乾隆御碑</text>
+
+  <!-- 仰止亭 -->
+  <rect x="420" y="180" width="35" height="28" class="building"/>
+  <text x="437" y="170" text-anchor="middle" class="building-label">仰止亭</text>
+  <text x="437" y="226" text-anchor="middle" class="relic-label">高山仰止</text>
+
+  <!-- 盘旋山径 -->
+  <path class="path" d="M 280,340 Q 300,320 310,300 Q 325,280 340,270"/>
+  <text x="255" y="360" class="relic-label" font-size="9">山径</text>
+
+  <!-- ═══ 东北区：临水建筑群 ═══ -->
+  <!-- 面水轩 -->
+  <rect x="500" y="100" width="90" height="50" class="building"/>
+  <text x="545" y="175" text-anchor="middle" class="building-label">面水轩</text>
+  <text x="545" y="190" text-anchor="middle" class="relic-label">北面临溪 · 观水第一排</text>
+  <!-- 箭头指向水面 -->
+  <path class="arrow" d="M 545,95 L 545,75"/>
+
+  <!-- 观鱼处 -->
+  <rect x="620" y="100" width="55" height="40" class="building"/>
+  <text x="647" y="162" text-anchor="middle" class="building-label">观鱼处</text>
+  <text x="647" y="177" text-anchor="middle" class="relic-label">临岸戏鳞</text>
+
+  <!-- 藕花水榭 -->
+  <rect x="700" y="95" width="80" height="45" class="building"/>
+  <text x="740" y="163" text-anchor="middle" class="building-label">藕花水榭</text>
+  <text x="740" y="178" text-anchor="middle" class="relic-label">赏荷 · 水天一色</text>
+
+  <!-- 复廊（蜿蜒贯穿） -->
+  <path class="wall" d="M 85,250 L 85,160 Q 85,140 105,140 L 200,140" stroke-width="6" stroke="#a89878"/>
+  <path class="wall" d="M 85,250 L 85,340 Q 85,360 105,360 L 280,360 Q 300,360 300,380 L 300,440" stroke-width="6" stroke="#a89878"/>
+  <path class="wall" d="M 480,180 L 480,120 Q 480,100 500,100" stroke-width="6" stroke="#a89878"/>
+  <path class="wall" d="M 480,300 L 480,350 Q 480,370 500,370 L 600,370" stroke-width="6" stroke="#a89878"/>
+  <!-- 漏窗标记 -->
+  <g fill="#A94442" opacity=".6">
+    <circle cx="85" cy="170" r="3"/><circle cx="85" cy="200" r="3"/><circle cx="85" cy="230" r="3"/>
+    <circle cx="85" cy="280" r="3"/><circle cx="85" cy="310" r="3"/><circle cx="85" cy="340" r="3"/>
+    <circle cx="140" cy="140" r="3"/><circle cx="170" cy="140" r="3"/>
+    <circle cx="140" cy="360" r="3"/><circle cx="180" cy="360" r="3"/><circle cx="240" cy="360" r="3"/>
+    <circle cx="300" cy="390" r="3"/><circle cx="300" cy="420" r="3"/>
+    <circle cx="480" cy="140" r="3"/><circle cx="480" cy="160" r="3"/><circle cx="480" cy="200" r="3"/>
+    <circle cx="480" cy="250" r="3"/><circle cx="480" cy="280" r="3"/>
+    <circle cx="520" cy="370" r="3"/><circle cx="560" cy="370" r="3"/>
+  </g>
+  <text x="70" y="460" font-family="'Noto Serif SC',serif" font-size="10" fill="#A94442">复廊 · 108式漏窗</text>
+
+  <!-- ═══ 东南区：堂馆祠 ═══ -->
+  <!-- 明道堂 -->
+  <rect x="520" y="420" width="110" height="65" class="building"/>
+  <text x="575" y="460" text-anchor="middle" class="building-label" font-size="14">明道堂</text>
+  <text x="575" y="510" text-anchor="middle" class="relic-label">园中主体 · 文人讲学之所</text>
+
+  <!-- 三大宋碑 -->
+  <g class="relic">
+    <rect x="650" y="430" width="18" height="30" rx="2"/>
+    <rect x="672" y="430" width="18" height="30" rx="2"/>
+    <rect x="694" y="430" width="18" height="30" rx="2"/>
+  </g>
+  <text x="681" y="480" text-anchor="middle" class="relic-label">宋碑三品</text>
+  <text x="681" y="495" text-anchor="middle" class="relic-label">天文图·宋舆图·平江图</text>
+
+  <!-- 五百名贤祠 -->
+  <rect x="520" y="530" width="140" height="60" class="building"/>
+  <text x="590" y="568" text-anchor="middle" class="building-label" font-size="13">五百名贤祠</text>
+  <text x="590" y="610" text-anchor="middle" class="relic-label">壁嵌594尊名贤石刻画像</text>
+
+  <!-- 瑶华境界 -->
+  <rect x="700" y="530" width="65" height="40" class="building"/>
+  <text x="732" y="588" text-anchor="middle" class="building-label">瑶华境界</text>
+  <text x="732" y="603" text-anchor="middle" class="relic-label">原为梅亭</text>
+
+  <!-- 印心石屋 -->
+  <rect x="790" y="530" width="55" height="38" class="building"/>
+  <text x="817" y="586" text-anchor="middle" class="building-label">印心石屋</text>
+  <text x="817" y="601" text-anchor="middle" class="relic-label">林则徐题刻</text>
+
+  <!-- 胜景轩亭（含看山楼） -->
+  <rect x="700" y="600" width="80" height="40" class="building"/>
+  <text x="740" y="660" text-anchor="middle" class="building-label">胜景轩</text>
+  <text x="740" y="675" text-anchor="middle" class="relic-label">含看山楼</text>
+
+  <!-- ═══ 入口（南）═══ -->
+  <rect x="280" y="655" width="50" height="25" class="building"/>
+  <text x="305" y="648" text-anchor="middle" class="building-label">入口</text>
+  <text x="305" y="715" text-anchor="middle" class="relic-label">沧浪亭街3号</text>
+
+  <!-- 出口 -->
+  <rect x="600" y="655" width="40" height="25" class="building"/>
+  <text x="620" y="648" text-anchor="middle" class="building-label">出口</text>
+
+  <!-- ═══ 园路主游线 ═══ -->
+  <path class="path" d="M 305,655 L 305,600 Q 305,580 325,580 L 400,580 Q 420,580 420,560 L 420,420 Q 420,400 400,400 L 350,400 Q 330,400 330,380 L 330,340"/>
+  <text x="380" y="500" class="relic-label" font-size="9">主游线</text>
+
+  <!-- ═══ 指北针 ═══ -->
+  <g transform="translate(855,655)">
+    <circle r="16" fill="#f5f0e1" stroke="#2c3531" stroke-width="1"/>
+    <path d="M 0,-13 L 3,2 L 0,-1 L -3,2 Z" fill="#A94442"/>
+    <text y="28" text-anchor="middle" class="compass" font-size="11">N</text>
+  </g>
+
+  <!-- ═══ 图签 ═══ -->
+  <rect x="90" y="530" width="200" height="100" fill="#fdf9ee" stroke="#A94442" stroke-width="1" rx="3"/>
+  <line x1="90" y1="530" x2="90" y2="630" stroke="#A94442" stroke-width="3"/>
+  <text x="105" y="555" font-family="'Noto Serif SC',serif" font-size="13" font-weight="700" fill="#2c3531">沧浪亭全园导览平面</text>
+  <text x="105" y="575" font-family="'Noto Serif SC',serif" font-size="10" fill="#8a7d63">主要参考：周苏宁《沧浪亭》</text>
+  <text x="105" y="590" font-family="'Noto Serif SC',serif" font-size="10" fill="#8a7d63">刘敦桢《苏州古典园林》</text>
+  <text x="105" y="615" font-family="'Noto Serif SC',serif" font-size="9" fill="#A94442">手绘示意 · 非实测</text>
+</svg>

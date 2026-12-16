@@ -5,6 +5,7 @@
 import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
+import CanglangtingPlan from '../../../components/suzhou/garden-maps/CanglangtingPlan.astro';
 
 // 按篇-章排序导入全部17章（独立目录，不走 suzhou collection）
 const modules = import.meta.glob('../../../content/canglangting-report/part?-??-chapter*.md', { eager: true });
@@ -62,6 +63,10 @@ const parts = [
       <div class="iso-wrap">
         <img src="/images/suzhou/canglangting-guide-map.webp" alt="沧浪亭游览导览地图 · 水山借景" width="1600" height="900" loading="eager" />
         <p class="iso-note">沧浪亭游览导览地图 · 手绘示意，非实测</p>
+      </div>
+      <div class="iso-wrap plan-wrap">
+        <CanglangtingPlan />
+        <p class="iso-note">全园建筑文物导览平面 · 标注所有建筑与文物点位</p>
       </div>
     </div>
   </section>

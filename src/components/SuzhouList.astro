@@ -30,6 +30,7 @@ const fmt = (d?: Date) => d ? `${d.getFullYear()}.${String(d.getMonth() + 1).pad
 </section>
 
 <section class="list">
+  <slot name="featured" />
   {items.length === 0 && <p class="empty">这里还没有内容。等它生长。</p>}
   {items.map((it) => (
     <a class="row" href={`/travel/suzhou/${it.id}/`}>

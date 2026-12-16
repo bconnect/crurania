@@ -5,4 +5,21 @@ const items = (await getCollection('suzhou'))
   .filter((e) => e.data.type === 'note' && !e.data.draft)
   .sort((a, b) => (a.data.day ?? 0) - (b.data.day ?? 0));
 ---
-<SuzhouList zh="旅行笔记" en="Notes" items={items} badge={(it) => (it.data.day ? `DAY ${it.data.day}` : '随记')} />
+<SuzhouList zh="旅行笔记" en="Notes" items={items} badge={(it) => (it.data.day ? `DAY ${it.data.day}` : '随记')}>
+  <a slot="featured" class="report-link" href="/travel/suzhou/canglangting-report/">
+    <div class="rl-badge">旗舰长文 · FEATURE</div>
+    <div class="rl-title">沧浪亭志</div>
+    <div class="rl-desc">三篇十七章 · 三万五千言 · 九百年园林史——从苏舜钦到颜文樑，一部可以走进去读的哲学书</div>
+    <div class="rl-cta">开始阅读 →</div>
+  </a>
+</SuzhouList>
+
+<style>
+  .report-link { display: flex; flex-direction: column; gap: 6px; padding: 28px 48px; margin-bottom: 8px; background: #2c3531; color: #f6efdc; text-decoration: none; transition: opacity .2s; }
+  .report-link:hover { opacity: .92; }
+  .rl-badge { font-family: var(--mono); font-size: 10px; letter-spacing: .3em; color: #d4a24e; }
+  .rl-title { font-family: var(--serif); font-size: clamp(26px, 5vw, 38px); font-weight: 900; letter-spacing: .12em; line-height: 1.2; }
+  .rl-desc { font-size: 13.5px; line-height: 1.7; opacity: .75; max-width: 40em; }
+  .rl-cta { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; color: #d4a24e; margin-top: 6px; }
+  @media (max-width: 860px) { .report-link { padding: 22px; } }
+</style>

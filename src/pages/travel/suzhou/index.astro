@@ -31,6 +31,12 @@ const themeGroups = Object.entries(HUB_THEMES)
   </section>
 
   <nav class="toc">
+    <a class="report-banner" href="/travel/suzhou/canglangting-report/">
+      <span class="rb-kicker">旗舰长文 · FEATURE</span>
+      <span class="rb-title">沧浪亭志</span>
+      <span class="rb-desc">三篇十七章 · 三万五千言 · 九百年园林史——从苏舜钦到颜文樑，一部可以走进去读的哲学书</span>
+      <span class="rb-cta">开始阅读 →</span>
+    </a>
     <TocRow num="01" zh="行前计划" en="Plan" desc="三天行程全案：路线、时刻、吃单、摄影备忘" latestTitle={plan?.data.title} latestDate={plan ? fmt(plan.data.date) : ''} count={done([plan]) || undefined} href="/travel/suzhou/plan/" />
     <TocRow num="02" zh="旅行笔记" en="Notes" desc="每天一篇，回来后慢慢写" latestTitle={notes[0]?.data.title} latestDate={notes[0] ? fmt(notes[0].data.date) : ''} count={done(notes) || undefined} href="/travel/suzhou/notes/" />
     <TocRow num="03" zh="照片" en="Photos" desc="此行的照片墙，回来后上传" count={done(photos) || undefined} href="/travel/suzhou/photos/" />
@@ -69,6 +75,12 @@ const themeGroups = Object.entries(HUB_THEMES)
   .hero .en { font-family: var(--mono); font-size: 12px; color: var(--dawn); letter-spacing: .35em; text-transform: uppercase; margin-top: 16px; }
   .lede { font-family: var(--serif); font-size: 17px; color: #55524c; margin-top: 24px; max-width: 34em; }
   .toc { padding: 0 48px 64px; }
+  .report-banner { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px; margin: 36px 0 24px; background: #2c3531; color: #f6efdc; text-decoration: none; position: relative; overflow: hidden; transition: opacity .2s; }
+  .report-banner:hover { opacity: .92; }
+  .rb-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .3em; color: #d4a24e; }
+  .rb-title { font-family: var(--serif); font-size: clamp(28px, 5vw, 40px); font-weight: 900; letter-spacing: .12em; line-height: 1.2; }
+  .rb-desc { font-size: 13.5px; line-height: 1.7; opacity: .75; max-width: 40em; }
+  .rb-cta { font-family: var(--mono); font-size: 11px; letter-spacing: .15em; color: #d4a24e; margin-top: 8px; }
   .films { padding: 0 48px 72px; }
   .films-title { display: flex; align-items: baseline; gap: 18px; border-top: 1px solid var(--line); padding-top: 36px; margin-bottom: 24px; }
   .films-title span { font-family: var(--serif); font-size: 26px; letter-spacing: .25em; color: var(--ink); }

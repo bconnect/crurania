@@ -1,0 +1,198 @@
+---
+/* 沧浪亭手绘导览地图 · 建筑标注覆盖层
+   底图：用户自制导览地图（裁切地图插画区）
+   标注位置：按原图 1180×1060 的百分比坐标 */
+
+interface Marker {
+  n: number;        // 编号
+  name: string;     // 建筑名
+  x: number;        // 横向百分比
+  y: number;        // 纵向百分比
+  side?: 'left'|'right';  // 标签偏向
+  note?: string;    // 小注
+}
+
+const markers: Marker[] = [
+  { n: 1,  name: '沧浪亭',       x: 53.4, y: 34.9, side: 'left',  note: '山巅主亭' },
+  { n: 2,  name: '面水轩',       x: 65.3, y: 15.6, side: 'left',  note: '临水画舫' },
+  { n: 3,  name: '观鱼处',       x: 15.7, y: 22.6, side: 'right', note: '临岸戏鳞' },
+  { n: 4,  name: '藕花水榭',     x: 39.8, y: 18.9, side: 'left',  note: '赏荷观水' },
+  { n: 5,  name: '明道堂',       x: 74.6, y: 67.9, side: 'left',  note: '园中主体建筑' },
+  { n: 6,  name: '五百名贤祠',   x: 91.5, y: 76.4, side: 'left',  note: '594尊石刻画像' },
+  { n: 7,  name: '仰止亭',       x: 72.9, y: 84.9, side: 'left',  note: '高山仰止' },
+  { n: 8,  name: '翠玲珑',       x: 10.2, y: 61.3, side: 'right', note: '竹馆' },
+  { n: 9,  name: '复廊·东段',    x: 83.1, y: 45.3, side: 'left',  note: '108式漏窗' },
+  { n: 10, name: '复廊·南段',    x: 46.6, y: 80.2, side: 'left',  note: '' },
+  { n: 11, name: '闻妙香室',     x: 5.1,  y: 55.0, side: 'right', note: '植梅' },
+  { n: 12, name: '锄月轩',       x: 8.0,  y: 73.0, side: 'right', note: '' },
+  { n: 13, name: '御碑亭',       x: 37.0, y: 88.5, side: 'right', note: '康熙·乾隆御碑' },
+  { n: 14, name: '看山楼',       x: 3.0,  y: 66.0, side: 'right', note: '远眺天平灵岩' },
+  { n: 15, name: '瑶华境界',     x: 94.0, y: 61.0, side: 'left',  note: '印心石屋·看山楼' },
+];
+---
+
+<div class="annotated-map">
+  <div class="map-container">
+    <img
+      src="/images/suzhou/canglangting-map-annotated.webp"
+      alt="沧浪亭手绘导览地图（建筑标注版）"
+      width="1180"
+      height="1060"
+      loading="lazy"
+    />
+    {markers.map((m) => (
+      <div class="marker" style={`left:${m.x}%;top:${m.y}%`}>
+        <span class="dot">{m.n}</span>
+        <span class={`label ${m.side === 'left' ? 'lbl-left' : 'lbl-right'}`}>
+          <strong>{m.name}</strong>
+          {m.note && <em>{m.note}</em>}
+        </span>
+      </div>
+    ))}
+  </div>
+
+  <!-- 图例 -->
+  <div class="legend">
+    <div class="legend-title">图例 · 全园建筑一览</div>
+    <div class="legend-grid">
+      {markers.map((m) => (
+        <div class="legend-item">
+          <span class="legend-num">{m.n}</span>
+          <span class="legend-name">{m.name}</span>
+          {m.note && <span class="legend-note">{m.note}</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+<style>
+  .annotated-map { margin: 0; }
+  .map-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #f5f0e1;
+  }
+  .map-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* ── 标注点 ── */
+  .marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+  }
+  .dot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #A94442;
+    color: #fff;
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    font-size: 11px;
+    font-weight: 700;
+    border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.35);
+    flex-shrink: 0;
+  }
+  .label {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 3px 8px;
+    background: rgba(252, 250, 240, .92);
+    border: 1px solid rgba(169, 68, 66, .3);
+    border-radius: 3px;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0,0,0,.12);
+  }
+  .lbl-right { left: calc(100% + 6px); }
+  .lbl-left  { right: calc(100% + 6px); align-items: flex-end; text-align: right; }
+  .label strong {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2c3531;
+    letter-spacing: .06em;
+    line-height: 1.3;
+  }
+  .label em {
+    font-style: normal;
+    font-size: 9.5px;
+    color: #8a7d63;
+    line-height: 1.2;
+  }
+
+  /* ── 图例 ── */
+  .legend {
+    margin-top: 0;
+    padding: 20px 24px;
+    background: #f9f6ec;
+    border: 1px solid var(--line, #e0d9c8);
+    border-top: 2px solid #A94442;
+  }
+  .legend-title {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #2c3531;
+    letter-spacing: .1em;
+    margin-bottom: 12px;
+  }
+  .legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 6px 20px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .legend-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #A94442;
+    color: #fff;
+    font-family: 'Noto Serif SC', serif;
+    font-size: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transform: translateY(3px);
+  }
+  .legend-name {
+    font-family: 'Noto Serif SC', 'Songti SC', serif;
+    font-weight: 700;
+    color: #2c3531;
+    white-space: nowrap;
+  }
+  .legend-note {
+    font-size: 11px;
+    color: #8a7d63;
+  }
+
+  /* ── 移动端：隐藏浮动标签，保留圆点+图例 ── */
+  @media (max-width: 720px) {
+    .label { display: none; }
+    .dot { width: 18px; height: 18px; font-size: 9px; border-width: 1.5px; }
+    .legend { padding: 14px 16px; }
+    .legend-grid { grid-template-columns: 1fr 1fr; gap: 4px 12px; }
+  }
+</style>

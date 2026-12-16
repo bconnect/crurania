@@ -6,8 +6,6 @@ import Base from '../../../layouts/Base.astro';
 import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import CanglangtingPlan from '../../../components/suzhou/garden-maps/CanglangtingPlan.astro';
-import AnnotatedMap from '../../../components/suzhou/garden-maps/AnnotatedMap.astro';
-
 // 按篇-章排序导入全部17章（独立目录，不走 suzhou collection）
 const modules = import.meta.glob('../../../content/canglangting-report/part?-??-chapter*.md', { eager: true });
 
@@ -61,13 +59,9 @@ const parts = [
         此园九百年，实与赵宋以降江南文运相终始。本志三篇——上篇考其兴废，
         中篇志其营造，下篇发其人文——庶几读园者兼可读史焉。
       </p>
-      <div class="iso-wrap">
-        <img src="/images/suzhou/canglangting-guide-map.webp" alt="沧浪亭游览导览地图 · 水山借景" width="1600" height="900" loading="eager" />
-        <p class="iso-note">沧浪亭游览导览地图 · 手绘示意，非实测</p>
-      </div>
-      <div class="iso-wrap annotated-wrap">
-        <AnnotatedMap />
-        <p class="iso-note">手绘导览地图 · 全园建筑标注</p>
+      <div class="sat-wrap">
+        <img src="/images/suzhou/canglangting-satellite-map.webp" alt="沧浪亭卫星影像 · 全园建筑标注" width="1536" height="1536" loading="eager" />
+        <p class="iso-note">沧浪亭卫星影像 · 全园建筑标注</p>
       </div>
     </div>
   </section>
@@ -172,6 +166,8 @@ const parts = [
   .hero-rule { width: 60px; height: 3px; background: var(--dawn); margin: 36px auto; }
   .hero-lede { font-family: var(--serif); font-size: 16px; line-height: 2; color: var(--ink); text-align: justify; margin-bottom: 1em; }
   .iso-wrap { max-width: 640px; margin: 48px auto 0; }
+  .sat-wrap { max-width: 860px; margin: 48px auto 0; }
+  .sat-wrap img { width: 100%; height: auto; display: block; border-radius: 4px; }
   .iso-note { text-align: center; font-family: var(--mono); font-size: 11px; color: var(--gray); letter-spacing: .1em; margin-top: 10px; }
 
   /* ─── 目录 ─── */
